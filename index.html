@@ -369,7 +369,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   /* beside the map the data is inset like the tab bar: header band with round ends, rows on the same inset */
   .zv-ship__data .zv-table-scroll, .zv-ship__data .zv-weights { margin: 0 1.5rem; }
   .zv-ship__data .zv-table { border-collapse: separate; border-spacing: 0; }
-  /* the whole table outlined, as the payment table: Paper head band with a line under it, short dividers between the columns */
+  /* the whole table outlined, as the payment table: Paper head band with a line under it, full-height dividers between the column labels */
   .zv-ship__data .zv-table-scroll { border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius); }
   .zv-ship__data .zv-table thead th { position: relative; border-bottom: 0.0625rem solid var(--color-graphite-200); }
   .zv-ship__data .zv-table tbody th { width: var(--zv-col1); }
@@ -378,7 +378,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   /* the tabs stand over the table columns: each column divider falls in the middle of the gap between two tabs
      (bar padding 0.5 rem + half the 0.5 rem gap = 0.75 rem) */
   .zv-tabs .seg-tabs__bar { display: grid; grid-template-columns: calc(var(--zv-col1) - 0.75rem) minmax(0, 1fr) calc(var(--zv-col3) - 0.75rem); }
-  .zv-ship__data .zv-table thead th + th::before { content: ""; position: absolute; left: 0; top: 0.625rem; bottom: 0.625rem; width: 0.0625rem; background: var(--color-graphite-300); }
+  .zv-ship__data .zv-table thead th + th::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 0.0625rem; background: var(--color-graphite-300); }   /* head dividers: full height of the band */
   /* the same column dividers in every row, short as between the payment methods */
   .zv-ship__data .zv-table tbody tr > * { position: relative; }
   .zv-ship__data .zv-table tbody tr > * + *::before { content: ""; position: absolute; left: 0; top: 1rem; bottom: 1rem; width: 0.0625rem; background: var(--color-graphite-300); }
