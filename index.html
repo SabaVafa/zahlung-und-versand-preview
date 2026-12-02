@@ -218,14 +218,17 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 /* head as the Versand band: Teal 50, flush with the card top and edge to edge; the white logo tiles sit on it like the fact icons */
 .zv-card__head--band { margin-bottom: 1.5rem; padding: 1.25rem 1.5rem; background: var(--color-teal-50); }
 /* One grid, every group four rows high (title + three slots): Sofort fills two sub-columns (3 + 3), Später one,
-   In Raten and Vorab share the last column; rows line up across all groups (subgrid). Structure by colour, not lines:
-   each group title sits on a Paper band like the price table head, the groups are split by space. Phones: stacked. */
+   In Raten and Vorab share the last column; rows line up across all groups (subgrid). Each group opens with a kit icon
+   tile + title, like the Versand facts; the methods hang under the title text. No bars, no lines. Phones: stacked. */
 .zv-paycols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin: 0 1.5rem 1.75rem; }
 .zv-paycol { min-width: 0; }
-/* category = kit eyebrow (uppercase, tracked, teal) on the table-head band */
-.zv-paycol__title { margin: 0; padding: 0.75rem 1rem; border-radius: var(--radius-lg); background: var(--color-paper); font-size: 0.75rem; font-weight: 700; line-height: 1.4; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-teal); }
+.zv-paycol__head { display: flex; align-items: center; gap: 0.75rem; padding-bottom: 0.375rem; }
+/* icon tile = the Versand fact tile (2.5rem, radius-lg, 20 px kit icon), here Teal 50 on the white card */
+.zv-paycol__icon { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-lg); background: var(--color-teal-50); color: var(--color-teal); }
+.zv-paycol__icon svg { width: 1.25rem; height: 1.25rem; }
+.zv-paycol__title { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.35; color: var(--color-digital-black); }
 .zv-paylist { display: grid; margin: 0; padding: 0; list-style: none; }
-.zv-paylist li { display: grid; align-content: start; min-height: 3.25rem; padding: 0.5rem 1rem; }   /* names on one line per row, whatever sits under them */
+.zv-paylist li { display: grid; align-content: start; min-height: 3.25rem; padding: 0.5rem 0 0.5rem 3.25rem; }   /* hang under the title text; names on one line per row */
 .zv-paylist__name { font-weight: 600; line-height: 1.4; color: var(--color-digital-black); }
 .zv-paylist__sub { font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-700); }
 @media (min-width: 40rem) {
@@ -234,13 +237,13 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-paycol { display: grid; grid-template-rows: subgrid; }
   .zv-paycol .zv-paylist { grid-row: 2 / -1; grid-template-rows: subgrid; }
   .zv-paycol--sofort { grid-column: 1 / -1; grid-row: 1 / span 4; grid-template-columns: subgrid; }
-  .zv-paycol--sofort .zv-paycol__title { grid-column: 1 / -1; }
+  .zv-paycol--sofort .zv-paycol__head { grid-column: 1 / -1; }
   .zv-paycol--sofort .zv-paylist { grid-column: 1 / -1; grid-template-columns: subgrid; grid-auto-flow: column; }
   .zv-paycol--spaeter { grid-column: 1; grid-row: 5 / span 4; }
   .zv-paycol--raten { grid-column: 2; grid-row: 5 / span 2; }
   .zv-paycol--vorab { grid-column: 2; grid-row: 7 / span 2; }
-  .zv-paycol--spaeter .zv-paycol__title, .zv-paycol--raten .zv-paycol__title { margin-top: 1.5rem; }   /* air between the two bands */
-  .zv-paycol--vorab .zv-paycol__title { align-self: end; }   /* Vorab starts mid-column: its band sits right above Vorkasse */
+  .zv-paycol--spaeter .zv-paycol__head, .zv-paycol--raten .zv-paycol__head { margin-top: 1.5rem; }   /* air between the two bands */
+  .zv-paycol--vorab .zv-paycol__head { align-self: end; }   /* Vorab starts mid-column: its head sits right above Vorkasse */
 }
 @media (min-width: 64rem) {
   /* four columns: Sofort (2) | Später | In Raten over Vorab — every column four rows high */
@@ -249,7 +252,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-paycol--spaeter { grid-column: 3; grid-row: 1 / span 4; }
   .zv-paycol--raten { grid-column: 4; grid-row: 1 / span 2; }
   .zv-paycol--vorab { grid-column: 4; grid-row: 3 / span 2; }
-  .zv-paycol--spaeter .zv-paycol__title, .zv-paycol--raten .zv-paycol__title { margin-top: 0; }
+  .zv-paycol--spaeter .zv-paycol__head, .zv-paycol--raten .zv-paycol__head { margin-top: 0; }
 }
 /* Fragen & Kontakt as on the Warum-Metzler page: kit Paper section and card, card title 18 px, intro 16 px,
    hotline boxes with the kit number size in teal; boxes follow each other at 1 rem */
@@ -634,7 +637,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 
         <div class="zv-paycols">
           <section class="zv-paycol zv-paycol--sofort" aria-labelledby="pb-sofort">
-            <h3 class="zv-paycol__title" id="pb-sofort">Sofort bezahlen</h3>
+            <div class="zv-paycol__head"><span class="zv-paycol__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="FEA-37-strom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.25 2.75 5.5 13.25h6l-.75 8 7.75-10.5h-6z"/></svg></span><h3 class="zv-paycol__title" id="pb-sofort">Sofort bezahlen</h3></div>
             <ul class="zv-paylist">
               <li><span class="zv-paylist__name">PayPal</span><span class="zv-paylist__sub">auch PayPal Express</span></li>
               <li><span class="zv-paylist__name">Kreditkarte</span></li>
@@ -645,7 +648,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
             </ul>
           </section>
           <section class="zv-paycol zv-paycol--spaeter" aria-labelledby="pb-spaeter">
-            <h3 class="zv-paycol__title" id="pb-spaeter">Später bezahlen</h3>
+            <div class="zv-paycol__head"><span class="zv-paycol__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="SRV-12-rechnung" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 20.5H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h7l5 5v3.5"/><path d="M14 3.5v5h5M8.5 10h4M8.5 13.5h3"/><circle cx="17.25" cy="17.25" r="3.75"/><path d="M15.75 17.35l1.05 1.05 2.05-2.15"/></svg></span><h3 class="zv-paycol__title" id="pb-spaeter">Später bezahlen</h3></div>
             <ul class="zv-paylist">
               <li><span class="zv-paylist__name">Rechnung</span><span class="zv-paylist__sub">über Klarna</span></li>
               <li><span class="zv-paylist__name">„Später bezahlen“</span><span class="zv-paylist__sub">mit PayPal</span></li>
@@ -653,13 +656,13 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
             </ul>
           </section>
           <section class="zv-paycol zv-paycol--raten" aria-labelledby="pb-raten">
-            <h3 class="zv-paycol__title" id="pb-raten">In Raten bezahlen</h3>
+            <div class="zv-paycol__head"><span class="zv-paycol__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="USP-04-versanddatum" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3.25v3.5M16 3.25v3.5M3.5 10h17"/><circle cx="8" cy="13.75" r="0.95" fill="currentColor" stroke="none"/><circle cx="12" cy="13.75" r="0.95" fill="currentColor" stroke="none"/><circle cx="16" cy="13.75" r="0.95" fill="currentColor" stroke="none"/><circle cx="8" cy="17.25" r="0.95" fill="currentColor" stroke="none"/><circle cx="12" cy="17.25" r="0.95" fill="currentColor" stroke="none"/><circle cx="16" cy="17.25" r="0.95" fill="currentColor" stroke="none"/></svg></span><h3 class="zv-paycol__title" id="pb-raten">In Raten bezahlen</h3></div>
             <ul class="zv-paylist">
               <li><span class="zv-paylist__name">Ratenkauf</span><span class="zv-paylist__sub">auch in 3 Raten</span></li>
             </ul>
           </section>
           <section class="zv-paycol zv-paycol--vorab" aria-labelledby="pb-vorab">
-            <h3 class="zv-paycol__title" id="pb-vorab">Vorab bezahlen</h3>
+            <div class="zv-paycol__head"><span class="zv-paycol__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="SRV-13-servicezeiten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.25 1.75"/></svg></span><h3 class="zv-paycol__title" id="pb-vorab">Vorab bezahlen</h3></div>
             <ul class="zv-paylist">
               <li><span class="zv-paylist__name">Vorkasse</span><span class="zv-paylist__sub">per Überweisung, Lieferzeit ab Zahlungsanweisung</span></li>
             </ul>
