@@ -242,7 +242,10 @@ html { scrollbar-gutter: stable; }
   .zv-country-btn { min-height: 2rem; padding-top: 0.25rem; padding-bottom: 0.25rem; }
   .zv-weight { padding-top: 0.625rem; padding-bottom: 0.625rem; }
   .zv-ship { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "head head" "data map"; grid-template-rows: auto 1fr; }
-  .zv-ship__head { grid-template-columns: auto minmax(0, 1fr); padding: 1.5rem; }   /* title left of the facts */
+  .zv-ship__head { grid-template-columns: auto minmax(0, 1fr); column-gap: 0; padding: 1.5rem; }   /* title left of the facts */
+  /* the title is the first cell of the strip, set off by the same divider as between the facts */
+  .zv-ship__head .zv-card__title { align-self: stretch; display: flex; align-items: center; padding-right: 2.5rem; border-right: 0.0625rem solid var(--color-graphite-200); }
+  .zv-ship__head .zv-fact:first-child { padding-left: 2.5rem; }
   .zv-ship__data { padding-top: 0; }
   .zv-ship__map { margin: 0 1.5rem 1.5rem 0; padding: 1.25rem 1.5rem; }
   /* beside the map the data is inset like the tab bar: header band with round ends, rows on the same inset */
