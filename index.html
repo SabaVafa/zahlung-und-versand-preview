@@ -30,7 +30,6 @@ html { scrollbar-gutter: stable; }
 .zv-card__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem 1rem; padding: 1.5rem 1.5rem 1.25rem; }
 .zv-card__titles { flex: 1 1 14rem; min-width: 0; }
 .zv-card__title { margin: 0; }
-.zv-card__sub { margin: 0.375rem 0 0; font-size: 1rem; font-weight: 500; line-height: 1.5; color: var(--color-teal); }
 
 /* kit footer tiles on a light surface: hairline instead of the footer's teal outline */
 .zv-tiles { list-style: none; margin: 0; padding: 0; flex: none; }
@@ -172,22 +171,22 @@ html { scrollbar-gutter: stable; }
 .zv-legend__sw--c { background: var(--zone-c); }
 .zv-legend__sw--none { background: var(--color-teal-50); outline: 0.0625rem solid var(--color-graphite-300); outline-offset: -0.0625rem; }
 
-/* ── Payment methods: grouped by when the customer pays (Sofort · Später · In Raten · Vorab).
-   Every row has the same anatomy: name + provider line left, logo(s) or badge on one right edge. ── */
-.zv-paygrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 0.25rem 1.5rem 1.75rem; }
-.zv-paygrid__col { display: grid; gap: 2rem; align-content: start; }
-.zv-paygroup__title { margin: 0; font-size: var(--text-h4-size); font-weight: 700; line-height: 1.375; letter-spacing: -0.005em; color: var(--color-digital-black); }
-.zv-paygroup__desc { margin: 0.125rem 0 0.75rem; font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-600); }
-.zv-pay { list-style: none; margin: 0; padding: 0; border-top: 0.0625rem solid var(--color-graphite-200); }
-.zv-pay__item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.375rem 1rem; min-height: 3.5rem; padding: 0.625rem 0; border-bottom: 0.0625rem solid var(--color-graphite-200); }
-.zv-pay__text { flex: 1 1 10rem; min-width: 0; display: grid; gap: 0.0625rem; }   /* logos drop under the text when the row is too narrow */
-.zv-pay__name { font-weight: 600; line-height: 1.4; color: var(--color-digital-black); }
-.zv-pay__via { font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-600); }
-.zv-pay .zv-tiles { display: flex; gap: 0.375rem; justify-content: flex-end; }
-.zv-pay .badge { flex: none; }
-.zv-pay .badge--neutral { background: var(--color-teal-50); }
-@media (min-width: 64rem) {
-  .zv-paygrid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
+/* ── Payment methods: one row per "when do I pay" (Sofort · Später · In Raten · Vorab), methods as chips:
+   logo + name, nothing repeated — which provider handles what sits in the details fold ── */
+.zv-bands { margin: 0 1.5rem; border-top: 0.0625rem solid var(--color-graphite-200); }
+.zv-band { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; padding: 1.25rem 0; border-bottom: 0.0625rem solid var(--color-graphite-200); }
+.zv-band:last-child { border-bottom: 0; }
+.zv-band__title { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.4; color: var(--color-digital-black); }
+.zv-band__note { margin: 0.125rem 0 0; font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite-600); }
+.zv-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.zv-chip { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.5rem; padding: 0.375rem 0.875rem 0.375rem 0.375rem; border-radius: var(--radius-lg); background: var(--color-teal-50); }
+.zv-chip__name { font-weight: 600; line-height: 1.3; color: var(--color-digital-black); }
+.zv-chip .zv-tiles { display: flex; gap: 0.25rem; }
+.zv-tile--icon { display: grid; place-items: center; background: var(--color-white); color: var(--color-teal); }
+.zv-tile--icon svg { width: 1.25rem; height: 1.25rem; }
+@media (min-width: 48rem) {
+  .zv-band { grid-template-columns: 14rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  .zv-band__head { padding-top: 0.5rem; }
 }
 .fza-section, .fza-support { background: var(--color-teal-50); }
 
@@ -253,7 +252,7 @@ html { scrollbar-gutter: stable; }
   .zv-legend { grid-template-columns: auto; }
   .zv-countries { padding: 0 0.75rem 1rem; }
   .zv-country-btn { font-size: 0.875rem; }
-  .zv-paygrid { padding: 0.25rem 1.25rem 1.5rem; }
+  .zv-bands { margin: 0 1.25rem; }
   .zv-card__bar { padding: 0.5rem 1.25rem; }
   .zv-terms { padding: 0 1.25rem 1.25rem; }
   .zv-term { grid-template-columns: minmax(0, 1fr); padding: 0.875rem 0; }
@@ -276,7 +275,7 @@ html { scrollbar-gutter: stable; }
   .zv-country-btn { gap: 0.5rem; padding: 0.375rem; hyphens: auto; }
   .zv-card__title, .zv-country__name { hyphens: auto; }
   .zv-more { white-space: normal; }
-  .zv-paygrid { padding: 0.25rem 1rem 1.25rem; }
+  .zv-bands { margin: 0 1rem; }
   .zv-card__bar { padding: 0.5rem 1rem; }
   .zv-terms { padding: 0 1rem 1rem; }
 }
@@ -509,48 +508,51 @@ html { scrollbar-gutter: stable; }
         <header class="zv-card__head">
           <div class="zv-card__titles">
             <h2 class="zv-card__title" id="zahlung-title">Akzeptierte Zahlungs&shy;möglichkeiten</h2>
-            <p class="zv-card__sub">Auch auf Rechnung und in Raten über Klarna</p>
           </div>
         </header>
 
-        <div class="zv-paygrid">
-          <section class="zv-paygroup" aria-labelledby="pg-sofort">
-            <h3 class="zv-paygroup__title" id="pg-sofort">Sofort bezahlen</h3>
-            <p class="zv-paygroup__desc">Die Zahlung erfolgt direkt beim Bestellen.</p>
-            <ul class="zv-pay">
-                <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">PayPal</span><span class="zv-pay__via">über PayPal Checkout</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-paypal"></span></span></li>
-                <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">PayPal Express</span><span class="zv-pay__via">über PayPal Checkout</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-paypal"></span></span></li>
-                <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">Kreditkarte</span><span class="zv-pay__via">direkt, über Klarna oder PayPal Checkout</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-visa"></span><span class="zv-tile pay-mastercard"></span><span class="zv-tile pay-ae"></span></span></li>
-                <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">Apple Pay</span><span class="zv-pay__via">über PayPal Checkout</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-apple"></span></span></li>
-                <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">Google Pay</span><span class="zv-pay__via">über PayPal Checkout</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-google"></span></span></li>
-                <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">Sofortüberweisung</span><span class="zv-pay__via">über Klarna</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span></li>
-                <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">Lastschrift</span><span class="zv-pay__via">über Klarna</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span></li>
+        <div class="zv-bands">
+          <div class="zv-band" role="group" aria-labelledby="pb-sofort">
+            <div class="zv-band__head">
+              <h3 class="zv-band__title" id="pb-sofort">Sofort bezahlen</h3>
+            </div>
+            <ul class="zv-chips">
+              <li class="zv-chip"><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-paypal"></span></span><span class="zv-chip__name">PayPal</span></li>
+              <li class="zv-chip"><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-paypal"></span></span><span class="zv-chip__name">PayPal Express</span></li>
+              <li class="zv-chip"><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-visa"></span><span class="zv-tile pay-mastercard"></span><span class="zv-tile pay-ae"></span></span><span class="zv-chip__name">Kreditkarte</span></li>
+              <li class="zv-chip"><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-apple"></span></span><span class="zv-chip__name">Apple Pay</span></li>
+              <li class="zv-chip"><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-google"></span></span><span class="zv-chip__name">Google Pay</span></li>
+              <li class="zv-chip"><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-chip__name">Sofortüberweisung</span></li>
+              <li class="zv-chip"><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-chip__name">Lastschrift</span></li>
             </ul>
-          </section>
-          <div class="zv-paygrid__col">
-            <section class="zv-paygroup" aria-labelledby="pg-spaeter">
-              <h3 class="zv-paygroup__title" id="pg-spaeter">Später bezahlen</h3>
-              <p class="zv-paygroup__desc">Sie bezahlen nach der Bestellung.</p>
-              <ul class="zv-pay">
-                  <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">Rechnung</span><span class="zv-pay__via">über Klarna, auch via Mollie</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span></li>
-                  <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">„Später bezahlen“</span><span class="zv-pay__via">über PayPal Checkout</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-paypal"></span></span></li>
-                  <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">Rechnung</span><span class="zv-pay__via">direkt bei Metzler, zahlbar in 14 Tagen</span></span><span class="badge badge--neutral">Nur Behörden</span></li>
-              </ul>
-            </section>
-            <section class="zv-paygroup" aria-labelledby="pg-raten">
-              <h3 class="zv-paygroup__title" id="pg-raten">In Raten bezahlen</h3>
-              <p class="zv-paygroup__desc">Sie zahlen den Betrag in Raten.</p>
-              <ul class="zv-pay">
-                  <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">Ratenkauf</span><span class="zv-pay__via">über Klarna, auch „Bezahle in 3 Raten“</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span></li>
-              </ul>
-            </section>
-            <section class="zv-paygroup" aria-labelledby="pg-vorab">
-              <h3 class="zv-paygroup__title" id="pg-vorab">Vorab per Überweisung</h3>
-              <p class="zv-paygroup__desc">Die Lieferzeit beginnt mit Ihrer Zahlungsanweisung.</p>
-              <ul class="zv-pay">
-                  <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">Vorkasse</span><span class="zv-pay__via">Überweisung direkt an Metzler</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-vorkasse"></span></span></li>
-              </ul>
-            </section>
+          </div>
+          <div class="zv-band" role="group" aria-labelledby="pb-spaeter">
+            <div class="zv-band__head">
+              <h3 class="zv-band__title" id="pb-spaeter">Später bezahlen</h3>
+            </div>
+            <ul class="zv-chips">
+              <li class="zv-chip"><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-chip__name">Rechnung</span></li>
+              <li class="zv-chip"><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-paypal"></span></span><span class="zv-chip__name">„Später bezahlen“</span></li>
+              <li class="zv-chip"><span class="zv-tiles" aria-hidden="true"><span class="zv-tile zv-tile--icon"><svg aria-hidden="true" data-icon="SRV-12-rechnung" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 20.5H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h7l5 5v3.5"/><path d="M14 3.5v5h5M8.5 10h4M8.5 13.5h3"/><circle cx="17.25" cy="17.25" r="3.75"/><path d="M15.75 17.35l1.05 1.05 2.05-2.15"/></svg></span></span><span class="zv-chip__name">Rechnung für Behörden</span></li>
+            </ul>
+          </div>
+          <div class="zv-band" role="group" aria-labelledby="pb-raten">
+            <div class="zv-band__head">
+              <h3 class="zv-band__title" id="pb-raten">In Raten bezahlen</h3>
+              <p class="zv-band__note">auch „Bezahle in 3 Raten“</p>
+            </div>
+            <ul class="zv-chips">
+              <li class="zv-chip"><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-chip__name">Ratenkauf</span></li>
+            </ul>
+          </div>
+          <div class="zv-band" role="group" aria-labelledby="pb-vorab">
+            <div class="zv-band__head">
+              <h3 class="zv-band__title" id="pb-vorab">Vorab bezahlen</h3>
+              <p class="zv-band__note">Lieferzeit ab Zahlungsanweisung</p>
+            </div>
+            <ul class="zv-chips">
+              <li class="zv-chip"><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-vorkasse"></span></span><span class="zv-chip__name">Vorkasse per Überweisung</span></li>
+            </ul>
           </div>
         </div>
 
@@ -562,10 +564,10 @@ html { scrollbar-gutter: stable; }
           <div class="zv-fold" id="zahlungsdetails" role="region" aria-labelledby="btn-zahlungsdetails" inert>
             <div class="zv-fold__inner">
               <dl class="zv-terms">
-                <div class="zv-term"><dt>Rechnung</dt><dd>Die Zahlung per Rechnung ist nur für Behörden und öffentliche Institutionen möglich.</dd></div>
-                <div class="zv-term"><dt>Zahlungsziel</dt><dd>Der Rechnungsbetrag ist bei Zahlung auf Rechnung innerhalb von 14 Tagen auszugleichen.</dd></div>
-                <div class="zv-term"><dt>Klarna</dt><dd>Die Zahlung über Klarna erfolgt jeweils an Klarna. Die Nutzung der Zahlungsarten Rechnung, Ratenkauf und Lastschrift setzt eine positive Bonitätsprüfung voraus.</dd></div>
-                <div class="zv-term"><dt>Kreditkarte</dt><dd>Bei Zahlung per Kreditkarte (ohne Nutzung eines Zahlungsdienstleisters) erfolgt die Belastung Ihres Kreditkartenkontos mit Vertragsschluss.</dd></div>
+                <div class="zv-term"><dt>Direkt bei Metzler</dt><dd>Vorkasse per Überweisung, Kreditkarte und Rechnung. Die Zahlung per Rechnung ist nur für Behörden und öffentliche Institutionen möglich. Der Rechnungsbetrag ist bei Zahlung auf Rechnung innerhalb von 14 Tagen auszugleichen. Bei Zahlung per Kreditkarte (ohne Nutzung eines Zahlungsdienstleisters) erfolgt die Belastung Ihres Kreditkartenkontos mit Vertragsschluss.</dd></div>
+                <div class="zv-term"><dt>Über Klarna</dt><dd>Sofortüberweisung, Rechnung, Ratenkauf, Lastschrift und Kreditkarte. Die Zahlung erfolgt jeweils an Klarna. Die Nutzung der Zahlungsarten Rechnung, Ratenkauf und Lastschrift setzt eine positive Bonitätsprüfung voraus.</dd></div>
+                <div class="zv-term"><dt>Über PayPal Checkout</dt><dd>PayPal, PayPal Express, Kreditkarte, „Später bezahlen“, Apple Pay und Google Pay.</dd></div>
+                <div class="zv-term"><dt>Über Mollie</dt><dd>Rechnung (über Klarna).</dd></div>
               </dl>
             </div>
           </div>
