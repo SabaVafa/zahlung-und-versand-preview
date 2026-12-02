@@ -133,7 +133,7 @@ for (const g of geoms) {
   }
 }
 
-const TINY = 22;   // viewBox units (~11 px on a desktop map): smaller countries get a tappable marker
+const TINY = 22;   // viewBox units (~11 px on a desktop map): smaller countries get a larger invisible tap target
 // The map shapes carry data only (mouse + touch); keyboard and screen readers use the country list below
 out.zones.sort((x, y) => x.nm.localeCompare(y.nm, 'de'));
 const zonePaths = out.zones.map((z) => {
@@ -141,7 +141,7 @@ const zonePaths = out.zones.map((z) => {
   const attrs = `data-code="${z.code}" data-zone="${z.zone}" data-name="${z.nm}" data-time="${z.time}" data-cost="${z.cost}"${z.note ? ` data-note="${z.note}"` : ''}`;
   if (!tiny) return `<path id="zv-c-${z.code}" class="zv-c zv-c--${z.zone} zv-c--on" ${attrs} d="${z.d}"/>`;
   const cx = f((x0 + x1) / 2), cy = f((y0 + y1) / 2);
-  out.marks.push(`<g id="zv-c-${z.code}" class="zv-mark zv-c--${z.zone} zv-c--on" ${attrs}><circle class="zv-mark__hit" cx="${cx}" cy="${cy}" r="14"/><circle class="zv-mark__dot" cx="${cx}" cy="${cy}" r="5.5"/></g>`);
+  out.marks.push(`<g id="zv-c-${z.code}" class="zv-mark zv-c--${z.zone} zv-c--on" ${attrs}><circle class="zv-mark__hit" cx="${cx}" cy="${cy}" r="14"/></g>`);
   return `<path class="zv-c zv-c--${z.zone}" data-code="${z.code}" data-zone="${z.zone}" d="${z.d}"/>`;
 });
 
@@ -151,20 +151,46 @@ const zonePaths = out.zones.map((z) => {
 // hover / tap targets on top, so tooltips, the table, the legend and the country list keep working.
 const S = 18;   // dot pitch in viewBox units (~5 px on a desktop map)
 const contains = (rings, x, y) => { let c = false; for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+const cells = new Map();   // "i,j" → 'land' or a country code
+const keyAt = (x, y) => {
+  for (const ar of areas) {
+    const [x0, y0, x1, y1] = ar.bbox;
+    if (x >= x0 && x <= x1 && y >= y0 && y <= y1 && contains(ar.rings, x, y)) return ar.code || 'land';
+  }
+  return null;
+};
+const I0 = Math.floor(view[0] / S), I1 = Math.ceil(view[2] / S), J0 = Math.floor(view[1] / S), J1 = Math.ceil(view[3] / S);
+for (let j = J0; j < J1; j++) for (let i = I0; i < I1; i++) { const k = keyAt((i + 0.5) * S, (j + 0.5) * S); if (k) cells.set(i + ',' + j, k); }
+
+// Small delivery countries (Cyprus, Malta, Luxembourg …): one lone dot reads as a stray, so a country with fewer than
+// MIN dots also takes the free cells it touches (5 × 5 samples per cell), then the free cells nearest its centre.
+// Free = sea or land we do not deliver to; a neighbouring delivery country keeps its cells.
+const MIN = 4;
+const free = (k) => !cells.has(k) || cells.get(k) === 'land';
+const countOf = (code) => { let n = 0; for (const v of cells.values()) if (v === code) n++; return n; };
+for (const ar of areas.filter((x) => x.code)) {
+  if (countOf(ar.code) >= MIN) continue;
+  const [x0, y0, x1, y1] = ar.bbox;
+  for (let j = Math.floor(y0 / S); j <= Math.floor(y1 / S); j++) for (let i = Math.floor(x0 / S); i <= Math.floor(x1 / S); i++) {
+    const k = i + ',' + j;
+    if (!free(k)) continue;
+    let hit = false;
+    for (let u = 0; u < 5 && !hit; u++) for (let v = 0; v < 5 && !hit; v++) hit = contains(ar.rings, (i + (u + 0.5) / 5) * S, (j + (v + 0.5) / 5) * S);
+    if (hit) cells.set(k, ar.code);
+  }
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, ci = Math.floor(cx / S), cj = Math.floor(cy / S), near = [];
+  for (let j = cj - 2; j <= cj + 2; j++) for (let i = ci - 2; i <= ci + 2; i++) if (free(i + ',' + j)) near.push([Math.hypot((i + 0.5) * S - cx, (j + 0.5) * S - cy), i + ',' + j]);
+  near.sort((p, q) => p[0] - q[0]);
+  for (let n = countOf(ar.code); n < MIN && near.length; n++) cells.set(near.shift()[1], ar.code);
+}
+
 const runs = new Map();   // key ('land' or a country code) → path data in grid units
 const addRun = (key, i, j, n) => runs.set(key, (runs.get(key) || '') + `M${i} ${j}h${n}`);
-for (let j = Math.floor(view[1] / S); (j + 0.5) * S < view[3]; j++) {
+for (let j = J0; j < J1; j++) {
   let cur = null, start = 0;
-  for (let i = Math.floor(view[0] / S); ; i++) {
-    const x = (i + 0.5) * S, y = (j + 0.5) * S;
-    let key = null;
-    if (x < view[2]) for (const a of areas) {
-      const [x0, y0, x1, y1] = a.bbox;
-      if (x < x0 || x > x1 || y < y0 || y > y1 || !contains(a.rings, x, y)) continue;
-      key = a.code || 'land'; break;
-    }
+  for (let i = I0; i <= I1; i++) {
+    const key = i < I1 ? cells.get(i + ',' + j) || null : null;
     if (key !== cur) { if (cur) addRun(cur, start, j, i - start); cur = key; start = i; }
-    if (x >= view[2]) break;
   }
 }
 // grid groups: coordinates in grid units, one dot per unit
@@ -172,7 +198,7 @@ const grid = (body) => `<g transform="translate(0 ${S / 2}) scale(${S})" fill="n
 const landDots = `<g class="zv-dots zv-dots--land">${grid(`<path d="${runs.get('land') || ''}"/>`)}</g>`;
 const zoneDots = grid(out.zones.filter((z) => runs.has(z.code)).map((z) => `<path class="zv-dots zv-dots--${z.zone}" data-for="${z.code}" data-zone="${z.zone}" d="${runs.get(z.code)}"/>`).join(''));
 
-// Firmensitz (Reutlingen, 48.49° N / 9.20° E): white pin with a teal core and a slow pulse, as on the Warum-Metzler map;
+// Firmensitz (Reutlingen, 48.49° N / 9.20° E): white disc with a teal ring and core and a slow pulse, as on the Warum-Metzler map;
 // its „Reutlingen“ label is HTML on top of the map (index.html), so the text stays 12 px at every map size
 const [hqX, hqY] = toView(project([9.2044, 48.4914]));
 const hq = `<g class="zv-hq" transform="translate(${f(hqX)} ${f(hqY)})"><circle class="zv-hq__ring" r="30"/><circle class="zv-hq__ring" r="30"/><circle class="zv-hq__pin" r="30"/><circle class="zv-hq__core" r="11"/></g>`;
