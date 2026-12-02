@@ -30,20 +30,32 @@ html { scrollbar-gutter: stable; }
 .zv-card__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem 1rem; padding: 1.5rem 1.5rem 1.25rem; }
 .zv-card__titles { flex: 1 1 14rem; min-width: 0; }
 .zv-card__title { margin: 0; }
-.zv-card__sub { margin: 0.25rem 0 0; font-size: 0.875rem; font-weight: 600; line-height: 1.5; color: var(--color-teal); }
+.zv-card__sub { margin: 0.375rem 0 0; font-size: 1rem; font-weight: 500; line-height: 1.5; color: var(--color-teal); }
 
 /* kit footer tiles on a light surface: hairline instead of the footer's teal outline */
 .zv-tiles { list-style: none; margin: 0; padding: 0; flex: none; }
-.zv-tiles li { outline: 0.0625rem solid var(--color-graphite-300); outline-offset: -0.0625rem; }
+.zv-tiles li, .zv-tiles .zv-tile { outline: 0.0625rem solid var(--color-graphite-300); outline-offset: -0.0625rem; }
+.zv-tiles .zv-tile { width: 2.75rem; height: 1.75rem; border-radius: var(--radius); flex-shrink: 0; }
 /* Card heading: title + one fact strip (kit fact pattern: label · bold value · sub line).
    Tiles in Paper, every part on one line across the strip (subgrid), carriers are data, not decoration. */
 .zv-ship__head { display: block; }
-.zv-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 0.5rem; margin: 1rem 0 0; }
-.zv-fact { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0.125rem; align-content: start; min-width: 0; padding: 0.75rem 1rem; background: var(--color-paper); border-radius: var(--radius); }
-.zv-fact dt { font-size: 0.75rem; font-weight: 500; line-height: 1.4; color: var(--color-graphite-600); }
-.zv-fact__value { display: flex; align-items: center; min-height: 1.75rem; margin: 0; font-size: var(--text-h3-size); font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--color-digital-black); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.zv-fact__sub { margin: 0; font-size: 0.75rem; line-height: 1.4; color: var(--color-graphite-600); }
+.zv-facts { display: grid; grid-template-columns: minmax(0, 1fr); margin: 1.25rem 0 0; background: var(--color-teal-50); border-radius: var(--radius-lg); }
+.zv-fact { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 0.875rem; row-gap: 0.125rem; align-content: start; min-width: 0; padding: 1rem 1.25rem; }
+.zv-fact + .zv-fact { border-top: 0.0625rem solid var(--color-graphite-200); }
+/* icon tile = kit SpecCallouts badge (2.5rem, radius-lg), white on the Teal 50 panel, icon centred */
+.zv-fact__icon { grid-column: 1; grid-row: 1 / span 2; align-self: center; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-lg); background: var(--color-white); color: var(--color-teal); }
+.zv-fact__icon svg { width: 1.25rem; height: 1.25rem; }
+.zv-fact__label { grid-column: 2; font-size: 0.8125rem; font-weight: 600; line-height: 1.4; color: var(--color-graphite-700); }
+.zv-fact__value { grid-column: 2; display: flex; align-items: center; min-height: 1.75rem; font-size: var(--text-h3-size); font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--color-digital-black); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.zv-fact__sub { grid-column: 2; font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite-700); }
 .zv-fact .zv-tiles { display: flex; gap: 0.375rem; }
+.zv-tile { display: block; }
+@media (min-width: 40rem) {
+  /* side by side; label, value and description on one line across the bar (subgrid) */
+  .zv-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); }
+  .zv-fact { grid-row: span 3; grid-template-rows: subgrid; }
+  .zv-fact + .zv-fact { border-top: 0; border-left: 0.0625rem solid var(--color-graphite-200); }
+}
 
 /* ── Versand card: data left, map right (phones: head · map · data) ──
    Zones = one ordered ramp on the kit accent gradient (mint → teal), darker = core market.
@@ -79,24 +91,28 @@ html { scrollbar-gutter: stable; }
 /* ── Table (kit Table, info-table rules v2.47/v2.48) — the card is the frame ── */
 .zv-table { font-size: 1rem; }
 .zv-table-scroll { overflow-x: auto; }   /* a table never pushes past its card: on the narrowest screens it scrolls in its own box */
-.zv-table th, .zv-table td { height: auto; padding: 0.875rem 1rem; font-size: 1rem; vertical-align: middle; border-right: 0; }
-.zv-table thead th { background: var(--color-paper); padding-top: 0.625rem; padding-bottom: 0.625rem; font-size: 0.875rem; color: var(--color-graphite-700); }
+.zv-table th, .zv-table td { height: auto; padding: 0.75rem 1rem; font-size: 1rem; vertical-align: middle; border-right: 0; }
+.zv-table thead th { background: var(--color-teal-50); padding-top: 0.625rem; padding-bottom: 0.625rem; font-size: 0.8125rem; font-weight: 600; color: var(--color-graphite-700); }
 .zv-table tr > :first-child { padding-left: 1.5rem; }
 .zv-table tr > :last-child { padding-right: 1.5rem; }
 .zv-table td { color: var(--color-graphite-800); }
 .zv-table tbody th { background: transparent; font-weight: 400; white-space: normal; text-align: left; border-bottom: 0.0625rem solid var(--color-graphite-100); }
 .zv-table tbody tr { transition: background 0.15s; }
 .zv-table tbody tr:hover { background: transparent; }
-.zv-table tbody tr.is-hl { background: var(--color-teal-50); }
+.zv-table tbody tr.is-hl { background: var(--color-teal-75); }
 .zv-table tbody tr:last-child th { border-bottom: none; }
-.zv-table .zv-num { width: 9rem; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.zv-table .zv-num { width: 7.5rem; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .zv-country { display: flex; align-items: center; gap: 0.875rem; }
-.zv-flag { flex: none; display: block; width: 1.875rem; height: 1.25rem; border-radius: var(--radius-sm); outline: 0.0625rem solid var(--color-graphite-200); outline-offset: -0.0625rem; }
+.zv-flag { flex: none; display: block; width: 1.5rem; height: 1rem; border-radius: var(--radius-sm); outline: 0.0625rem solid var(--color-graphite-200); outline-offset: -0.0625rem; }
 .zv-country__text { min-width: 0; }
 .zv-country__name { display: block; font-weight: 700; color: var(--color-digital-black); }
 .zv-m-time { display: none; font-size: 0.875rem; color: var(--color-graphite-700); white-space: nowrap; }
 .zv-price { display: block; font-weight: 700; color: var(--color-digital-black); }
-.zv-price-sub { display: block; font-size: 0.875rem; font-weight: 600; color: var(--color-teal); }
+/* Table: every value in its own column on one right edge — the free-shipping threshold included, so all rows share one structure */
+.zv-table .zv-free { font-weight: 600; color: var(--color-teal); }
+.zv-table .zv-free--none { font-weight: 400; color: var(--color-graphite-600); }
+/* phones: the threshold moves under the price, the extra column goes */
+.zv-m-free { display: none; font-size: 0.875rem; font-weight: 600; color: var(--color-teal); white-space: normal; }
 .zv-strong { font-weight: 700; color: var(--color-digital-black); }
 /* Sperrgut prices = kit price list (v2.47/v2.48): weight left, price right on hairlines — same rows as the price table */
 .zv-weights { display: grid; margin: 0; }
@@ -106,7 +122,12 @@ html { scrollbar-gutter: stable; }
 
 /* Action links (open details, switch to a tab) */
 .zv-more { display: inline-flex; align-items: center; gap: 0.25rem; min-height: 1.5rem; padding: 0; border: 0; background: none; text-align: left; white-space: nowrap; font: 500 0.875rem/1.5 var(--font-family); color: var(--color-teal); cursor: pointer; transition: color 0.15s; }
-.zv-card__bar .zv-more { min-height: 2.75rem; font-size: 1rem; }   /* 44 px tap target (WCAG 2.5.5) */
+/* Disclosure toggles in the card foot: a clear control, not a text link — chevron in a Teal 50 circle first,
+   label in ink; hover / keyboard focus = colour only (teal label, darker circle); 44 px tap target (WCAG 2.5.5) */
+.zv-card__bar .zv-more { min-height: 2.75rem; gap: 0.625rem; font-size: 1rem; font-weight: 600; color: var(--color-digital-black); }
+.zv-more__icon { display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--color-teal-50); color: var(--color-teal); transition: background 0.15s; }   /* the icon stays 16 px, the circle is its tile */
+.zv-card__bar .zv-more:hover, .zv-card__bar .zv-more:focus-visible { color: var(--color-teal); text-decoration: none; }
+.zv-card__bar .zv-more:hover .zv-more__icon, .zv-card__bar .zv-more:focus-visible .zv-more__icon, .zv-card__bar .zv-more[aria-expanded="true"] .zv-more__icon { background: var(--color-teal-75); }
 .zv-more:hover, .zv-more:focus-visible { color: var(--color-teal-600); text-decoration: underline; text-underline-offset: 0.2em; outline: none; }
 .zv-more svg { width: 1rem; height: 1rem; transition: transform 0.25s ease; }
 .zv-more[aria-expanded="true"] svg { transform: rotate(180deg); }
@@ -114,14 +135,14 @@ html { scrollbar-gutter: stable; }
 /* ── Country list (Lieferländer tab): hover / focus shows the country on the map ── */
 .zv-countries { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(14, auto); grid-auto-flow: column; column-gap: 0.5rem; margin: 0; padding: 0 1rem 1rem; }
 .zv-country-btn { display: flex; align-items: center; gap: 0.625rem; width: 100%; min-height: 2.5rem; padding: 0.375rem 0.5rem; border: 0; border-radius: var(--radius); background: none; font: 400 1rem/1.35 var(--font-family); color: var(--color-graphite-800); text-align: left; cursor: pointer; transition: background 0.15s, color 0.15s; }
-.zv-country-btn:hover, .zv-country-btn:focus-visible, .zv-country-btn.is-hl { outline: none; background: var(--color-paper); color: var(--color-teal); }
+.zv-country-btn:hover, .zv-country-btn:focus-visible, .zv-country-btn.is-hl { outline: none; background: var(--color-teal-50); color: var(--color-teal); }
 .zv-list-flag { flex: none; display: block; width: 1.5rem; height: 1.125rem; border-radius: var(--radius-sm); outline: 0.0625rem solid var(--color-graphite-200); outline-offset: -0.0625rem; }
 
 /* ── Delivery map ── */
 .zv-map { position: relative; flex: 1 1 auto; min-height: 0; }
 .zv-map__svg { display: block; width: 100%; height: auto; max-height: 34rem; overflow: visible; }
 .zv-map__land path, .zv-map__zones path { stroke: var(--color-white); stroke-width: 0.75; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: opacity 0.2s; }
-.zv-map__land path { fill: var(--color-paper); }
+.zv-map__land path { fill: var(--color-teal-50); }
 .zv-map .zv-c--a { fill: var(--zone-a); color: var(--zone-a); }
 .zv-map .zv-c--b { fill: var(--zone-b); color: var(--zone-b); }
 .zv-map .zv-c--c { fill: var(--zone-c); color: var(--zone-c); }
@@ -149,40 +170,49 @@ html { scrollbar-gutter: stable; }
 .zv-legend__sw--a { background: var(--zone-a); }
 .zv-legend__sw--b { background: var(--zone-b); }
 .zv-legend__sw--c { background: var(--zone-c); }
-.zv-legend__sw--none { background: var(--color-paper); outline: 0.0625rem solid var(--color-graphite-300); outline-offset: -0.0625rem; }
+.zv-legend__sw--none { background: var(--color-teal-50); outline: 0.0625rem solid var(--color-graphite-300); outline-offset: -0.0625rem; }
 
-/* ── Payment methods: grouped like the live page (Direkt · Klarna · PayPal Checkout · Mollie) ── */
-.zv-pay-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 0 1.5rem 1.5rem; }
-.zv-pay-col { display: grid; gap: 1.5rem; align-content: start; }
-.zv-pay-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 1.75rem; margin: 0 0 0.375rem; }
-.zv-pay-head .overline { margin: 0; }
-.zv-pay { list-style: none; margin: 0; padding: 0; }
-.zv-pay__item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.375rem 0.75rem; min-height: 3rem; padding: 0.5rem 0; border-top: 0.0625rem solid var(--color-graphite-200); }
-.zv-pay__name { flex: 1 1 7rem; min-width: 0; font-weight: 700; line-height: 1.4; color: var(--color-digital-black); }   /* logos drop under the name when the row is too narrow */
-.zv-pay .zv-tiles { justify-content: flex-end; }
+/* ── Payment methods: grouped by when the customer pays (Sofort · Später · In Raten · Vorab).
+   Every row has the same anatomy: name + provider line left, logo(s) or badge on one right edge. ── */
+.zv-paygrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 0.25rem 1.5rem 1.75rem; }
+.zv-paygrid__col { display: grid; gap: 2rem; align-content: start; }
+.zv-paygroup__title { margin: 0; font-size: var(--text-h4-size); font-weight: 700; line-height: 1.375; letter-spacing: -0.005em; color: var(--color-digital-black); }
+.zv-paygroup__desc { margin: 0.125rem 0 0.75rem; font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-600); }
+.zv-pay { list-style: none; margin: 0; padding: 0; border-top: 0.0625rem solid var(--color-graphite-200); }
+.zv-pay__item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.375rem 1rem; min-height: 3.5rem; padding: 0.625rem 0; border-bottom: 0.0625rem solid var(--color-graphite-200); }
+.zv-pay__text { flex: 1 1 10rem; min-width: 0; display: grid; gap: 0.0625rem; }   /* logos drop under the text when the row is too narrow */
+.zv-pay__name { font-weight: 600; line-height: 1.4; color: var(--color-digital-black); }
+.zv-pay__via { font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-600); }
+.zv-pay .zv-tiles { display: flex; gap: 0.375rem; justify-content: flex-end; }
 .zv-pay .badge { flex: none; }
-.zv-pay .badge--neutral { background: var(--color-paper); }
+.zv-pay .badge--neutral { background: var(--color-teal-50); }
+@media (min-width: 64rem) {
+  .zv-paygrid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; }
+}
+.fza-section, .fza-support { background: var(--color-teal-50); }
 
 /* ── Card foot: conditions on demand ── */
 .zv-card__foot { margin-top: auto; border-top: 0.0625rem solid var(--color-graphite-200); }
 .zv-card__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; min-height: 3.25rem; padding: 0.5rem 1.5rem; }
 .zv-card__meta { font-size: 0.875rem; color: var(--color-graphite-600); }
+/* payment bar: the two documents that govern payment, where the Versand bar shows its price note */
+.zv-card__links { display: flex; gap: 1.25rem; }
+.zv-card__links a { font-size: 0.875rem; color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.2em; transition: color 0.15s; }
+.zv-card__links a:hover, .zv-card__links a:focus-visible { color: var(--color-teal-600); outline: none; }
 .zv-fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 400ms cubic-bezier(.22, 1, .36, 1); }
 .zv-fold.is-open { grid-template-rows: 1fr; }
 .zv-fold__inner { overflow: hidden; min-height: 0; }
-/* Conditions: short label left, the live wording right (kit info grid v2.48), 16 px, max ~80 characters per line */
+/* Conditions: short label left, the live wording right (kit info grid v2.48), text across the full card width, 16 px */
 .zv-terms { margin: 0; padding: 0 1.5rem 1.5rem; }
-.zv-term { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 42rem); gap: 0.25rem 2rem; padding: 1rem 0; border-top: 0.0625rem solid var(--color-graphite-200); }
+.zv-term { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 0.25rem 2rem; padding: 1rem 0; border-top: 0.0625rem solid var(--color-graphite-200); }
 .zv-term dt { font-weight: 700; line-height: 1.6; color: var(--color-digital-black); }
 .zv-term dd { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--color-graphite-800); }
 
 /* ── Responsive ── */
 @media (min-width: 40rem) {
-  .zv-pay-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
   .zv-countries { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(10, auto); padding: 0 1rem 1rem; }
 }
 @media (min-width: 64rem) {
-  .zv-pay-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 74.9375rem) {
   .zv-panels > .seg-tabs__panel.is-off { display: none; }
@@ -190,8 +220,11 @@ html { scrollbar-gutter: stable; }
 }
 /* map beside the data only where the table keeps all three columns (≥ 1200 px) */
 @media (min-width: 75rem) {
-  .zv-country-btn { min-height: 2.25rem; padding-top: 0.25rem; padding-bottom: 0.25rem; }
-  .zv-ship { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "head map" "data map"; grid-template-rows: auto 1fr; }
+  .zv-country-btn { min-height: 2rem; padding-top: 0.25rem; padding-bottom: 0.25rem; }
+  .zv-weight { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+  .zv-ship { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "head head" "data map"; grid-template-rows: auto 1fr; }
+  .zv-ship__head { padding-bottom: 1.5rem; border-bottom: 0.0625rem solid var(--color-graphite-200); }
+  .zv-ship__data { padding-top: 1.25rem; }
   .zv-ship__map { padding: 1.25rem 1.5rem; border-top: 0; border-bottom: 0; border-left: 0.0625rem solid var(--color-graphite-200); }
   .zv-map__svg { position: absolute; inset: 0; height: 100%; max-height: none; }
 }
@@ -212,26 +245,22 @@ html { scrollbar-gutter: stable; }
   .zv-table .zv-num { width: 1%; }
   .zv-table .zv-col-time { display: none; }
   .zv-m-time { display: block; }
-  .zv-price-sub { white-space: normal; }
+  .zv-table .zv-col-free { display: none; }
+  .zv-m-free { display: block; }
+
   .zv-country { align-items: flex-start; }
   .zv-flag { margin-top: 0.125rem; }
   .zv-legend { grid-template-columns: auto; }
   .zv-countries { padding: 0 0.75rem 1rem; }
   .zv-country-btn { font-size: 0.875rem; }
-  .zv-pay-groups { padding: 0 1.25rem 1.25rem; }
+  .zv-paygrid { padding: 0.25rem 1.25rem 1.5rem; }
   .zv-card__bar { padding: 0.5rem 1.25rem; }
   .zv-terms { padding: 0 1.25rem 1.25rem; }
   .zv-term { grid-template-columns: minmax(0, 1fr); padding: 0.875rem 0; }
 }
-/* fact strip on phones: two tiles side by side, the carriers tile across the full width */
-@media (max-width: 30rem) {
-  .zv-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); }
-  .zv-fact:last-child { grid-column: 1 / -1; }
-}
 /* very small phones and foldables (≤ 360 px, down to 260 px): tighter insets, nothing leaves its card */
 @media (max-width: 22.5rem) {
-  .zv-facts { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-  .zv-fact:last-child { grid-column: auto; }
+  .zv-fact { padding: 0.875rem 1rem; }
   .zv-country { flex-direction: column; gap: 0.5rem; }
   .zv-flag { margin-top: 0; }
   .zv-card__head { padding: 1rem 1rem 0.875rem; }
@@ -247,7 +276,7 @@ html { scrollbar-gutter: stable; }
   .zv-country-btn { gap: 0.5rem; padding: 0.375rem; hyphens: auto; }
   .zv-card__title, .zv-country__name { hyphens: auto; }
   .zv-more { white-space: normal; }
-  .zv-pay-groups { padding: 0 1rem 1rem; }
+  .zv-paygrid { padding: 0.25rem 1rem 1.25rem; }
   .zv-card__bar { padding: 0.5rem 1rem; }
   .zv-terms { padding: 0 1rem 1rem; }
 }
@@ -282,28 +311,31 @@ html { scrollbar-gutter: stable; }
         <div class="zv-ship">
           <header class="zv-card__head zv-ship__head">
             <h2 class="zv-card__title" id="versand-title">Versand</h2>
-            <dl class="zv-facts">
+            <div class="zv-facts" role="group" aria-label="Versand auf einen Blick">
               <div class="zv-fact">
-                <dt>Versandkostenfrei</dt>
-                <dd class="zv-fact__value">ab 99,00&nbsp;€</dd>
-                <dd class="zv-fact__sub">Deutschland und Österreich</dd>
+                <span class="zv-fact__icon"><svg aria-hidden="true" data-icon="FEA-29-preisvorteil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 3.5H19a1.5 1.5 0 0 1 1.5 1.5v6.4a1.5 1.5 0 0 1-.44 1.06l-7.6 7.6a1.5 1.5 0 0 1-2.12 0l-6.4-6.4a1.5 1.5 0 0 1 0-2.12l7.6-7.6a1.5 1.5 0 0 1 1.06-.44z"/><circle cx="16.25" cy="7.75" r="1.5"/><path d="M9 12.5h5.5"/></svg></span>
+                <span class="zv-fact__label">Versandkostenfrei</span>
+                <span class="zv-fact__value">ab 99,00&nbsp;€</span>
+                <span class="zv-fact__sub">Deutschland, Österreich</span>
               </div>
               <div class="zv-fact">
-                <dt>Lieferländer</dt>
-                <dd class="zv-fact__value">28</dd>
-                <dd class="zv-fact__sub">Deutschland und 27 weitere</dd>
+                <span class="zv-fact__icon"><svg aria-hidden="true" data-icon="STA-10-herkunft-uebersetzt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M3.5 12h17M12 3.2c2.3 2.4 3.4 5.4 3.4 8.8s-1.1 6.4-3.4 8.8c-2.3-2.4-3.4-5.4-3.4-8.8s1.1-6.4 3.4-8.8z"/></svg></span>
+                <span class="zv-fact__label">Lieferländer</span>
+                <span class="zv-fact__value">28</span>
+                <span class="zv-fact__sub">in Europa</span>
               </div>
               <div class="zv-fact">
-                <dt>Versandpartner</dt>
-                <dd class="zv-fact__value">
-                  <ul class="ft-pay ft-pay--m zv-tiles">
-                    <li class="ship-dhl"><span class="sr-only">DHL</span></li>
-                    <li class="ship-dpd"><span class="sr-only">DPD</span></li>
-                  </ul>
-                </dd>
-                <dd class="zv-fact__sub">Paket und Sperrgut</dd>
+                <span class="zv-fact__icon"><svg aria-hidden="true" data-icon="USP-03-lieferung" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(1.97 3.99) scale(0.7042)" stroke-width="2.13"><path d="M4 18.56H2.17A1.42 1.42 0 0 1 .75 17.15V2.16A1.41 1.41 0 0 1 2.17.75h13.31a1.41 1.41 0 0 1 1.41 1.41v2.55h3.38c.38 0 .74.15 1 .41l6.04 6.04c.27.27.42.63.42 1v4.97a1.41 1.41 0 0 1-1.42 1.41h-1.2"/><path d="M16.89 4.71v8.02M10.89 18.56h7.33M20.1 10.4c.7.75 1.85 1.72 3.5 2.25 1.45.46 2.8.4 3.6.25"/><circle cx="7.44" cy="18.56" r="3.45"/><circle cx="21.67" cy="18.56" r="3.45"/></g></svg></span>
+                <span class="zv-fact__label">Versandpartner</span>
+                <span class="zv-fact__value">
+                  <span class="ft-pay ft-pay--m zv-tiles">
+                    <span class="zv-tile ship-dhl"><span class="sr-only">DHL</span></span>
+                    <span class="zv-tile ship-dpd"><span class="sr-only">DPD</span></span>
+                  </span>
+                </span>
+                <span class="zv-fact__sub">Paket und Sperrgut</span>
               </div>
-            </dl>
+            </div>
           </header>
 
           <div class="zv-ship__map">
@@ -347,6 +379,7 @@ html { scrollbar-gutter: stable; }
                       <th scope="col">Versandland</th>
                       <th scope="col" class="zv-num zv-col-time">Lieferzeit</th>
                       <th scope="col" class="zv-num">Kosten</th>
+                      <th scope="col" class="zv-num zv-col-free">Gratis ab</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -358,7 +391,8 @@ html { scrollbar-gutter: stable; }
                         </span>
                       </th>
                       <td class="zv-num zv-col-time">1&#8288;–&#8288;3 Werktage</td>
-                      <td class="zv-num"><span class="zv-price">4,95&nbsp;€</span><span class="zv-price-sub">gratis&nbsp;ab 99,00&nbsp;€</span></td>
+                      <td class="zv-num"><span class="zv-price">4,95&nbsp;€</span><span class="zv-m-free">gratis&nbsp;ab 99,00&nbsp;€</span></td>
+                      <td class="zv-num zv-free zv-col-free">99,00&nbsp;€</td>
                     </tr>
                     <tr data-show="AT">
                       <th scope="row">
@@ -368,7 +402,8 @@ html { scrollbar-gutter: stable; }
                         </span>
                       </th>
                       <td class="zv-num zv-col-time">2&#8288;–&#8288;4 Werktage</td>
-                      <td class="zv-num"><span class="zv-price">4,95&nbsp;€</span><span class="zv-price-sub">gratis&nbsp;ab 99,00&nbsp;€</span></td>
+                      <td class="zv-num"><span class="zv-price">4,95&nbsp;€</span><span class="zv-m-free">gratis&nbsp;ab 99,00&nbsp;€</span></td>
+                      <td class="zv-num zv-free zv-col-free">99,00&nbsp;€</td>
                     </tr>
                     <tr data-show="b">
                       <th scope="row">
@@ -383,6 +418,7 @@ html { scrollbar-gutter: stable; }
                       </th>
                       <td class="zv-num zv-col-time">3&#8288;–&#8288;5 Werktage</td>
                       <td class="zv-num"><span class="zv-price">9,90&nbsp;€</span></td>
+                      <td class="zv-num zv-free zv-free--none zv-col-free"><span aria-hidden="true">–</span><span class="sr-only">kein Gratisversand</span></td>
                     </tr>
                     <tr data-show="GB">
                       <th scope="row">
@@ -393,6 +429,7 @@ html { scrollbar-gutter: stable; }
                       </th>
                       <td class="zv-num zv-col-time">3&#8288;–&#8288;5 Werktage</td>
                       <td class="zv-num"><span class="zv-price">19,90&nbsp;€</span></td>
+                      <td class="zv-num zv-free zv-free--none zv-col-free"><span aria-hidden="true">–</span><span class="sr-only">kein Gratisversand</span></td>
                     </tr>
                   </tbody>
                 </table>
@@ -452,7 +489,7 @@ html { scrollbar-gutter: stable; }
 
         <div class="zv-card__foot">
           <div class="zv-card__bar">
-            <button class="zv-more" type="button" id="btn-lieferbedingungen" aria-expanded="false" aria-controls="lieferbedingungen"><span>Lieferbedingungen</span><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button>
+            <button class="zv-more" type="button" id="btn-lieferbedingungen" aria-expanded="false" aria-controls="lieferbedingungen"><span class="zv-more__icon"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span><span>Lieferbedingungen</span></button>
             <span class="zv-card__meta">Alle Preise inkl. gesetzlicher MwSt.</span>
           </div>
           <div class="zv-fold" id="lieferbedingungen" role="region" aria-labelledby="btn-lieferbedingungen" inert>
@@ -476,55 +513,58 @@ html { scrollbar-gutter: stable; }
           </div>
         </header>
 
-        <div class="zv-pay-groups">
-          <div class="zv-pay-col">
-            <div class="zv-pay-group">
-              <div class="zv-pay-head"><p class="overline">Direkt bei Metzler</p></div>
-              <ul class="zv-pay">
-                <li class="zv-pay__item"><span class="zv-pay__name">Vorkasse per Überweisung</span><ul class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><li class="pay-vorkasse"></li></ul></li>
-                <li class="zv-pay__item"><span class="zv-pay__name">Kreditkarte</span><ul class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><li class="pay-visa"></li><li class="pay-mastercard"></li><li class="pay-ae"></li></ul></li>
-                <li class="zv-pay__item"><span class="zv-pay__name">Rechnung</span><span class="badge badge--neutral">Nur Behörden</span></li>
-              </ul>
-            </div>
-            <div class="zv-pay-group">
-              <div class="zv-pay-head"><p class="overline">Über Mollie</p></div>
-              <ul class="zv-pay">
-                <li class="zv-pay__item"><span class="zv-pay__name">Rechnung (über Klarna)</span></li>
-              </ul>
-            </div>
-          </div>
-          <div class="zv-pay-group">
-            <div class="zv-pay-head"><p class="overline">Über Klarna</p><ul class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><li class="pay-klarna"></li></ul></div>
+        <div class="zv-paygrid">
+          <section class="zv-paygroup" aria-labelledby="pg-sofort">
+            <h3 class="zv-paygroup__title" id="pg-sofort">Sofort bezahlen</h3>
+            <p class="zv-paygroup__desc">Die Zahlung erfolgt direkt beim Bestellen.</p>
             <ul class="zv-pay">
-              <li class="zv-pay__item"><span class="zv-pay__name">Sofortüberweisung</span></li>
-              <li class="zv-pay__item"><span class="zv-pay__name">Rechnung</span></li>
-              <li class="zv-pay__item"><span class="zv-pay__name">Ratenkauf</span></li>
-              <li class="zv-pay__item"><span class="zv-pay__name">Lastschrift</span></li>
-              <li class="zv-pay__item"><span class="zv-pay__name">Kreditkarte</span></li>
+                <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">PayPal</span><span class="zv-pay__via">über PayPal Checkout</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-paypal"></span></span></li>
+                <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">PayPal Express</span><span class="zv-pay__via">über PayPal Checkout</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-paypal"></span></span></li>
+                <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">Kreditkarte</span><span class="zv-pay__via">direkt, über Klarna oder PayPal Checkout</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-visa"></span><span class="zv-tile pay-mastercard"></span><span class="zv-tile pay-ae"></span></span></li>
+                <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">Apple Pay</span><span class="zv-pay__via">über PayPal Checkout</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-apple"></span></span></li>
+                <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">Google Pay</span><span class="zv-pay__via">über PayPal Checkout</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-google"></span></span></li>
+                <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">Sofortüberweisung</span><span class="zv-pay__via">über Klarna</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span></li>
+                <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">Lastschrift</span><span class="zv-pay__via">über Klarna</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span></li>
             </ul>
-          </div>
-          <div class="zv-pay-group">
-            <div class="zv-pay-head"><p class="overline">Über PayPal Checkout</p><ul class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><li class="pay-paypal"></li></ul></div>
-            <ul class="zv-pay">
-              <li class="zv-pay__item"><span class="zv-pay__name">PayPal</span></li>
-              <li class="zv-pay__item"><span class="zv-pay__name">PayPal Express</span></li>
-              <li class="zv-pay__item"><span class="zv-pay__name">Kreditkarte</span></li>
-              <li class="zv-pay__item"><span class="zv-pay__name">„Später bezahlen“</span></li>
-              <li class="zv-pay__item"><span class="zv-pay__name">Apple Pay</span><ul class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><li class="pay-apple"></li></ul></li>
-              <li class="zv-pay__item"><span class="zv-pay__name">Google Pay</span><ul class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><li class="pay-google"></li></ul></li>
-            </ul>
+          </section>
+          <div class="zv-paygrid__col">
+            <section class="zv-paygroup" aria-labelledby="pg-spaeter">
+              <h3 class="zv-paygroup__title" id="pg-spaeter">Später bezahlen</h3>
+              <p class="zv-paygroup__desc">Sie bezahlen nach der Bestellung.</p>
+              <ul class="zv-pay">
+                  <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">Rechnung</span><span class="zv-pay__via">über Klarna, auch via Mollie</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span></li>
+                  <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">„Später bezahlen“</span><span class="zv-pay__via">über PayPal Checkout</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-paypal"></span></span></li>
+                  <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">Rechnung</span><span class="zv-pay__via">direkt bei Metzler, zahlbar in 14 Tagen</span></span><span class="badge badge--neutral">Nur Behörden</span></li>
+              </ul>
+            </section>
+            <section class="zv-paygroup" aria-labelledby="pg-raten">
+              <h3 class="zv-paygroup__title" id="pg-raten">In Raten bezahlen</h3>
+              <p class="zv-paygroup__desc">Sie zahlen den Betrag in Raten.</p>
+              <ul class="zv-pay">
+                  <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">Ratenkauf</span><span class="zv-pay__via">über Klarna, auch „Bezahle in 3 Raten“</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span></li>
+              </ul>
+            </section>
+            <section class="zv-paygroup" aria-labelledby="pg-vorab">
+              <h3 class="zv-paygroup__title" id="pg-vorab">Vorab per Überweisung</h3>
+              <p class="zv-paygroup__desc">Die Lieferzeit beginnt mit Ihrer Zahlungsanweisung.</p>
+              <ul class="zv-pay">
+                  <li class="zv-pay__item"><span class="zv-pay__text"><span class="zv-pay__name">Vorkasse</span><span class="zv-pay__via">Überweisung direkt an Metzler</span></span><span class="ft-pay ft-pay--m zv-tiles" aria-hidden="true"><span class="zv-tile pay-vorkasse"></span></span></li>
+              </ul>
+            </section>
           </div>
         </div>
 
         <div class="zv-card__foot">
           <div class="zv-card__bar">
-            <button class="zv-more" type="button" id="btn-zahlungsdetails" aria-expanded="false" aria-controls="zahlungsdetails"><span>Weitere Einzelheiten zur Zahlung</span><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button>
+            <button class="zv-more" type="button" id="btn-zahlungsdetails" aria-expanded="false" aria-controls="zahlungsdetails"><span class="zv-more__icon"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span><span>Weitere Einzelheiten zur Zahlung</span></button>
+            <span class="zv-card__links"><a href="https://edelstahl-tuerklingel.de/AGB">AGB</a><a href="https://edelstahl-tuerklingel.de/Widerrufsrecht">Widerrufsrecht</a></span>
           </div>
           <div class="zv-fold" id="zahlungsdetails" role="region" aria-labelledby="btn-zahlungsdetails" inert>
             <div class="zv-fold__inner">
               <dl class="zv-terms">
                 <div class="zv-term"><dt>Rechnung</dt><dd>Die Zahlung per Rechnung ist nur für Behörden und öffentliche Institutionen möglich.</dd></div>
                 <div class="zv-term"><dt>Zahlungsziel</dt><dd>Der Rechnungsbetrag ist bei Zahlung auf Rechnung innerhalb von 14 Tagen auszugleichen.</dd></div>
+                <div class="zv-term"><dt>Klarna</dt><dd>Die Zahlung über Klarna erfolgt jeweils an Klarna. Die Nutzung der Zahlungsarten Rechnung, Ratenkauf und Lastschrift setzt eine positive Bonitätsprüfung voraus.</dd></div>
                 <div class="zv-term"><dt>Kreditkarte</dt><dd>Bei Zahlung per Kreditkarte (ohne Nutzung eines Zahlungsdienstleisters) erfolgt die Belastung Ihres Kreditkartenkontos mit Vertragsschluss.</dd></div>
               </dl>
             </div>
