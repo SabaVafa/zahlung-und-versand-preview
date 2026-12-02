@@ -102,7 +102,9 @@ html { scrollbar-gutter: stable; }
 .zv-table tr > :last-child { padding-right: 1.5rem; }
 .zv-table td { color: var(--color-graphite-800); }
 .zv-table tbody th { background: transparent; font-weight: 400; white-space: normal; text-align: left; border-bottom: 0.0625rem solid var(--color-graphite-100); }
-.zv-table tbody tr { transition: background 0.15s; }
+/* one row rhythm: every row starts at the height of the tallest (Übrige EU-Länder with its link), so when the
+   panel stretches the table the extra space is shared equally and all rows stay the same height */
+.zv-table tbody tr { height: 4.75rem; transition: background 0.15s; }
 .zv-table tbody tr:hover { background: transparent; }
 .zv-table tbody tr.is-hl { background: var(--color-teal-75); }
 .zv-table tbody tr:last-child th { border-bottom: none; }
@@ -274,6 +276,7 @@ html { scrollbar-gutter: stable; }
   .zv-table tr > :first-child { padding-left: 1.25rem; }
   .zv-table tr > :last-child { padding-right: 1.25rem; }
   .zv-table .zv-num { width: 1%; }
+  .zv-table tbody tr { height: 5.75rem; }   /* stacked cells: same base height for every row */
   .zv-table .zv-col-time { display: none; }
   .zv-m-time { display: block; }
   .zv-table .zv-col-free { display: none; }
