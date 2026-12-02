@@ -146,7 +146,8 @@ const zonePaths = out.zones.map((z) => {
 
 const svg = `<svg class="zv-map__svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin meet" role="img" aria-labelledby="zv-map-title">
 <title id="zv-map-title">Karte der Lieferländer: Deutschland und 27 weitere Länder Europas – alle Länder auch in der Liste „Lieferländer“</title>
-<g class="zv-map__land">${out.land.join('')}</g>
+<defs><radialGradient id="zv-land-fade" gradientUnits="userSpaceOnUse" cx="480" cy="520" r="520" gradientTransform="translate(480 520) scale(1.35 1) translate(-480 -520)"><stop offset="0.58" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient><mask id="zv-land-mask" maskUnits="userSpaceOnUse" x="-400" y="-100" width="1800" height="1500"><rect x="-400" y="-100" width="1800" height="1500" fill="url(#zv-land-fade)"/></mask></defs>
+<g class="zv-map__land" mask="url(#zv-land-mask)">${out.land.join('')}</g>
 <g class="zv-map__zones">${zonePaths.join('')}</g>
 <g class="zv-map__marks">${out.marks.join('')}</g>
 <path class="zv-map__hl" d=""/>
