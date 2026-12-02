@@ -35,9 +35,15 @@ html { scrollbar-gutter: stable; }
 /* kit footer tiles on a light surface: hairline instead of the footer's teal outline */
 .zv-tiles { list-style: none; margin: 0; padding: 0; flex: none; }
 .zv-tiles li { outline: 0.0625rem solid var(--color-graphite-300); outline-offset: -0.0625rem; }
-/* carriers: label + logos as one unit, centred on the title line */
-.zv-carriers { display: flex; align-items: center; gap: 0.625rem; min-height: 2rem; }
-.zv-carriers__label { font-size: 0.875rem; color: var(--color-graphite-600); white-space: nowrap; }
+/* Card heading: title + one fact strip (kit fact pattern: label · bold value · sub line).
+   Tiles in Paper, every part on one line across the strip (subgrid), carriers are data, not decoration. */
+.zv-ship__head { display: block; }
+.zv-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 0.5rem; margin: 1rem 0 0; }
+.zv-fact { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0.125rem; align-content: start; min-width: 0; padding: 0.75rem 1rem; background: var(--color-paper); border-radius: var(--radius); }
+.zv-fact dt { font-size: 0.75rem; font-weight: 500; line-height: 1.4; color: var(--color-graphite-600); }
+.zv-fact__value { display: flex; align-items: center; min-height: 1.75rem; margin: 0; font-size: var(--text-h3-size); font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--color-digital-black); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.zv-fact__sub { margin: 0; font-size: 0.75rem; line-height: 1.4; color: var(--color-graphite-600); }
+.zv-fact .zv-tiles { display: flex; gap: 0.375rem; }
 
 /* ── Versand card: data left, map right (phones: head · map · data) ──
    Zones = one ordered ramp on the kit accent gradient (mint → teal), darker = core market.
@@ -217,8 +223,15 @@ html { scrollbar-gutter: stable; }
   .zv-terms { padding: 0 1.25rem 1.25rem; }
   .zv-term { grid-template-columns: minmax(0, 1fr); padding: 0.875rem 0; }
 }
+/* fact strip on phones: two tiles side by side, the carriers tile across the full width */
+@media (max-width: 30rem) {
+  .zv-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); }
+  .zv-fact:last-child { grid-column: 1 / -1; }
+}
 /* very small phones and foldables (≤ 360 px, down to 260 px): tighter insets, nothing leaves its card */
 @media (max-width: 22.5rem) {
+  .zv-facts { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .zv-fact:last-child { grid-column: auto; }
   .zv-country { flex-direction: column; gap: 0.5rem; }
   .zv-flag { margin-top: 0; }
   .zv-card__head { padding: 1rem 1rem 0.875rem; }
@@ -268,17 +281,29 @@ html { scrollbar-gutter: stable; }
       <article class="card zv-card" id="versand" aria-labelledby="versand-title">
         <div class="zv-ship">
           <header class="zv-card__head zv-ship__head">
-            <div class="zv-card__titles">
-              <h2 class="zv-card__title" id="versand-title">Versand</h2>
-              <p class="zv-card__sub">Gratis ab 99,00&nbsp;€ nach Deutschland und Österreich</p>
-            </div>
-            <div class="zv-carriers">
-              <span class="zv-carriers__label" id="zv-carriers-label">Versand mit</span>
-              <ul class="ft-pay ft-pay--m zv-tiles" aria-labelledby="zv-carriers-label">
-                <li class="ship-dhl"><span class="sr-only">DHL</span></li>
-                <li class="ship-dpd"><span class="sr-only">DPD</span></li>
-              </ul>
-            </div>
+            <h2 class="zv-card__title" id="versand-title">Versand</h2>
+            <dl class="zv-facts">
+              <div class="zv-fact">
+                <dt>Versandkostenfrei</dt>
+                <dd class="zv-fact__value">ab 99,00&nbsp;€</dd>
+                <dd class="zv-fact__sub">Deutschland und Österreich</dd>
+              </div>
+              <div class="zv-fact">
+                <dt>Lieferländer</dt>
+                <dd class="zv-fact__value">28</dd>
+                <dd class="zv-fact__sub">Deutschland und 27 weitere</dd>
+              </div>
+              <div class="zv-fact">
+                <dt>Versandpartner</dt>
+                <dd class="zv-fact__value">
+                  <ul class="ft-pay ft-pay--m zv-tiles">
+                    <li class="ship-dhl"><span class="sr-only">DHL</span></li>
+                    <li class="ship-dpd"><span class="sr-only">DPD</span></li>
+                  </ul>
+                </dd>
+                <dd class="zv-fact__sub">Paket und Sperrgut</dd>
+              </div>
+            </dl>
           </header>
 
           <div class="zv-ship__map">
