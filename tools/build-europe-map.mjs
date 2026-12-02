@@ -94,9 +94,8 @@ const padX = (frame[2] - frame[0]) * 0.035, padY = (frame[3] - frame[1]) * 0.03;
 frame = [frame[0] - padX, frame[1] - padY, frame[2] + padX, frame[3] + padY];
 const W = 1000, scale = W / (frame[2] - frame[0]), H = Math.round((frame[3] - frame[1]) * scale);
 const toView = ([x, y]) => [(x - frame[0]) * scale, (y - frame[1]) * scale];
-// land is drawn past the frame (sideways and south), so a wider or taller panel shows neighbours up to its edges,
-// never a cut; the map is top-aligned (xMidYMin), so nothing is needed above the frame
-const view = [-W * 0.35, -H * 0.02, W * 1.35, H * 1.3];
+// land is drawn far past the frame on every side, so the pale neighbours always run to the panel edges, never a cut
+const view = [-W * 0.7, -H * 0.45, W * 1.7, H * 1.5];
 
 // ── 2 · Project + simplify every arc once ──
 // full detail for borders of delivery countries, coarser lines for the surrounding land
@@ -148,10 +147,9 @@ const zonePaths = out.zones.map((z) => {
 
 // ── 4 · Dot raster (the Warum-Metzler map style): every grid cell whose centre lies in a country becomes one whole dot.
 // Dots are horizontal runs drawn with a zero-length dash + round caps; one path per delivery country (its zone colour)
-// and one path for all other land, which fades out towards the panel edges. The country shapes stay as invisible
+// and one path for all other land, pale and everywhere (as on the Warum-Metzler map). The country shapes stay as invisible
 // hover / tap targets on top, so tooltips, the table, the legend and the country list keep working.
 const S = 18;   // dot pitch in viewBox units (~5 px on a desktop map)
-const FADE = ([x, y]) => ((x - 480) / 702) ** 2 + ((y - 520) / 520) ** 2;   // same ellipse as the land fade mask
 const contains = (rings, x, y) => { let c = false; for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
 const runs = new Map();   // key ('land' or a country code) → path data in grid units
 const addRun = (key, i, j, n) => runs.set(key, (runs.get(key) || '') + `M${i} ${j}h${n}`);
@@ -163,15 +161,15 @@ for (let j = Math.floor(view[1] / S); (j + 0.5) * S < view[3]; j++) {
     if (x < view[2]) for (const a of areas) {
       const [x0, y0, x1, y1] = a.bbox;
       if (x < x0 || x > x1 || y < y0 || y > y1 || !contains(a.rings, x, y)) continue;
-      key = a.code || (FADE([x, y]) < 1 ? 'land' : null); break;
+      key = a.code || 'land'; break;
     }
     if (key !== cur) { if (cur) addRun(cur, start, j, i - start); cur = key; start = i; }
     if (x >= view[2]) break;
   }
 }
-// grid groups: the mask sits outside the scale, so it keeps working in viewBox units
+// grid groups: coordinates in grid units, one dot per unit
 const grid = (body) => `<g transform="translate(0 ${S / 2}) scale(${S})" fill="none" stroke-dasharray="0 1" stroke-dashoffset=".5" stroke-linecap="round">${body}</g>`;
-const landDots = `<g class="zv-dots zv-dots--land" mask="url(#zv-land-mask)">${grid(`<path d="${runs.get('land') || ''}"/>`)}</g>`;
+const landDots = `<g class="zv-dots zv-dots--land">${grid(`<path d="${runs.get('land') || ''}"/>`)}</g>`;
 const zoneDots = grid(out.zones.filter((z) => runs.has(z.code)).map((z) => `<path class="zv-dots zv-dots--${z.zone}" data-for="${z.code}" data-zone="${z.zone}" d="${runs.get(z.code)}"/>`).join(''));
 
 // Firmensitz (Reutlingen, 48.49° N / 9.20° E): white pin with a teal core and a slow pulse, as on the Warum-Metzler map;
@@ -179,9 +177,8 @@ const zoneDots = grid(out.zones.filter((z) => runs.has(z.code)).map((z) => `<pat
 const [hqX, hqY] = toView(project([9.2044, 48.4914]));
 const hq = `<g class="zv-hq" transform="translate(${f(hqX)} ${f(hqY)})"><circle class="zv-hq__ring" r="30"/><circle class="zv-hq__ring" r="30"/><circle class="zv-hq__pin" r="30"/><circle class="zv-hq__core" r="11"/></g>`;
 
-const svg = `<svg class="zv-map__svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMin meet" role="img" aria-labelledby="zv-map-title">
+const svg = `<svg class="zv-map__svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="zv-map-title">
 <title id="zv-map-title">Karte der Lieferländer: Deutschland und 27 weitere Länder Europas – alle Länder auch in der Liste „Lieferländer“</title>
-<defs><radialGradient id="zv-land-fade" gradientUnits="userSpaceOnUse" cx="480" cy="520" r="520" gradientTransform="translate(480 520) scale(1.35 1) translate(-480 -520)"><stop offset="0.58" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient><mask id="zv-land-mask" maskUnits="userSpaceOnUse" x="-400" y="-100" width="1800" height="1500"><rect x="-400" y="-100" width="1800" height="1500" fill="url(#zv-land-fade)"/></mask></defs>
 <g class="zv-map__land">${out.land.join('')}</g>
 <g class="zv-map__dots">${landDots}${zoneDots}</g>
 <g class="zv-map__zones">${zonePaths.join('')}</g>
