@@ -122,7 +122,13 @@ html { scrollbar-gutter: stable; }
 /* free shipping as a benefit line under the price (only where it applies — no empty cells) */
 .zv-m-free { display: flex; justify-content: flex-end; align-items: flex-start; gap: 0.25rem; margin-top: 0.125rem; font-size: 0.875rem; font-weight: 600; line-height: 1.35; color: var(--color-teal); white-space: nowrap; }
 .zv-m-free svg { flex: none; width: 1rem; height: 1rem; margin-top: 0.0625rem; }   /* on the first text line */
-.zv-table .zv-col-time { color: var(--color-graphite-800); white-space: nowrap; }
+.zv-table td.zv-col-time { color: var(--color-graphite-800); }   /* values only: the head label keeps the head colour */
+.zv-table .zv-col-time { white-space: nowrap; text-align: center; }   /* centred: same space left and right of the label and the values */
+@media (min-width: 48rem) {
+  /* the country column hugs its names, the spare width goes to the centred time column — the gap splits evenly
+     on both sides of the times instead of opening up behind the country names */
+  .zv-table thead th:first-child, .zv-table tbody th { width: 1%; white-space: nowrap; }
+}
 .zv-strong { font-weight: 700; color: var(--color-digital-black); }
 /* Sperrgut prices = kit price list (v2.47/v2.48): weight left, price right on hairlines — same rows as the price table */
 .zv-weights { display: grid; margin: 0; }
@@ -132,15 +138,15 @@ html { scrollbar-gutter: stable; }
 
 /* Action links (open details, switch to a tab) */
 .zv-more { display: inline-flex; align-items: center; gap: 0.25rem; min-height: 1.5rem; padding: 0; border: 0; background: none; text-align: left; white-space: nowrap; font: 500 0.875rem/1.5 var(--font-family); color: var(--color-teal); cursor: pointer; transition: color 0.15s; }
-/* Disclosure toggles in the card foot: a clear control, not a text link — chevron in a Teal 50 circle first,
-   label in ink; hover / keyboard focus = colour only (teal label, darker circle); 44 px tap target (WCAG 2.5.5) */
-.zv-card__bar .zv-more { min-height: 2.75rem; gap: 0.625rem; font-size: 1rem; font-weight: 600; color: var(--color-digital-black); }
-.zv-more__icon { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%; border: 0.0625rem solid var(--color-teal); background: var(--color-white); color: var(--color-teal); transition: background 0.15s, color 0.15s; }   /* teal ring: the control reads as one at a glance */
-.zv-more__icon svg { width: 1.25rem; height: 1.25rem; }
+/* Disclosure toggles in the card foot: label in ink, then the kit chevron (NAV-11), the same as in the FAQ —
+   grey, teal on hover / keyboard focus, turned 180° when open; 44 px tap target (WCAG 2.5.5) */
+.zv-card__bar .zv-more { min-height: 2.75rem; gap: 0.25rem; font-size: 1rem; font-weight: 600; color: var(--color-digital-black); }
+.zv-more__icon { display: grid; place-items: center; flex: none; width: 1.25rem; height: 1.25rem; color: var(--color-graphite-600); transition: color 0.15s; }
+.zv-more .zv-more__icon svg { width: 1.25rem; height: 1.25rem; }   /* the FAQ chevron size */
 .zv-card__bar .zv-more:hover, .zv-card__bar .zv-more:focus-visible { color: var(--color-teal); text-decoration: none; }
-.zv-card__bar .zv-more:hover .zv-more__icon, .zv-card__bar .zv-more:focus-visible .zv-more__icon, .zv-card__bar .zv-more[aria-expanded="true"] .zv-more__icon { background: var(--color-teal); color: var(--color-white); }
+.zv-card__bar .zv-more:hover .zv-more__icon, .zv-card__bar .zv-more:focus-visible .zv-more__icon { color: var(--color-teal); }
 .zv-more:hover, .zv-more:focus-visible { color: var(--color-teal-600); text-decoration: underline; text-underline-offset: 0.2em; outline: none; }
-.zv-more svg { width: 1rem; height: 1rem; transition: transform 0.25s ease; }
+.zv-more svg { width: 1rem; height: 1rem; transition: transform 0.2s ease; }
 .zv-more[aria-expanded="true"] svg { transform: rotate(180deg); }
 
 /* ── Country list (Lieferländer tab): hover / focus shows the country on the map ── */
@@ -217,53 +223,81 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 }
 /* head as the Versand band: Teal 50, flush with the card top and edge to edge; the white logo tiles sit on it like the fact icons */
 .zv-card__head--band { margin-bottom: 1.5rem; padding: 1.25rem 1.5rem; background: var(--color-teal-50); }
-/* One grid, every group four rows high (title + three slots): Sofort fills two sub-columns (3 + 3), Später one,
-   In Raten and Vorab share the last column; rows line up across all groups (subgrid). Each group opens with a kit icon
-   tile + title, like the Versand facts; the methods hang under the title text. No bars, no lines. Phones: stacked. */
+/* The payment methods as a table on its side: one row per group (Sofort, Später, In Raten, Vorab), the whole table
+   outlined. The group labels stand in a Paper column at the left — the price table head turned upright, short dividers
+   between the labels. The methods sit side by side in shared columns, so they line up from row to row; the first row
+   in light teal, then every other one, no lines in the body. Phones: each group outlined, its Paper band on top and
+   its methods listed below. */
 .zv-paycols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin: 0 1.5rem 1.75rem; }
-.zv-paycol { min-width: 0; }
-.zv-paycol__head { display: flex; align-items: center; gap: 0.75rem; padding-bottom: 0.375rem; }
-/* icon tile = the Versand fact tile (2.5rem, radius-lg, 20 px kit icon), here Teal 50 on the white card */
-.zv-paycol__icon { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-lg); background: var(--color-teal-50); color: var(--color-teal); }
-.zv-paycol__icon svg { width: 1.25rem; height: 1.25rem; }
-.zv-paycol__title { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.35; color: var(--color-digital-black); }
+.zv-paycol { min-width: 0; border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius); overflow: hidden; }
+/* group label = the price table head: Paper band, small tracked capitals */
+.zv-paycol__head { position: relative; display: flex; align-items: center; padding: 0.75rem 1rem; border-bottom: 0.0625rem solid var(--color-graphite-200); background: var(--color-paper); }
+.zv-paycol__title { margin: 0; font-size: 0.75rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-graphite-700); }
 .zv-paylist { display: grid; margin: 0; padding: 0; list-style: none; }
-.zv-paylist li { display: grid; align-content: start; min-height: 3.25rem; padding: 0.5rem 0 0.5rem 3.25rem; }   /* hang under the title text; names on one line per row */
+.zv-paylist li { display: grid; align-content: start; min-width: 0; padding: 1rem; }
+.zv-paylist li:nth-child(odd) { background: var(--color-teal-50); }   /* phones: the first method in light teal, then every other one */
+/* each method with its logo(s) above the name, in the kit footer tiles */
+.zv-paylist__logos { display: flex; gap: 0.25rem; margin-bottom: 0.5rem; }
+/* Rechnung for public bodies is billed by Metzler itself: a Metzler brand tile (solid teal, white kit icon) next to the brand logos */
+.zv-tiles .zv-tile--icon { display: grid; place-items: center; background: var(--color-teal); color: var(--color-white); outline-color: var(--color-teal); }
+.zv-tile--icon svg { width: 1.25rem; height: 1.25rem; }
 .zv-paylist__name { font-weight: 600; line-height: 1.4; color: var(--color-digital-black); }
 .zv-paylist__sub { font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-700); }
-@media (min-width: 40rem) {
-  /* two columns: Sofort across the top (3 + 3), below Später | In Raten + Vorab, rows aligned */
-  .zv-paycols { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(8, auto); gap: 0 1.5rem; }
-  .zv-paycol { display: grid; grid-template-rows: subgrid; }
-  .zv-paycol .zv-paylist { grid-row: 2 / -1; grid-template-rows: subgrid; }
-  .zv-paycol--sofort { grid-column: 1 / -1; grid-row: 1 / span 4; grid-template-columns: subgrid; }
-  .zv-paycol--sofort .zv-paycol__head { grid-column: 1 / -1; }
-  .zv-paycol--sofort .zv-paylist { grid-column: 1 / -1; grid-template-columns: subgrid; grid-auto-flow: column; }
-  .zv-paycol--spaeter { grid-column: 1; grid-row: 5 / span 4; }
-  .zv-paycol--raten { grid-column: 2; grid-row: 5 / span 2; }
-  .zv-paycol--vorab { grid-column: 2; grid-row: 7 / span 2; }
-  .zv-paycol--spaeter .zv-paycol__head, .zv-paycol--raten .zv-paycol__head { margin-top: 1.5rem; }   /* air between the two bands */
-  .zv-paycol--vorab .zv-paycol__head { align-self: end; }   /* Vorab starts mid-column: its head sits right above Vorkasse */
+@media (min-width: 48rem) {
+  /* one grid: label column (as wide as the longest label) + three method columns, Sofort takes two rows; a column is
+     never narrower than its widest name or logo row, the notes under the names wrap inside it */
+  .zv-paycols { grid-template-columns: max-content repeat(3, minmax(max-content, 1fr)); gap: 0; border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius); overflow: hidden; }
+  .zv-paycol { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; border: 0; border-radius: 0; overflow: visible; }
+  .zv-paycol .zv-paylist { grid-column: 2 / -1; grid-template-columns: subgrid; }
+  .zv-paylist li:nth-child(odd) { background: transparent; }
+  .zv-paycol:nth-child(odd) .zv-paylist { background: var(--color-teal-50); }   /* the first group row in light teal, then every other one */
+  /* the label column is one band, closed by a line towards the methods; short dividers between the labels */
+  .zv-paycol__head { border-bottom: 0; border-right: 0.0625rem solid var(--color-graphite-200); }
+  .zv-paylist li:only-child { grid-column: 1 / -1; }   /* a group with one method: its note runs on along the empty row */
+  .zv-paycol + .zv-paycol .zv-paycol__head::before { content: ""; position: absolute; top: 0; left: 0.625rem; right: 0.625rem; height: 0.0625rem; background: var(--color-graphite-300); }
+  .zv-paylist__sub { width: min-content; min-width: 100%; }   /* only its longest word widens a column; the note wraps inside */
 }
-@media (min-width: 64rem) {
-  /* four columns: Sofort (2) | Später | In Raten over Vorab — every column four rows high */
-  .zv-paycols { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); }
-  .zv-paycol--sofort { grid-column: 1 / span 2; grid-row: 1 / span 4; }
-  .zv-paycol--spaeter { grid-column: 3; grid-row: 1 / span 4; }
-  .zv-paycol--raten { grid-column: 4; grid-row: 1 / span 2; }
-  .zv-paycol--vorab { grid-column: 4; grid-row: 3 / span 2; }
-  .zv-paycol--spaeter .zv-paycol__head, .zv-paycol--raten .zv-paycol__head { margin-top: 0; }
+@media (min-width: 87.5rem) {
+  /* wide: every group on one row, all six instant methods side by side */
+  .zv-paycols { grid-template-columns: max-content repeat(6, minmax(max-content, 1fr)); }
 }
 /* Fragen & Kontakt as on the Warum-Metzler page: kit Paper section and card, card title 18 px, intro 16 px,
    hotline boxes with the kit number size in teal; boxes follow each other at 1 rem */
 .fza-support .fza-support-title { font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.0125rem; }
 .fza-support .fza-support-text { font-size: 1rem; line-height: 1.5; color: var(--color-graphite-800); }
 .fza-phone + .fza-phone { margin-top: 1rem; }
-.fza-phone-label, .fza-phone-hours { color: var(--color-graphite-700); }
+.fza-phone-label, .fza-phone-hours { line-height: 1.4; color: var(--color-graphite-700); }
+.fza-support .fza-cta { font-weight: 600; }
+/* section title as on the Warum-Metzler page: display-4 (phone 2rem, tablet 2.25rem, desktop 2.875rem) */
+.fza-title { font-size: 2rem; line-height: 1.15; letter-spacing: -0.01em; }
+@media (min-width: 48rem) { .fza-title { font-size: 2.25rem; } }
+@media (min-width: 64rem) { .fza-title { font-size: 2.875rem; } }
 .fza-phone-hours { font-weight: 600; }
 .fza-phone-number { line-height: 1.3; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .fza-phone-number:hover { text-decoration: underline; }
 /* Answers from the live FAQ: paragraphs, lists, screenshots and the kit info alert („Hinweis“) inside the kit answer block */
+/* FAQ as on the Warum-Metzler page: native disclosure, the first answer open, each item opens on its own;
+   question 18 px with the kit chevron on the right (one colour, turned 180° when open), open item lightly tinted.
+   Kit rules win where they differ: no accent bar, hover / keyboard focus = Paper row + teal text */
+.zv-faq { border-top: 0.0625rem solid var(--color-graphite-300); }
+.zv-faq__item { position: relative; border-bottom: 0.0625rem solid var(--color-graphite-300); transition: background-color 0.18s ease; }
+.zv-faq__item[open] { background: color-mix(in srgb, var(--color-teal) 3%, transparent); }
+.zv-faq__q { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.375rem 1.25rem; cursor: pointer; list-style: none; transition: background-color 0.18s ease; }
+.zv-faq__q::-webkit-details-marker { display: none; }
+.zv-faq__q h3 { margin: 0; font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.0125rem; color: var(--color-digital-black); text-wrap: pretty; transition: color 0.18s ease; }
+.zv-faq__item[open] .zv-faq__q h3 { color: var(--color-teal); }
+.zv-faq__icon { flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; color: var(--color-graphite-600); }
+.zv-faq__icon svg { width: 1.25rem; height: 1.25rem; transition: transform 0.2s ease; }
+.zv-faq__item[open] .zv-faq__icon svg { transform: rotate(180deg); }
+@media (hover: hover) {
+  .zv-faq__q:hover { background: var(--color-paper); }
+  .zv-faq__q:hover h3, .zv-faq__q:hover .zv-faq__icon { color: var(--color-teal); }
+}
+.zv-faq__q:focus-visible { outline: none; background: var(--color-paper); }
+.zv-faq__q:focus-visible h3, .zv-faq__q:focus-visible .zv-faq__icon { color: var(--color-teal); }   /* keyboard focus = hover look */
+.zv-faq__a { padding: 0 1.25rem 1.5rem; font-size: 1rem; line-height: 1.5; color: var(--color-digital-black); }
+.zv-faq__a :is(p, li) { font-size: 1rem; line-height: 1.5; color: var(--color-digital-black); }
+@media (prefers-reduced-motion: reduce) { .zv-faq__item, .zv-faq__q, .zv-faq__icon svg, .zv-faq__q h3 { transition: none; } }
 .zv-faq-answer { display: grid; gap: 0.75rem; justify-items: start; }
 .zv-faq-answer > p { margin: 0; }
 .zv-faq-list { margin: 0; padding-left: 1.25rem; }
@@ -322,8 +356,11 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   /* beside the map the data is inset like the tab bar: header band with round ends, rows on the same inset */
   .zv-ship__data .zv-table-scroll, .zv-ship__data .zv-weights { margin: 0 1.5rem; }
   .zv-ship__data .zv-table { border-collapse: separate; border-spacing: 0; }
-  .zv-ship__data .zv-table thead th:first-child { border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
-  .zv-ship__data .zv-table thead th:last-child { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
+  /* head band as in the payment table: outer border, small radius, short dividers between the columns */
+  .zv-ship__data .zv-table thead th { position: relative; border-top: 0.0625rem solid var(--color-graphite-200); border-bottom: 0.0625rem solid var(--color-graphite-200); }
+  .zv-ship__data .zv-table thead th:first-child { border-left: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius) 0 0 var(--radius); }
+  .zv-ship__data .zv-table thead th:last-child { border-right: 0.0625rem solid var(--color-graphite-200); border-radius: 0 var(--radius) var(--radius) 0; }
+  .zv-ship__data .zv-table thead th + th::before { content: ""; position: absolute; left: 0; top: 0.625rem; bottom: 0.625rem; width: 0.0625rem; background: var(--color-graphite-300); }
   .zv-ship__data .zv-table tr > :first-child { padding-left: 1rem; }
   .zv-ship__data .zv-table tr > :last-child { padding-right: 1rem; }
   .zv-ship__data .zv-weight { padding-left: 1rem; padding-right: 1rem; }
@@ -599,7 +636,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 
         <div class="zv-card__foot">
           <div class="zv-card__bar">
-            <button class="zv-more" type="button" id="btn-lieferbedingungen" aria-expanded="false" aria-controls="lieferbedingungen"><span class="zv-more__icon"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span><span>Lieferbedingungen</span></button>
+            <button class="zv-more" type="button" id="btn-lieferbedingungen" aria-expanded="false" aria-controls="lieferbedingungen"><span>Lieferbedingungen</span><span class="zv-more__icon"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></button>
             <span class="zv-card__meta">Alle Preise inkl. gesetzlicher MwSt.</span>
           </div>
           <div class="zv-fold" id="lieferbedingungen" role="region" aria-labelledby="btn-lieferbedingungen" inert>
@@ -637,41 +674,41 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 
         <div class="zv-paycols">
           <section class="zv-paycol zv-paycol--sofort" aria-labelledby="pb-sofort">
-            <div class="zv-paycol__head"><span class="zv-paycol__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="FEA-37-strom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.25 2.75 5.5 13.25h6l-.75 8 7.75-10.5h-6z"/></svg></span><h3 class="zv-paycol__title" id="pb-sofort">Sofort bezahlen</h3></div>
+            <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-sofort">Sofort bezahlen</h3></div>
             <ul class="zv-paylist">
-              <li><span class="zv-paylist__name">PayPal</span><span class="zv-paylist__sub">auch PayPal Express</span></li>
-              <li><span class="zv-paylist__name">Kreditkarte</span></li>
-              <li><span class="zv-paylist__name">Apple Pay</span></li>
-              <li><span class="zv-paylist__name">Google Pay</span></li>
-              <li><span class="zv-paylist__name">Sofortüberweisung</span></li>
-              <li><span class="zv-paylist__name">Lastschrift</span></li>
+              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-paypal"></span></span><span class="zv-paylist__name">PayPal</span><span class="zv-paylist__sub">auch PayPal Express</span></li>
+              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-mastercard"></span><span class="zv-tile pay-visa"></span><span class="zv-tile pay-ae"></span></span><span class="zv-paylist__name">Kreditkarte</span></li>
+              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-apple"></span></span><span class="zv-paylist__name">Apple Pay</span></li>
+              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-google"></span></span><span class="zv-paylist__name">Google Pay</span></li>
+              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Sofortüberweisung</span></li>
+              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Lastschrift</span></li>
             </ul>
           </section>
           <section class="zv-paycol zv-paycol--spaeter" aria-labelledby="pb-spaeter">
-            <div class="zv-paycol__head"><span class="zv-paycol__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="SRV-12-rechnung" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 20.5H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h7l5 5v3.5"/><path d="M14 3.5v5h5M8.5 10h4M8.5 13.5h3"/><circle cx="17.25" cy="17.25" r="3.75"/><path d="M15.75 17.35l1.05 1.05 2.05-2.15"/></svg></span><h3 class="zv-paycol__title" id="pb-spaeter">Später bezahlen</h3></div>
+            <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-spaeter">Später bezahlen</h3></div>
             <ul class="zv-paylist">
-              <li><span class="zv-paylist__name">Rechnung</span><span class="zv-paylist__sub">über Klarna</span></li>
-              <li><span class="zv-paylist__name">„Später bezahlen“</span><span class="zv-paylist__sub">mit PayPal</span></li>
-              <li><span class="zv-paylist__name">Rechnung</span><span class="zv-paylist__sub">nur für Behörden</span></li>
+              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Rechnung</span><span class="zv-paylist__sub">über Klarna</span></li>
+              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-paypal"></span></span><span class="zv-paylist__name">„Später bezahlen“</span><span class="zv-paylist__sub">mit PayPal</span></li>
+              <li><span class="zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile zv-tile--icon"><svg aria-hidden="true" data-icon="SRV-12-rechnung" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 20.5H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h7l5 5v3.5"/><path d="M14 3.5v5h5M8.5 10h4M8.5 13.5h3"/><circle cx="17.25" cy="17.25" r="3.75"/><path d="M15.75 17.35l1.05 1.05 2.05-2.15"/></svg></span></span><span class="zv-paylist__name">Rechnung</span><span class="zv-paylist__sub">nur für Behörden</span></li>
             </ul>
           </section>
           <section class="zv-paycol zv-paycol--raten" aria-labelledby="pb-raten">
-            <div class="zv-paycol__head"><span class="zv-paycol__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="USP-04-versanddatum" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3.25v3.5M16 3.25v3.5M3.5 10h17"/><circle cx="8" cy="13.75" r="0.95" fill="currentColor" stroke="none"/><circle cx="12" cy="13.75" r="0.95" fill="currentColor" stroke="none"/><circle cx="16" cy="13.75" r="0.95" fill="currentColor" stroke="none"/><circle cx="8" cy="17.25" r="0.95" fill="currentColor" stroke="none"/><circle cx="12" cy="17.25" r="0.95" fill="currentColor" stroke="none"/><circle cx="16" cy="17.25" r="0.95" fill="currentColor" stroke="none"/></svg></span><h3 class="zv-paycol__title" id="pb-raten">In Raten bezahlen</h3></div>
+            <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-raten">In Raten bezahlen</h3></div>
             <ul class="zv-paylist">
-              <li><span class="zv-paylist__name">Ratenkauf</span><span class="zv-paylist__sub">auch in 3 Raten</span></li>
+              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Ratenkauf</span><span class="zv-paylist__sub">auch in 3 Raten</span></li>
             </ul>
           </section>
           <section class="zv-paycol zv-paycol--vorab" aria-labelledby="pb-vorab">
-            <div class="zv-paycol__head"><span class="zv-paycol__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="SRV-13-servicezeiten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.25 1.75"/></svg></span><h3 class="zv-paycol__title" id="pb-vorab">Vorab bezahlen</h3></div>
+            <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-vorab">Vorab bezahlen</h3></div>
             <ul class="zv-paylist">
-              <li><span class="zv-paylist__name">Vorkasse</span><span class="zv-paylist__sub">per Überweisung, Lieferzeit ab Zahlungsanweisung</span></li>
+              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-vorkasse"></span></span><span class="zv-paylist__name">Vorkasse</span><span class="zv-paylist__sub">per Überweisung, Lieferzeit ab Zahlungsanweisung</span></li>
             </ul>
           </section>
         </div>
 
         <div class="zv-card__foot">
           <div class="zv-card__bar">
-            <button class="zv-more" type="button" id="btn-zahlungsdetails" aria-expanded="false" aria-controls="zahlungsdetails"><span class="zv-more__icon"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span><span>Weitere Einzelheiten zur Zahlung</span></button>
+            <button class="zv-more" type="button" id="btn-zahlungsdetails" aria-expanded="false" aria-controls="zahlungsdetails"><span>Weitere Einzelheiten zur Zahlung</span><span class="zv-more__icon"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></button>
             <span class="zv-card__links"><a href="https://edelstahl-tuerklingel.de/AGB">AGB</a><a href="https://edelstahl-tuerklingel.de/Widerrufsrecht">Widerrufsrecht</a></span>
           </div>
           <div class="zv-fold" id="zahlungsdetails" role="region" aria-labelledby="btn-zahlungsdetails" inert>
@@ -713,103 +750,61 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
         <div>
           <p class="fza-eyebrow">Fragen &amp; Kontakt</p>
           <h2 class="fza-title" id="fragen-title">Häufige Fragen</h2>
-          <ul class="fza-list">
-            <li class="fza-item">
-              <button class="fza-btn" type="button" id="fza-q1" aria-expanded="false" aria-controls="fza-a1">
-                <span class="fza-q">Welche Zahlungsarten bieten Sie an?</span>
-                <span class="fza-icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span>
-              </button>
-              <div class="fza-body" id="fza-a1" role="region" aria-labelledby="fza-q1">
-                <div class="fza-body-inner">
-                  <div class="fza-answer zv-faq-answer">
+          <div class="zv-faq">
+            <details class="zv-faq__item" open>
+              <summary class="zv-faq__q"><h3>Welche Zahlungsarten bieten Sie an?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
+              <div class="zv-faq__a zv-faq-answer">
                     <p>Im Onlineshop bieten wir Ihnen die gängigsten Online Zahlungsarten an. Hierzu zählen unter anderem:</p>
                     <ol class="zv-faq-list"><li>PayPal</li><li>Amazon Pay</li><li>Klarna</li><li>Apple Pay</li><li>Vorkasse Überweisung</li></ol>
                     <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Als öffentlicher Träger oder staatliche Organisation können Sie nach Vereinbarung auch für den Kauf auf Rechnung mit Zahlungsziel freigeschaltet werden.</p></div></div>
-                  </div>
-                </div>
               </div>
-            </li>
-            <li class="fza-item">
-              <button class="fza-btn" type="button" id="fza-q2" aria-expanded="false" aria-controls="fza-a2">
-                <span class="fza-q">Wie lange dauert die Lieferung?</span>
-                <span class="fza-icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span>
-              </button>
-              <div class="fza-body" id="fza-a2" role="region" aria-labelledby="fza-q2">
-                <div class="fza-body-inner">
-                  <div class="fza-answer zv-faq-answer">
+            </details>
+            <details class="zv-faq__item">
+              <summary class="zv-faq__q"><h3>Wie lange dauert die Lieferung?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
+              <div class="zv-faq__a zv-faq-answer">
                     <p>Als Anbieter für Briefkästen, Sprechanlagen, Türklingeln und Hausnummern mit Sitz in Deutschland wird Ihre Bestellung direkt nach dem Kauf bzw. der Bezahlung in unserer Produktion angefertigt.</p>
                     <p>Die jeweilige Lieferzeit finden Sie auf der Artikeldetailseite unterhalb des Produktpreises. Sollten Sie mehr als einen Artikel bestellen, so wird eine Komplettlieferung aller Artikel bei Fertigstellung des letzten Artikels veranlasst.</p>
                     <img class="zv-faq-shot" src="https://edelstahl-tuerklingel.de/faq/uploads/docs/dddd_1784285876388.png" width="2337" height="510" alt="Lieferzeit unterhalb des Produktpreises auf der Artikeldetailseite" loading="lazy">
                     <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Wenn Sie ein Kundenkonto in unserem Onlineshop erstellen können Sie sich online jederzeit über den aktuellen Bearbeitungsstand Ihrer Bestellung informieren.</p></div></div>
-                  </div>
-                </div>
               </div>
-            </li>
-            <li class="fza-item">
-              <button class="fza-btn" type="button" id="fza-q3" aria-expanded="false" aria-controls="fza-a3">
-                <span class="fza-q">Kann ich an eine Packstation liefern lassen?</span>
-                <span class="fza-icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span>
-              </button>
-              <div class="fza-body" id="fza-a3" role="region" aria-labelledby="fza-q3">
-                <div class="fza-body-inner">
-                  <div class="fza-answer zv-faq-answer">
+            </details>
+            <details class="zv-faq__item">
+              <summary class="zv-faq__q"><h3>Kann ich an eine Packstation liefern lassen?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
+              <div class="zv-faq__a zv-faq-answer">
                     <p>Die Lieferung an Packstationen ist für alle paketversandfähigen Bestellungen möglich. Dies umfasst die Lieferung von:</p>
                     <ul class="zv-faq-list"><li>Sprechanlagen</li><li>Briefkästen (ausg. Standbriefkästen)</li><li>Türklingeln</li><li>Leuchten</li><li>Hausnummern</li></ul>
                     <p>Die Lieferung an Packstationen ist nur innerhalb Deutschlands möglich.</p>
                     <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Die Lieferung von Artikeln, welche als Sperrgut versendet werden kann nicht an Packstationen avisiert werden. Hierzu zählen u.&nbsp;a. Mülltonnenboxen, Paketboxen, Standbriefkästen, Hochbeeten und Fahrradgaragen.</p></div></div>
-                  </div>
-                </div>
               </div>
-            </li>
-            <li class="fza-item">
-              <button class="fza-btn" type="button" id="fza-q4" aria-expanded="false" aria-controls="fza-a4">
-                <span class="fza-q">Wie gebe ich eine Packstation als Lieferadresse an?</span>
-                <span class="fza-icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span>
-              </button>
-              <div class="fza-body" id="fza-a4" role="region" aria-labelledby="fza-q4">
-                <div class="fza-body-inner">
-                  <div class="fza-answer zv-faq-answer">
+            </details>
+            <details class="zv-faq__item">
+              <summary class="zv-faq__q"><h3>Wie gebe ich eine Packstation als Lieferadresse an?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
+              <div class="zv-faq__a zv-faq-answer">
                     <p>Folgende Informationen müssen hinterlegt werden:</p>
                     <ul class="zv-faq-list"><li>PostNummer = DHL Packstation Kundennummer mit „/“ hinter Ihrem Nachnamen</li><li>Das Wort „Packstation“ im Feld Straße</li><li>Die „Nummer der Packstation“ im Feld Hausnummer</li></ul>
                     <img class="zv-faq-shot" src="https://edelstahl-tuerklingel.de/faq/uploads/docs/packstat_1784210335202.png" width="651" height="601" alt="Adressfelder für die Lieferung an eine Packstation" loading="lazy">
                     <p>Der Versand erfolgt je nach Größe Ihrer Bestellung mit DHL, DPD oder per Spedition.</p>
                     <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Sobald Ihre Bestellung unser Haus verlassen hat, erhalten Sie automatisch eine E-Mail mit den Trackinginformationen – mit einem Kundenkonto in unserem Onlineshop können Sie zudem jederzeit den aktuellen Bearbeitungsstand einsehen</p></div></div>
-                  </div>
-                </div>
               </div>
-            </li>
-            <li class="fza-item">
-              <button class="fza-btn" type="button" id="fza-q5" aria-expanded="false" aria-controls="fza-a5">
-                <span class="fza-q">Wie erhalte ich meine Rückerstattung?</span>
-                <span class="fza-icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span>
-              </button>
-              <div class="fza-body" id="fza-a5" role="region" aria-labelledby="fza-q5">
-                <div class="fza-body-inner">
-                  <div class="fza-answer zv-faq-answer">
+            </details>
+            <details class="zv-faq__item">
+              <summary class="zv-faq__q"><h3>Wie erhalte ich meine Rückerstattung?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
+              <div class="zv-faq__a zv-faq-answer">
                     <p>Nach Erhalt Ihrer Retoure wird diese zuerst auf Vollständigkeit und Unversehrtheit geprüft. Nach Prüfung erhalten Sie die Rückerstattung über die ursprünglich gewählte Zahlungsart erstattet.</p>
                     <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Je nach Auslastung unserer Retourenbearbeitung kann die Rückerstattung nach Erhalt bis zu 5 Werktage in Anspruch nehmen.</p></div></div>
-                  </div>
-                </div>
               </div>
-            </li>
-            <li class="fza-item">
-              <button class="fza-btn" type="button" id="fza-q6" aria-expanded="false" aria-controls="fza-a6">
-                <span class="fza-q">Wie sende ich einen Artikel zurück?</span>
-                <span class="fza-icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-10-chevron-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></span>
-              </button>
-              <div class="fza-body" id="fza-a6" role="region" aria-labelledby="fza-q6">
-                <div class="fza-body-inner">
-                  <div class="fza-answer zv-faq-answer">
+            </details>
+            <details class="zv-faq__item">
+              <summary class="zv-faq__q"><h3>Wie sende ich einen Artikel zurück?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
+              <div class="zv-faq__a zv-faq-answer">
                     <p>Wenn Sie einen gekauften Artikel bei Nichtgefallen an Metzler zurücksenden möchten, dann informieren Sie uns über unser Kontaktformular vor der Rücksendung darüber.</p>
                     <p>Wählen Sie hierzu im Formular den Betreff Rücksendung aus.</p>
                     <p>Wir senden Ihnen daraufhin einen Retourenbegleitschein zu.</p>
                     <p><a class="fza-link" href="https://edelstahl-tuerklingel.de/kontakt">Hier geht’s zum Kontaktformular<svg aria-hidden="true" data-icon="NAV-07-pfeil-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg></a></p>
                     <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Bitte beachten Sie, dass individuelle Sonderanfertigungen nicht zurückgesendet werden können, wenn eine entsprechende Personalisierung angebracht wurde. Alle rechtlichen Informationen zur Rückgabe erhalten Sie in unserer <a class="alert__link" href="https://edelstahl-tuerklingel.de/Widerrufsrecht">Widerrufsbelehrung / Widerrufsrecht</a></p></div></div>
-                  </div>
-                </div>
               </div>
-            </li>
-          </ul>
+            </details>
+          </div>
         </div>
 
       </div>
@@ -821,24 +816,6 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 
 <script src="metzler/project/claude-code/bundle.js"></script>
 <script>
-  // FAQ 04c — one item open at a time (kit behaviour)
-  document.querySelectorAll('.fza-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const item = btn.closest('.fza-item');
-      const wasOpen = item.classList.contains('is-open');
-      item.parentElement.querySelectorAll('.fza-item').forEach((li) => {
-        li.classList.remove('is-open');
-        li.querySelector('.fza-btn').setAttribute('aria-expanded', 'false');
-        li.querySelector('.fza-body').classList.remove('is-open');
-      });
-      if (!wasOpen) {
-        item.classList.add('is-open');
-        btn.setAttribute('aria-expanded', 'true');
-        item.querySelector('.fza-body').classList.add('is-open');
-      }
-    });
-  });
-
   // Details on demand: conditions fold open (0fr → 1fr)
   document.querySelectorAll('.zv-more[aria-controls]').forEach((btn) => {
     const fold = document.getElementById(btn.getAttribute('aria-controls'));
