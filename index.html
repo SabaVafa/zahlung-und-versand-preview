@@ -16,6 +16,12 @@
    Principle: the overview is visible, every detail opens on demand.
 ───────────────────────────────────────── */
 html { scrollbar-gutter: stable; }
+/* Kit header fix (phones): the kit sizes its header spacer from the header height on every resize. iOS Safari fires a
+   resize while the page scrolls (the address bar shrinks) — by then the trust bar is hidden (scrolled > 150 px), so the
+   spacer drops to the 50 px logo bar; back at the top the trust bar returns (90 px) and covers the breadcrumbs.
+   The spacer keeps the full phone header: trust bar 2.5rem + logo bar 3.125rem. Kit owner: headerHeight() should count
+   the trust bar even while it is hidden on scroll. */
+@media (max-width: 48rem) { .metzler-header-spacer { height: 5.625rem !important; } }
 [id] { scroll-margin-top: 7.5rem; }
 
 /* Page head — content starts 2rem under it, phones 1.25rem (v2.36/v2.41) */
