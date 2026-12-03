@@ -421,7 +421,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-table tbody tr { height: auto; }   /* stacked cells: each row as tall as its content, no empty foot under the last one */
   .zv-table .zv-col-time { display: none; }
   .zv-m-time { display: block; }
-  .zv-m-free { white-space: normal; }
+  .zv-m-free { display: block; white-space: normal; }   /* two lines on phones: the ✓ stays in the text, right in front of „Gratis“ */
+  .zv-m-free svg { display: inline-block; margin: 0 0.25rem 0 0; vertical-align: -0.1875rem; }
 
   .zv-country { align-items: flex-start; }
   .zv-flag { margin-top: 0.125rem; }
