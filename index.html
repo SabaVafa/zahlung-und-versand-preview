@@ -133,7 +133,7 @@ html { scrollbar-gutter: stable; }
 .zv-table thead th, .zv-table tbody tr > * { position: relative; }
 .zv-table thead th + th::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 0.0625rem; background: var(--color-graphite-300); }
 .zv-table tbody tr > * + *::before { content: ""; position: absolute; left: 0; top: 1rem; bottom: 1rem; width: 0.0625rem; background: var(--color-graphite-300); }   /* centred: same space left and right of the label and the values */
-.zv-table thead th, .zv-table thead .zv-num { text-align: center; }   /* column titles centred in their columns */
+.zv-table thead th { text-align: left; }   /* each title on the edge of its values: country left, time centred (.zv-col-time), price right (.zv-num) — kit v2.48 */
 @media (min-width: 48rem) {
   /* the country column hugs its names, the spare width goes to the centred time column — the gap splits evenly
      on both sides of the times instead of opening up behind the country names */
