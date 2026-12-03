@@ -24,12 +24,11 @@ html { scrollbar-gutter: stable; }
 .section.zv-first { padding-top: 0; }
 .zv-stack { display: grid; gap: 1.25rem; }
 /* Block heads on the page, not in the cards: Versand and Zahlung open with a kit block title (1.875rem, phones 1.5rem —
-   Section 08 .fd-stage--sub) and its lead, on white; the hierarchy comes from size and space, the light tints stay
-   for the content */
+   Section 08 .fd-stage--sub) on white, no lead: the page intro already says what both blocks hold; the hierarchy
+   comes from size and space, the light tints stay for the content */
 .zv-block__head { min-width: 0; }
 .zv-block__head ~ .zv-block__head { margin-top: 2.25rem; }   /* 3.5 rem under the card above, 1.25 rem to its own card */
 .zv-block__title { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-digital-black); }
-.zv-block__lead { margin: 0.5rem 0 0; font-size: 1rem; line-height: 1.5; color: var(--color-graphite-700); }
 @media (min-width: 48rem) { .zv-block__title { font-size: 1.875rem; } }
 
 /* ── Cards ── */
@@ -46,12 +45,12 @@ html { scrollbar-gutter: stable; }
 /* the facts = one Teal 50 band at the top of the card, flush with its top and edge to edge (the card clips the corners) */
 .zv-ship__head { --zv-band-y: 1.25rem; --zv-band-x: 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr); margin-bottom: 1.5rem; padding: var(--zv-band-y) var(--zv-band-x); background: var(--color-teal-50); }
 .zv-facts { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; }
-.zv-fact { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; row-gap: 0.125rem; align-content: start; min-width: 0; padding: 0.875rem 0; }
+.zv-fact { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; row-gap: 0.125rem; align-content: start; justify-items: center; min-width: 0; padding: 0.875rem 0; text-align: center; }   /* short stats: centred in their column, on phones in the list */
 .zv-fact + .zv-fact { border-top: 0.0625rem solid var(--color-graphite-200); }
 .zv-fact__label { font-size: 0.8125rem; font-weight: 600; line-height: 1.4; color: var(--color-graphite-700); }
 .zv-fact__value { display: flex; align-items: center; min-height: 1.75rem; font-size: var(--text-h3-size); font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--color-digital-black); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .zv-fact__sub { font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite-700); }
-.zv-fact .zv-tiles { display: flex; flex: 0 1 auto; flex-wrap: wrap; gap: 0.375rem; min-width: 0; }   /* three partners wrap in a narrow fact */
+.zv-fact .zv-tiles { display: flex; flex: 0 1 auto; flex-wrap: wrap; justify-content: center; gap: 0.375rem; min-width: 0; }   /* three partners wrap in a narrow fact */
 @media (max-width: 39.9375rem) {
   /* phones: the strip of the wider screens as one column, in the same order — every fact reads label · value · note
      as on the wider screens, one under the other with a hairline between: one reading direction, nothing side by side */
@@ -62,9 +61,7 @@ html { scrollbar-gutter: stable; }
 @media (min-width: 40rem) {
   /* side by side; label, value and description on one line across the bar (subgrid) */
   .zv-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); }
-  .zv-fact { grid-row: span 3; grid-template-rows: subgrid; padding: 0.25rem 1.5rem; }
-  .zv-fact:first-child { padding-left: 0; }
-  .zv-fact:last-child { padding-right: 0; }
+  .zv-fact { grid-row: span 3; grid-template-rows: subgrid; padding: 0.25rem 1.5rem; }   /* the same inset on both sides: each fact centred in an equal third */
   .zv-fact + .zv-fact { border-top: 0; border-left: 0.0625rem solid var(--color-graphite-200); }
 }
 
@@ -133,6 +130,7 @@ html { scrollbar-gutter: stable; }
 .zv-m-free svg { flex: none; width: 1rem; height: 1rem; margin-top: 0.0625rem; }   /* on the first text line */
 .zv-table td.zv-col-time { color: var(--color-graphite-800); }   /* values only: the head label keeps the head colour */
 .zv-table .zv-col-time { white-space: nowrap; text-align: center; }   /* centred: same space left and right of the label and the values */
+.zv-table thead th, .zv-table thead .zv-num { text-align: center; }   /* column titles centred in their columns */
 @media (min-width: 48rem) {
   /* the country column hugs its names, the spare width goes to the centred time column — the gap splits evenly
      on both sides of the times instead of opening up behind the country names */
@@ -225,7 +223,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 /* ── Payment methods: every brand once, as one logo row at the top of the card; below, four calm text columns by
    "when do I pay", split by the same hairlines as the Versand fact band. No boxes, no repeated logos —
    which provider handles what stays in the details fold. ── */
-.zv-paylogos { display: flex; flex: 0 1 auto; flex-wrap: wrap; gap: 0.375rem; min-width: 0; align-self: center; }   /* wraps on phones */
+.zv-paylogos { display: flex; flex: 0 1 auto; flex-wrap: wrap; justify-content: center; gap: 0.375rem; min-width: 0; align-self: center; }   /* one centred row; on phones centred rows */
 .zv-paylogos { gap: 0.5rem; }
 .zv-paylogos .zv-tile { width: 3.5rem; height: 2.25rem; }   /* brand logos a size up: they are the content of this band */
 /* logo band as the Versand fact band: Teal 50, flush with the card top and edge to edge */
@@ -476,7 +474,6 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
       <!-- ── Versand ── -->
       <div class="zv-block__head" id="versand">
         <h2 class="zv-block__title" id="versand-title">Versand</h2>
-        <p class="zv-block__lead">Kosten und Lieferzeiten für jedes Lieferland.</p>
       </div>
       <article class="card zv-card" aria-labelledby="versand-title">
         <div class="zv-ship">
@@ -674,7 +671,6 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
       <!-- ── Zahlung ── -->
       <div class="zv-block__head" id="zahlung">
         <h2 class="zv-block__title" id="zahlung-title">Akzeptierte Zahlungs&shy;möglichkeiten</h2>
-        <p class="zv-block__lead">Sofort, später, in Raten oder vorab – bezahlen Sie so, wie es Ihnen passt.</p>
       </div>
       <article class="card zv-card" aria-labelledby="zahlung-title">
         <div class="zv-card__head zv-card__head--band">
@@ -774,8 +770,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
             <details class="zv-faq__item" open>
               <summary class="zv-faq__q"><h3>Welche Zahlungsarten bieten Sie an?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
               <div class="zv-faq__a zv-faq-answer">
-                    <p>Im Onlineshop bieten wir Ihnen die gängigsten Online Zahlungsarten an. Hierzu zählen unter anderem:</p>
-                    <ol class="zv-faq-list"><li>PayPal</li><li>Amazon Pay</li><li>Klarna</li><li>Apple Pay</li><li>Vorkasse Überweisung</li></ol>
+                    <p>Im Onlineshop bieten wir Ihnen die gängigsten Online-Zahlungsarten an. Hierzu zählen unter anderem:</p>
+                    <ol class="zv-faq-list"><li>PayPal</li><li>Klarna</li><li>Apple Pay</li><li>Vorkasse Überweisung</li></ol>
                     <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Als öffentlicher Träger oder staatliche Organisation können Sie nach Vereinbarung auch für den Kauf auf Rechnung mit Zahlungsziel freigeschaltet werden.</p></div></div>
               </div>
             </details>
@@ -785,7 +781,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
                     <p>Als Anbieter für Briefkästen, Sprechanlagen, Türklingeln und Hausnummern mit Sitz in Deutschland wird Ihre Bestellung direkt nach dem Kauf bzw. der Bezahlung in unserer Produktion angefertigt.</p>
                     <p>Die jeweilige Lieferzeit finden Sie auf der Artikeldetailseite unterhalb des Produktpreises. Sollten Sie mehr als einen Artikel bestellen, so wird eine Komplettlieferung aller Artikel bei Fertigstellung des letzten Artikels veranlasst.</p>
                     <img class="zv-faq-shot" src="https://edelstahl-tuerklingel.de/faq/uploads/docs/dddd_1784285876388.png" width="2337" height="510" alt="Lieferzeit unterhalb des Produktpreises auf der Artikeldetailseite" loading="lazy">
-                    <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Wenn Sie ein Kundenkonto in unserem Onlineshop erstellen können Sie sich online jederzeit über den aktuellen Bearbeitungsstand Ihrer Bestellung informieren.</p></div></div>
+                    <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Wenn Sie ein Kundenkonto in unserem Onlineshop erstellen, können Sie sich online jederzeit über den aktuellen Bearbeitungsstand Ihrer Bestellung informieren.</p></div></div>
               </div>
             </details>
             <details class="zv-faq__item">
@@ -794,7 +790,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
                     <p>Die Lieferung an Packstationen ist für alle paketversandfähigen Bestellungen möglich. Dies umfasst die Lieferung von:</p>
                     <ul class="zv-faq-list"><li>Sprechanlagen</li><li>Briefkästen (ausg. Standbriefkästen)</li><li>Türklingeln</li><li>Leuchten</li><li>Hausnummern</li></ul>
                     <p>Die Lieferung an Packstationen ist nur innerhalb Deutschlands möglich.</p>
-                    <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Die Lieferung von Artikeln, welche als Sperrgut versendet werden kann nicht an Packstationen avisiert werden. Hierzu zählen u.&nbsp;a. Mülltonnenboxen, Paketboxen, Standbriefkästen, Hochbeeten und Fahrradgaragen.</p></div></div>
+                    <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Die Lieferung von Artikeln, welche als Sperrgut versendet werden, kann nicht an Packstationen avisiert werden. Hierzu zählen u.&nbsp;a. Mülltonnenboxen, Paketboxen, Standbriefkästen, Hochbeete und Fahrradgaragen.</p></div></div>
               </div>
             </details>
             <details class="zv-faq__item">
@@ -804,7 +800,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
                     <ul class="zv-faq-list"><li>PostNummer = DHL Packstation Kundennummer mit „/“ hinter Ihrem Nachnamen</li><li>Das Wort „Packstation“ im Feld Straße</li><li>Die „Nummer der Packstation“ im Feld Hausnummer</li></ul>
                     <img class="zv-faq-shot" src="https://edelstahl-tuerklingel.de/faq/uploads/docs/packstat_1784210335202.png" width="651" height="601" alt="Adressfelder für die Lieferung an eine Packstation" loading="lazy">
                     <p>Der Versand erfolgt je nach Größe Ihrer Bestellung mit DHL, DPD oder per Spedition.</p>
-                    <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Sobald Ihre Bestellung unser Haus verlassen hat, erhalten Sie automatisch eine E-Mail mit den Trackinginformationen – mit einem Kundenkonto in unserem Onlineshop können Sie zudem jederzeit den aktuellen Bearbeitungsstand einsehen</p></div></div>
+                    <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Sobald Ihre Bestellung unser Haus verlassen hat, erhalten Sie automatisch eine E-Mail mit den Trackinginformationen – mit einem Kundenkonto in unserem Onlineshop können Sie zudem jederzeit den aktuellen Bearbeitungsstand einsehen.</p></div></div>
               </div>
             </details>
             <details class="zv-faq__item">
