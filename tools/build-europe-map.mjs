@@ -1,8 +1,10 @@
 // Builds the static delivery map (inline SVG) for index.html from Natural Earth 1:50m country shapes.
 // Data: world-atlas@2.0.2 countries-50m.json (TopoJSON, public domain Natural Earth).
 // Usage: node tools/build-europe-map.mjs <countries-50m.json> <index.html>
-// Writes the SVG between <!-- europe-map:start --> and <!-- europe-map:end --> in the page.
+// Writes the SVG between <!-- europe-map:start --> and <!-- europe-map:end --> in the page,
+// the country list between <!-- country-list:start --> and <!-- country-list:end -->.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { countryList } from './country-list.mjs';
 
 const [dataPath, htmlPath] = process.argv.slice(2);
 if (!dataPath || !htmlPath) { console.error('Usage: node build-europe-map.mjs <countries-50m.json> <index.html>'); process.exit(1); }
@@ -211,11 +213,8 @@ const svg = `<svg class="zv-map__svg" viewBox="0 0 ${W} ${H}" preserveAspectRati
 ${hq}
 </svg>`;
 
-// soft hyphens for the longest names, so a narrow column breaks them cleanly (Chrome on Windows has no German hyphenation)
-const SHY = { Großbritannien: 'Groß&shy;britannien', Griechenland: 'Griechen&shy;land', Niederlande: 'Nieder&shy;lande' };
-// Country list from the same data: alphabetical, top → bottom per column; hover / focus shows the country on the map.
-// Flags: flag-icons 7.2.3 (MIT, assets/flags/LICENSE-flag-icons.txt), one set for all 28 so they look identical
-const list = out.zones.map((z) => `<li><button class="zv-country-btn" type="button" data-code="${z.code}"><img class="zv-list-flag" src="assets/flags/${z.code.toLowerCase()}.svg" width="24" height="18" alt=""><span>${SHY[z.nm] || z.nm}</span><span class="sr-only">: Lieferzeit ${z.time}, Versand ${z.cost}${z.note ? ', ' + z.note : ''}</span></button></li>`).join('\n');
+// Country list from the same data, grouped as the price table (tools/country-list.mjs)
+const list = countryList(out.zones);
 
 let html = readFileSync(htmlPath, 'utf8');
 const inject = (name, body) => {
