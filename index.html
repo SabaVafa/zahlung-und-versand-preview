@@ -424,7 +424,12 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-countries { padding: 0 0.75rem 1rem; }
   .zv-country-btn { font-size: 0.875rem; }
   .zv-paycols { margin: 1.25rem 1.25rem 1.5rem; }
-  .zv-card__bar { padding: 0.5rem 1.25rem; }
+  /* phones: the bar opens into the foot column — the toggle, its fold-out, and the price note / AGB links at the bottom,
+     so the opened conditions follow their toggle directly */
+  .zv-card__foot { display: flex; flex-direction: column; }
+  .zv-card__bar { display: contents; }
+  .zv-card__bar .zv-more { align-self: flex-start; margin: 0.5rem 1.25rem 0; }
+  .zv-card__meta, .zv-card__links { order: 1; padding: 0.25rem 1.25rem 0.75rem; }
   .zv-terms { padding: 0 1.25rem 1.25rem; }
   .zv-term { grid-template-columns: minmax(0, 1fr); padding: 0.875rem 0; }
 }
@@ -451,7 +456,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-block__head { padding: 0.875rem 1rem; }
   .zv-more { white-space: normal; }
   .zv-paycols { margin: 1rem 1rem 1.25rem; }
-  .zv-card__bar { padding: 0.5rem 1rem; }
+  .zv-card__bar .zv-more { margin: 0.5rem 1rem 0; }
+  .zv-card__meta, .zv-card__links { padding: 0.25rem 1rem 0.75rem; }
   .zv-terms { padding: 0 1rem 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
