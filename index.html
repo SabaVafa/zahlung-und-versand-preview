@@ -248,6 +248,11 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-paycol__toggle:hover, .zv-paycol__toggle:focus-visible { outline: none; color: var(--color-teal); }   /* keyboard focus = hover look */
   .zv-paycol__toggle:hover .zv-paycol__chev, .zv-paycol__toggle:focus-visible .zv-paycol__chev { color: var(--color-teal); }
   .zv-paycol:not(.is-open) .zv-paylist { display: none; }
+  /* each method one row (kit v2.48 payment list): name and note on the left, its logos right-aligned on the row centre */
+  .zv-paylist li { grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; align-items: center; }
+  .zv-paylist li > * { grid-column: 1; }
+  .zv-paylist li > .zv-paylist__logos { grid-column: 2; grid-row: 1 / span 2; justify-self: end; margin-bottom: 0; }
+  .zv-paylist li:not(:has(.zv-paylist__sub)) > .zv-paylist__logos { grid-row: 1; }   /* name alone: name and logos share one centre line */
 }
 @media (prefers-reduced-motion: reduce) { .zv-paycol__toggle, .zv-paycol__chev, .zv-paycol__chev svg { transition: none; } }
 .zv-paycol__title { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; color: var(--color-digital-black); }   /* kit h3 item title */
@@ -430,6 +435,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-card__bar { display: contents; }
   .zv-card__bar .zv-more { align-self: flex-start; margin: 0.5rem 1.25rem 0; }
   .zv-card__meta, .zv-card__links { order: 1; padding: 0.25rem 1.25rem 0.75rem; }
+  /* opened: a hairline between the last condition and the note, on the same inset as the hairlines between the conditions */
+  .zv-card__foot:has(> .zv-fold.is-open) .zv-card__meta, .zv-card__foot:has(> .zv-fold.is-open) .zv-card__links { margin: 0 1.25rem; padding: 0.75rem 0; border-top: 0.0625rem solid var(--color-graphite-200); }
   .zv-terms { padding: 0 1.25rem 1.25rem; }
   .zv-term { grid-template-columns: minmax(0, 1fr); padding: 0.875rem 0; }
 }
@@ -458,6 +465,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-paycols { margin: 1rem 1rem 1.25rem; }
   .zv-card__bar .zv-more { margin: 0.5rem 1rem 0; }
   .zv-card__meta, .zv-card__links { padding: 0.25rem 1rem 0.75rem; }
+  .zv-card__foot:has(> .zv-fold.is-open) .zv-card__meta, .zv-card__foot:has(> .zv-fold.is-open) .zv-card__links { margin: 0 1rem; }
   .zv-terms { padding: 0 1rem 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
