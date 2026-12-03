@@ -203,8 +203,7 @@ const zoneDots = grid(out.zones.filter((z) => runs.has(z.code)).map((z) => `<pat
 const [hqX, hqY] = toView(project([9.2044, 48.4914]));
 const hq = `<g class="zv-hq" transform="translate(${f(hqX)} ${f(hqY)})"><circle class="zv-hq__ring" r="30"/><circle class="zv-hq__ring" r="30"/><circle class="zv-hq__pin" r="30"/><circle class="zv-hq__core" r="11"/></g>`;
 
-const svg = `<svg class="zv-map__svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="zv-map-title">
-<title id="zv-map-title">Karte der Lieferländer: Deutschland und 27 weitere Länder Europas – alle Länder auch in der Liste „Lieferländer“</title>
+const svg = `<svg class="zv-map__svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Karte der Lieferländer: Deutschland und 27 weitere Länder Europas – alle Länder auch in der Liste „Lieferländer“">
 <g class="zv-map__land">${out.land.join('')}</g>
 <g class="zv-map__dots">${landDots}${zoneDots}</g>
 <g class="zv-map__zones">${zonePaths.join('')}</g>
