@@ -35,56 +35,48 @@ html { scrollbar-gutter: stable; }
 .zv-tiles { list-style: none; margin: 0; padding: 0; flex: none; }
 .zv-tiles li, .zv-tiles .zv-tile { outline: 0.0625rem solid var(--color-graphite-300); outline-offset: -0.0625rem; }
 .zv-tiles .zv-tile { width: 2.75rem; height: 1.75rem; border-radius: var(--radius); flex-shrink: 0; }
-/* Card heading: title + one fact strip (kit fact pattern: label · bold value · sub line).
-   Tiles in Paper, every part on one line across the strip (subgrid), carriers are data, not decoration. */
-/* title + facts = one Teal 50 band, flush with the card top and edge to edge (the card clips the corners) */
-.zv-ship__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem 2.5rem; align-items: center; margin-bottom: 1.5rem; padding: 1.25rem 1.5rem; background: var(--color-teal-50); }
-.zv-facts { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; container-type: inline-size; }
-.zv-fact { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; row-gap: 0.125rem; align-content: start; min-width: 0; padding: 0.875rem 0; }
-.zv-fact + .zv-fact { border-top: 0.0625rem solid var(--color-graphite-200); }
-/* icon tile = kit SpecCallouts badge (2.5rem, radius-lg), white on the Teal 50 panel, icon centred */
+/* Card heading: title + country picker — country first: pick the country, the answer follows.
+   Kit form field (select, floating label) on the Teal 50 band, the answer as Kurzantwort fact tiles (white on Teal 50),
+   then the carriers as a plain fact (label · logos · sub line). One order on every screen: field → answer → carriers. */
+/* title + picker = one Teal 50 band, flush with the card top and edge to edge (the card clips the corners) */
+.zv-ship__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem 2.5rem; align-items: center; margin-bottom: 1.5rem; padding: 1.25rem 1.5rem; background: var(--color-teal-50); }
+.zv-pick { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 1.5rem; align-items: center; min-width: 0; }
+.zv-pick__field { min-width: 0; }
+.zv-pick__select { appearance: none; -webkit-appearance: none; padding-left: 3.125rem; padding-right: 2.75rem; text-overflow: ellipsis; cursor: pointer; }
+.zv-pick__flag { position: absolute; left: 0.9375rem; top: 1.3875rem; translate: 0 -50%; pointer-events: none; }   /* on the field's middle line */
+.zv-pick__field.is-other .zv-pick__select { padding-left: 0.9375rem; }
+.zv-pick__field.is-other .zv-pick__flag { display: none; }
+/* a select always shows a value, so its label always floats; on the band it sits on a split background
+   (band above the border, field below), never a white patch on the Teal 50 */
+.zv-pick .zv-pick__field .zv-pick__select + label { background: linear-gradient(to bottom, var(--color-teal-50) 0 0.5625rem, var(--color-white) 0.5625rem 100%); }
+.zv-pick__chev { position: absolute; top: 1.3875rem; right: 0.875rem; translate: 0 -50%; display: grid; place-items: center; width: 1.25rem; height: 1.25rem; color: var(--color-graphite-600); pointer-events: none; transition: color 0.15s; }
+.zv-pick__chev svg { width: 1.25rem; height: 1.25rem; }
+.zv-pick__select:hover, .zv-pick__select:focus-visible { border-color: var(--color-teal); }   /* keyboard focus = hover look */
+.zv-pick__select:hover ~ .zv-pick__chev, .zv-pick__select:focus-visible ~ .zv-pick__chev { color: var(--color-teal); }
+/* the answer: two equal tiles in one row (Versandkosten · Lieferzeit), stacked only where two do not fit */
+.zv-answer { min-width: 0; }
+.zv-answer .kurzantwort__facts { margin: 0; }
+.zv-answer .kurzantwort__fact { flex: 1 1 7rem; }
+.zv-answer .kurzantwort__fact[hidden] { display: none; }
+.zv-answer .kurzantwort__sub.zv-m-free { justify-content: flex-start; margin-top: 0.125rem; font-size: 0.75rem; white-space: normal; }   /* „✓ Gratis ab 99,00 €“ as in the table */
+.zv-answer .zv-m-free svg { width: 0.875rem; height: 0.875rem; margin-top: 0; }
+.zv-answer .kurzantwort__sub a { font-weight: 500; color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.2em; }
+/* the carriers: label · logos · sub line */
+.zv-fact { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0.125rem; align-content: start; min-width: 0; }
 .zv-fact__label { font-size: 0.8125rem; font-weight: 600; line-height: 1.4; color: var(--color-graphite-700); }
 .zv-fact__value { display: flex; align-items: center; min-height: 1.75rem; font-size: var(--text-h3-size); font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--color-digital-black); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .zv-fact__sub { font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite-700); }
-.zv-fact .zv-tiles { display: flex; flex: 0 1 auto; flex-wrap: wrap; gap: 0.375rem; min-width: 0; }   /* three partners wrap in a narrow fact */
-@media (max-width: 39.9375rem) {
-  /* phones: the strip of the wider screens folded to two rows under a line — the two figures side by side
-     (label · value · note, a short divider between them), the partners below as one row: names left, logos right.
-     The band padding closes the last row: same space below as above the title. */
-  .zv-ship__head .zv-facts { grid-template-columns: auto minmax(6.5rem, 1fr); padding-top: 0.875rem;   /* the second figure keeps room for „Lieferländer“ */ border-top: 0.0625rem solid var(--color-graphite-200); }
-  .zv-fact { padding: 0; }
-  .zv-fact:first-child { padding-right: 1.5rem; }
-  .zv-fact:nth-child(2) { padding-left: 1.5rem; border-top: 0; border-left: 0.0625rem solid var(--color-graphite-200); }
-  .zv-fact:last-child { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 1rem; margin-top: 0.875rem; padding-top: 0.875rem; }
-  .zv-fact:last-child .zv-fact__label, .zv-fact:last-child .zv-fact__sub { grid-column: 1; }
-  .zv-fact:last-child .zv-fact__value { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: end; }
-  .zv-fact .zv-tiles { flex-wrap: nowrap; }
-}
-@media (max-width: 22.5rem) {
-  .zv-ship__head .zv-facts { padding-top: 0.75rem; }
-  .zv-fact:first-child { padding-right: 1rem; }
-  .zv-fact:nth-child(2) { padding-left: 1rem; }
-  .zv-fact:last-child { margin-top: 0.75rem; padding-top: 0.75rem; }
-}
-@container (max-width: 16rem) {
-  /* small phones: the partner logos go under their label instead of squeezing it */
-  .zv-fact:last-child { grid-template-columns: minmax(0, 1fr); }
-  .zv-fact:last-child .zv-fact__value { grid-column: 1; grid-row: auto; justify-self: start; }
-}
-@container (max-width: 14.5rem) {
-  /* the narrowest phones: the two figures one under the other as well */
-  .zv-fact { grid-column: 1 / -1; }
-  .zv-fact:first-child { padding-right: 0; }
-  .zv-fact:nth-child(2) { margin-top: 0.75rem; padding-top: 0.75rem; padding-left: 0; border-left: 0; border-top: 0.0625rem solid var(--color-graphite-200); }
-}
+.zv-fact .zv-tiles { display: flex; flex: 0 1 auto; flex-wrap: wrap; gap: 0.375rem; min-width: 0; }
 .zv-tile { display: block; }
-@media (min-width: 40rem) {
-  /* side by side; label, value and description on one line across the bar (subgrid) */
-  .zv-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); }
-  .zv-fact { grid-row: span 3; grid-template-rows: subgrid; padding: 0.25rem 1.5rem; }
-  .zv-fact:first-child { padding-left: 0; }
-  .zv-fact:last-child { padding-right: 0; }
-  .zv-fact + .zv-fact { border-top: 0; border-left: 0.0625rem solid var(--color-graphite-200); }
+@media (min-width: 48rem) {
+  /* field and answer side by side, the carriers below */
+  .zv-pick { grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); }
+  .zv-pick__partners { grid-column: 1 / -1; }
+}
+@media (min-width: 64rem) {
+  /* one row: field → answer → carriers */
+  .zv-pick { grid-template-columns: minmax(0, 16rem) minmax(0, 1fr) auto; }
+  .zv-pick__partners { grid-column: auto; }
 }
 
 /* ── Versand card: data left, map right (phones: head · map · data) ──
@@ -390,7 +382,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   /* the title is the first cell of the strip, as wide as the country column below: its divider stands right above the
      first divider of the table head; 1.5 rem on both sides of every divider, as between the facts */
   .zv-ship__head .zv-card__titles { align-self: stretch; display: flex; flex-direction: column; justify-content: center; width: calc(var(--zv-col1) + 0.125rem); margin-block: -1.5rem; padding-block: 1.5rem; padding-right: 1.5rem; border-right: 0.0625rem solid var(--color-graphite-200); }   /* divider full band height */
-  .zv-ship__head .zv-fact:first-child { padding-left: 1.5rem; }
+  .zv-ship__head .zv-pick { padding-left: 1.5rem; }
   .zv-card__head--band { flex-wrap: nowrap; justify-content: flex-start; align-items: stretch; gap: 0; padding: 1.5rem; }
   /* title cell: its width is set by the script below, so the divider stands right above the table divider between
      the second and third method; 1.5 rem on both sides of the divider, as in the Versand head */
@@ -513,20 +505,55 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
           <header class="zv-card__head zv-ship__head">
             <div class="zv-card__titles">
               <h2 class="zv-card__title" id="versand-title">Versand</h2>
-              <p class="zv-card__lead">Kosten und Lieferzeiten für jedes Lieferland.</p>
+              <p class="zv-card__lead">Kosten und Lieferzeiten für alle 28 Lieferländer in Europa.</p>
             </div>
-            <div class="zv-facts" role="group" aria-label="Versand auf einen Blick">
-              <div class="zv-fact">
-                <span class="zv-fact__label">Versandkostenfrei</span>
-                <span class="zv-fact__value">ab 99,00&nbsp;€</span>
-                <span class="zv-fact__sub">Deutschland, Österreich</span>
+            <!-- Country first: pick the country, the answer follows (kit form field + Kurzantwort fact tiles) -->
+            <div class="zv-pick">
+              <div class="field-wrapper zv-pick__field">
+                <img class="zv-list-flag zv-pick__flag" src="assets/flags/de.svg" width="24" height="18" alt="">
+                <select class="form-control zv-pick__select" id="zv-land" aria-describedby="zv-answer">
+                  <option value="DE" selected>Deutschland</option>
+                  <option value="AT">Österreich</option>
+                  <optgroup label="Weitere Lieferländer">
+                    <option value="BE">Belgien</option>
+                    <option value="BG">Bulgarien</option>
+                    <option value="DK">Dänemark</option>
+                    <option value="EE">Estland</option>
+                    <option value="FI">Finnland</option>
+                    <option value="FR">Frankreich</option>
+                    <option value="GR">Griechenland</option>
+                    <option value="GB">Großbritannien</option>
+                    <option value="IE">Irland</option>
+                    <option value="IT">Italien</option>
+                    <option value="HR">Kroatien</option>
+                    <option value="LV">Lettland</option>
+                    <option value="LT">Litauen</option>
+                    <option value="LU">Luxemburg</option>
+                    <option value="MT">Malta</option>
+                    <option value="NL">Niederlande</option>
+                    <option value="PL">Polen</option>
+                    <option value="PT">Portugal</option>
+                    <option value="RO">Rumänien</option>
+                    <option value="SE">Schweden</option>
+                    <option value="SK">Slowakei</option>
+                    <option value="SI">Slowenien</option>
+                    <option value="ES">Spanien</option>
+                    <option value="CZ">Tschechien</option>
+                    <option value="HU">Ungarn</option>
+                    <option value="CY">Zypern</option>
+                  </optgroup>
+                  <option value="">Anderes Land</option>
+                </select>
+                <label for="zv-land">Lieferland</label>
+                <span class="zv-pick__chev" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span>
               </div>
-              <div class="zv-fact">
-                <span class="zv-fact__label">Lieferländer</span>
-                <span class="zv-fact__value">28</span>
-                <span class="zv-fact__sub">in Europa</span>
+              <div class="zv-answer" id="zv-answer" aria-live="polite">
+                <dl class="kurzantwort__facts">
+                  <div class="kurzantwort__fact"><dt>Versandkosten</dt><dd>4,95&nbsp;€</dd><span class="kurzantwort__sub zv-m-free"><svg aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Gratis&nbsp;ab 99,00&nbsp;€</span></span></div>
+                  <div class="kurzantwort__fact"><dt>Lieferzeit</dt><dd>1&#8288;–&#8288;3 Werktage</dd></div>
+                </dl>
               </div>
-              <div class="zv-fact">
+              <div class="zv-fact zv-pick__partners">
                 <span class="zv-fact__label">Versandpartner</span>
                 <span class="zv-fact__value">
                   <span class="ft-pay ft-pay--m zv-tiles">
@@ -954,7 +981,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
     // Map: mouse hover, tap / click
     svg.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const el = target(e); if (el) show(el, e.clientX, e.clientY); else hide(); });
     svg.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
-    svg.addEventListener('click', (e) => { const el = target(e); if (el) show(el, e.clientX, e.clientY); else hide(); });
+    const picked = (code) => document.dispatchEvent(new CustomEvent('zv:land', { detail: code }));   // a click on a country picks it above
+    svg.addEventListener('click', (e) => { const el = target(e); if (el) { show(el, e.clientX, e.clientY); picked(el.dataset.code); } else hide(); });
     document.addEventListener('pointerdown', (e) => { if (!map.contains(e.target) && !e.target.closest('.zv-country-btn')) { hide(); filter(''); } });
 
     // Table rows and legend entries show their zone (mouse)
@@ -977,9 +1005,46 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
         const r = map.getBoundingClientRect();
         if (r.top < 90 || r.bottom > innerHeight) { map.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' }); setTimeout(go, reduced ? 0 : 450); }
         go();
+        picked(btn.dataset.code);
       });
     });
-    return { hide, filter };
+    const pick = (code) => { const el = document.getElementById('zv-c-' + code); if (el) { filter(code); show(el); } };
+    return { hide, filter, pick };
+  })();
+
+  // ── Country picker: the answer for one country (cost, delivery time); the map shows it, a click on the map picks ──
+  (() => {
+    const select = document.getElementById('zv-land');
+    const field = select.closest('.zv-pick__field'), flag = field.querySelector('.zv-pick__flag');
+    const [costTile, timeTile] = document.querySelectorAll('#zv-answer .kurzantwort__fact');
+    const costLabel = costTile.querySelector('dt'), cost = costTile.querySelector('dd'), costSub = costTile.querySelector('.kurzantwort__sub');
+    const time = timeTile.querySelector('dd');
+    const freeNote = costSub.innerHTML;   // „✓ Gratis ab 99,00 €“, as in the table
+    const render = (code) => {
+      const d = code && document.getElementById('zv-c-' + code)?.dataset;
+      field.classList.toggle('is-other', !d);
+      timeTile.hidden = !d;
+      costSub.classList.toggle('zv-m-free', !!(d && d.note));
+      if (!d) {   // „Anderes Land“
+        costLabel.textContent = 'Andere Länder';
+        cost.textContent = 'Keine Lieferung';
+        costSub.innerHTML = 'Fragen? <a href="#kontakt-title">Kontakt</a>';
+        return;
+      }
+      flag.src = `assets/flags/${code.toLowerCase()}.svg`;
+      costLabel.textContent = 'Versandkosten';
+      cost.textContent = d.cost.replace(' ', '\u00a0');
+      costSub.innerHTML = d.note ? freeNote : 'inkl. MwSt.';
+      time.textContent = d.time.replace('–', '\u2060–\u2060');
+    };
+    // start: ?land=AT (links from the checkout), else the region of the browser language, else Deutschland
+    const codes = [...select.options].map((o) => o.value).filter(Boolean);
+    const wish = [new URLSearchParams(location.search).get('land'), ...(navigator.languages || []).map((l) => l.split('-')[1])]
+      .map((c) => (c || '').toUpperCase()).find((c) => codes.includes(c));
+    if (wish) select.value = wish;
+    render(select.value);
+    select.addEventListener('change', () => { render(select.value); if (select.value) zvMap.pick(select.value); });
+    document.addEventListener('zv:land', (e) => { select.value = e.detail; render(e.detail); });
   })();
 
   // Zahlung head: the title cell ends exactly on the table divider between the second and third method (wide layout)
