@@ -293,8 +293,10 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-paycols { grid-template-columns: max-content repeat(6, minmax(1rem, 1fr) auto minmax(1rem, 1fr)); }
   .zv-paylist li:nth-child(3n+1)::before { display: block; }
 }
-/* Fragen & Kontakt as on the Warum-Metzler page: kit Paper section and card, card title 18 px, intro 16 px,
-   hotline boxes with the kit number size in teal; boxes follow each other at 1 rem */
+/* Fragen & Kontakt exactly as on the live Warum-Metzler page (edelstahl-tuerklingel.de/metzler-gmbh-fakten, .wm-fk):
+   Paper section with the page's chapter padding, kit card, card title 18 px, intro 16 px, hotline boxes with the
+   numbers at 22 px in teal (the e-mail 20 px on phones); boxes follow each other at 1 rem */
+.fza-section { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
 .fza-support .fza-support-title { font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.0125rem; }
 .fza-support .fza-support-text { font-size: 1rem; line-height: 1.5; color: var(--color-graphite-800); }
 .fza-phone + .fza-phone { margin-top: 1rem; }
@@ -310,24 +312,26 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 @media (min-width: 48rem) { .fza-title { font-size: 2.25rem; } }
 @media (min-width: 64rem) { .fza-title { font-size: 2.875rem; } }
 .fza-phone-hours { font-weight: 600; }
-.fza-phone-number { justify-self: start; max-width: 100%; line-height: 1.3; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.fza-phone .fza-phone-number { justify-self: start; max-width: 100%; font-size: 1.375rem; line-height: 1.3; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+@media (max-width: 47.9375rem) { .fza-phone .fza-phone-number--mail { font-size: 1.25rem; } }
 .fza-phone-number:hover { text-decoration: underline; }
 /* Answers from the live FAQ: paragraphs, lists, screenshots and the kit info alert („Hinweis“) inside the kit answer block */
-/* FAQ as on the Warum-Metzler page: native disclosure, the first answer open, each item opens on its own;
-   question 18 px with the kit chevron on the right (turned 180° when open), open item lightly tinted, hover tints the
-   whole item and turns question and chevron teal. Kit rules win where they differ: no accent bar on the open item
-   (v2.23), the chevrons keep one colour (icons in a group match), keyboard focus tints the question row instead of a
-   ring (v2.35), the hotline numbers keep the kit size (no 22 px) */
+/* FAQ exactly as on the live Warum-Metzler page (.wm-faq): native disclosure, the first answer open, each item opens on
+   its own; question 18 px with the kit chevron cropped to its drawing (1.25 × 0.375 rem) on the right; the open item is
+   lightly tinted, gets a 3 px teal bar on its left edge and a teal question and chevron (the chevron keeps pointing
+   down); hover tints the whole item and turns question and chevron teal; keyboard focus = the hover look (kit v2.35) */
 .zv-faq { margin-top: 1.5rem; border-top: 0.0625rem solid var(--color-graphite-300); }
 .zv-faq__item { position: relative; border-bottom: 0.0625rem solid var(--color-graphite-300); transition: background-color 0.18s ease; }
 .zv-faq__item[open] { background: color-mix(in srgb, var(--color-teal) 3%, transparent); }
+.zv-faq__item::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 0.1875rem; background: var(--color-teal); scale: 1 0; transition: scale 0.25s; }
+.zv-faq__item[open]::before { scale: 1; }
 .zv-faq__q { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.375rem 1.25rem; cursor: pointer; list-style: none; }
 .zv-faq__q::-webkit-details-marker { display: none; }
 .zv-faq__q h3 { margin: 0; font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.0125rem; color: var(--color-digital-black); text-wrap: pretty; transition: color 0.18s ease; }
 .zv-faq__item[open] .zv-faq__q h3 { color: var(--color-teal); }
-.zv-faq__icon { flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; color: var(--color-graphite-600); }
-.zv-faq__icon svg { width: 1.25rem; height: 1.25rem; transition: transform 0.2s ease; }
-.zv-faq__item[open] .zv-faq__icon svg { transform: rotate(180deg); }
+.zv-faq__icon { flex: none; display: block; width: 1.25rem; height: 0.375rem; color: var(--color-graphite-600); transition: color 0.18s ease; }
+.zv-faq__icon svg { display: block; width: 100%; height: 100%; }
+.zv-faq__item[open] .zv-faq__icon { color: var(--color-teal); }
 @media (hover: hover) {
   .zv-faq__item:hover { background: color-mix(in srgb, var(--color-digital-black) 2%, transparent); }
   .zv-faq__q:hover h3, .zv-faq__q:hover .zv-faq__icon { color: var(--color-teal); }
@@ -336,11 +340,14 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-faq__q:focus-visible h3, .zv-faq__q:focus-visible .zv-faq__icon { color: var(--color-teal); }
 .zv-faq__a { padding: 0 1.25rem 1.5rem; font-size: 1rem; line-height: 1.5; color: var(--color-digital-black); }
 .zv-faq__a :is(p, li) { font-size: 1rem; line-height: 1.5; color: var(--color-digital-black); }
-@media (prefers-reduced-motion: reduce) { .zv-faq__item, .zv-faq__q, .zv-faq__icon svg, .zv-faq__q h3 { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .zv-faq__item, .zv-faq__item::before, .zv-faq__q, .zv-faq__icon, .zv-faq__q h3 { transition: none; } }
 .zv-faq-answer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; justify-items: start; overflow-wrap: break-word; }   /* one column as wide as the answer: images, notes and long words never push past it */
 .zv-faq-answer > p { margin: 0; }
 .zv-faq-list { margin: 0; padding-left: 1.25rem; }
 .zv-faq-list li + li { margin-top: 0.25rem; }
+/* follow-up link as the live „more“ links: the arrow in front of the text, 0.5 rem apart */
+.zv-faq__a .fza-link { display: inline-flex; align-items: center; gap: 0.5rem; }
+.zv-faq__a .fza-link svg { flex: none; box-sizing: border-box; width: 1rem; height: 1rem; margin: 0; padding: 0.175rem; vertical-align: -0.1875rem; }
 /* Touch: small links and buttons get a 44 px tall hit area without moving anything (WCAG 2.5.5) */
 .breadcrumb-item a, .zv-card__links a, button.zv-more[data-tab] { position: relative; }
 .breadcrumb-item a::after, .zv-card__links a::after, button.zv-more[data-tab]::after { content: ""; position: absolute; top: 50%; left: -0.25rem; right: -0.25rem; height: 2.75rem; translate: 0 -50%; }
@@ -352,6 +359,13 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-faq-shot { display: block; max-width: 100%; height: auto; border-radius: var(--radius-lg); outline: 0.0625rem solid var(--color-graphite-200); outline-offset: -0.0625rem; background: var(--color-white); }
 .zv-faq-answer .alert { justify-self: stretch; align-items: flex-start; margin: 0.25rem 0 0; }   /* long notes: the icon box on the first line … */
 .zv-faq-answer .alert__body { padding-top: 0.5625rem; }   /* … its centre on the centre of „Hinweis“ (2.5rem box, 1.35 line) */
+/* phones: icon box and „Hinweis“ on one line, the note below across the whole box — no 3.25 rem indent on every line */
+@media (max-width: 47.9375rem) {
+  .zv-faq-answer .alert { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.625rem 0.75rem; }
+  .zv-faq-answer .alert__body { display: contents; }
+  .zv-faq-answer .alert__title { grid-column: 2; }
+  .zv-faq-answer .alert__text { grid-column: 1 / -1; margin: 0; }
+}
 
 /* ── Card foot: conditions on demand ── */
 .zv-card__foot { margin-top: auto; border-top: 0.0625rem solid var(--color-graphite-200); }
@@ -778,7 +792,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
           <h2 class="fza-title" id="fragen-title">Häufige Fragen</h2>
           <div class="zv-faq">
             <details class="zv-faq__item" open>
-              <summary class="zv-faq__q"><h3>Welche Zahlungsarten bieten Sie an?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
+              <summary class="zv-faq__q"><h3>Welche Zahlungsarten bieten Sie an?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="5.75 8.75 12.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
               <div class="zv-faq__a zv-faq-answer">
                     <p>Im Onlineshop bieten wir Ihnen die gängigsten Online-Zahlungsarten an. Hierzu zählen unter anderem:</p>
                     <ol class="zv-faq-list"><li>PayPal</li><li>Klarna</li><li>Apple Pay</li><li>Vorkasse Überweisung</li></ol>
@@ -786,7 +800,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
               </div>
             </details>
             <details class="zv-faq__item">
-              <summary class="zv-faq__q"><h3>Wie lange dauert die Lieferung?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
+              <summary class="zv-faq__q"><h3>Wie lange dauert die Lieferung?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="5.75 8.75 12.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
               <div class="zv-faq__a zv-faq-answer">
                     <p>Als Anbieter für Briefkästen, Sprechanlagen, Türklingeln und Hausnummern mit Sitz in Deutschland wird Ihre Bestellung direkt nach dem Kauf bzw. der Bezahlung in unserer Produktion angefertigt.</p>
                     <p>Die jeweilige Lieferzeit finden Sie auf der Artikeldetailseite unterhalb des Produktpreises. Sollten Sie mehr als einen Artikel bestellen, so wird eine Komplettlieferung aller Artikel bei Fertigstellung des letzten Artikels veranlasst.</p>
@@ -795,7 +809,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
               </div>
             </details>
             <details class="zv-faq__item">
-              <summary class="zv-faq__q"><h3>Kann ich an eine Packstation liefern lassen?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
+              <summary class="zv-faq__q"><h3>Kann ich an eine Packstation liefern lassen?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="5.75 8.75 12.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
               <div class="zv-faq__a zv-faq-answer">
                     <p>Die Lieferung an Packstationen ist für alle paketversandfähigen Bestellungen möglich. Dies umfasst die Lieferung von:</p>
                     <ul class="zv-faq-list"><li>Sprechanlagen</li><li>Briefkästen (ausg. Standbriefkästen)</li><li>Türklingeln</li><li>Leuchten</li><li>Hausnummern</li></ul>
@@ -804,7 +818,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
               </div>
             </details>
             <details class="zv-faq__item">
-              <summary class="zv-faq__q"><h3>Wie gebe ich eine Packstation als Lieferadresse an?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
+              <summary class="zv-faq__q"><h3>Wie gebe ich eine Packstation als Lieferadresse an?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="5.75 8.75 12.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
               <div class="zv-faq__a zv-faq-answer">
                     <p>Folgende Informationen müssen hinterlegt werden:</p>
                     <ul class="zv-faq-list"><li>PostNummer = DHL Packstation Kundennummer mit „/“ hinter Ihrem Nachnamen</li><li>Das Wort „Packstation“ im Feld Straße</li><li>Die „Nummer der Packstation“ im Feld Hausnummer</li></ul>
@@ -814,19 +828,19 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
               </div>
             </details>
             <details class="zv-faq__item">
-              <summary class="zv-faq__q"><h3>Wie erhalte ich meine Rückerstattung?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
+              <summary class="zv-faq__q"><h3>Wie erhalte ich meine Rückerstattung?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="5.75 8.75 12.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
               <div class="zv-faq__a zv-faq-answer">
                     <p>Nach Erhalt Ihrer Retoure wird diese zuerst auf Vollständigkeit und Unversehrtheit geprüft. Nach Prüfung erhalten Sie die Rückerstattung über die ursprünglich gewählte Zahlungsart erstattet.</p>
                     <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Je nach Auslastung unserer Retourenbearbeitung kann die Rückerstattung nach Erhalt bis zu 5 Werktage in Anspruch nehmen.</p></div></div>
               </div>
             </details>
             <details class="zv-faq__item">
-              <summary class="zv-faq__q"><h3>Wie sende ich einen Artikel zurück?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
+              <summary class="zv-faq__q"><h3>Wie sende ich einen Artikel zurück?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="5.75 8.75 12.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
               <div class="zv-faq__a zv-faq-answer">
                     <p>Wenn Sie einen gekauften Artikel bei Nichtgefallen an Metzler zurücksenden möchten, dann informieren Sie uns über unser Kontaktformular vor der Rücksendung darüber.</p>
                     <p>Wählen Sie hierzu im Formular den Betreff Rücksendung aus.</p>
                     <p>Wir senden Ihnen daraufhin einen Retourenbegleitschein zu.</p>
-                    <p><a class="fza-link" href="https://edelstahl-tuerklingel.de/kontakt">Hier geht’s zum Kontaktformular<svg aria-hidden="true" data-icon="NAV-07-pfeil-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg></a></p>
+                    <p><a class="fza-link" href="https://edelstahl-tuerklingel.de/kontakt"><svg aria-hidden="true" data-icon="NAV-07-pfeil-rechts" viewBox="4.25 5.75 15.5 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg>Hier geht’s zum Kontaktformular</a></p>
                     <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Bitte beachten Sie, dass individuelle Sonderanfertigungen nicht zurückgesendet werden können, wenn eine entsprechende Personalisierung angebracht wurde. Alle rechtlichen Informationen zur Rückgabe erhalten Sie in unserer <a class="alert__link" href="https://edelstahl-tuerklingel.de/Widerrufsrecht">Widerrufsbelehrung / Widerrufsrecht</a></p></div></div>
               </div>
             </details>
