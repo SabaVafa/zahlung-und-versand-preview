@@ -27,16 +27,17 @@ html { scrollbar-gutter: stable; }
 @media (min-width: 48rem) { .breadcrumb-bar .page-title { font-size: 2.25rem; } }
 .breadcrumb-bar .section-intro__lead { margin: 0.75rem 0 0; }
 .section.zv-first { padding-top: 0; }
-.zv-stack { display: grid; gap: 1.25rem; }
-/* Block heads on the page, not in the cards: Versand and Zahlung open with a kit block title (1.875rem, phones 1.5rem —
-   Section 08 .fd-stage--sub) on white, no lead: the page intro already says what both blocks hold; the hierarchy
-   comes from size and space, the light tints stay for the content */
-.zv-block__head { display: grid; justify-items: start; gap: 0.75rem; min-width: 0; }
-/* the brands behind the block right under the title, on its left edge — one heading group, the same on every screen:
-   carriers for Versand, payment brands for Zahlung; kit footer tiles at kit size, once on the page */
+.zv-stack { display: grid; gap: 2.5rem; }   /* kit block rhythm: 2.5rem between the cards, phones 1.75rem */
+/* Card header: the block title and the brands behind the block in one row at the top of the card, a hairline under it —
+   title, brands and content are one unit. Title = kit block title (1.875rem, phones 1.5rem — Section 08 .fd-stage--sub)
+   on white, so it stands clearly above the values; the brands sit on the title's centre line at the right:
+   „Versandpartner“ + carrier tiles, the payment brands (the title names them). Phones: the brands go under the title
+   only where the row is too narrow. */
+.zv-block__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; min-width: 0; padding: 1.25rem 1.5rem; border-bottom: 0.0625rem solid var(--color-graphite-200); }
+.zv-block__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0; }
+.zv-block__label { font-size: 0.875rem; font-weight: 600; line-height: 1.4; color: var(--color-graphite-700); }
 .zv-block__logos { display: flex; flex-wrap: wrap; gap: 0.375rem; }
-.zv-block__head ~ .zv-block__head { margin-top: 2.25rem; }   /* 3.5 rem under the card above, 1.25 rem to its own card */
-.zv-block__title { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-digital-black); }
+.zv-block__title { flex: 1 1 0; margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-digital-black); }   /* takes the room left by the brands and wraps there, so the row holds */
 @media (min-width: 48rem) { .zv-block__title { font-size: 1.875rem; } }
 
 /* ── Cards ── */
@@ -330,6 +331,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-legend { flex: none; align-self: flex-start; margin: 1.5rem 1.5rem 1.5rem 0; }   /* top-right corner of the map */
 }
 @media (max-width: 74.9375rem) {
+  .zv-block__head .zv-block__logos--pay { display: grid; grid-template-columns: repeat(4, max-content); }   /* 4 × 2 beside the title; on phones under it, never 7 + 1 */
   .zv-panels > .seg-tabs__panel.is-off { display: none; }
   .zv-panels .zv-table { height: auto; }
 }
@@ -363,9 +365,10 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 }
 @media (max-width: 47.9375rem) {
   .breadcrumb-bar { padding-bottom: 1.25rem; }
-  .zv-block__head ~ .zv-block__head { margin-top: 1.25rem; }   /* 2.5 rem under the card above */
+  .zv-stack { gap: 1.75rem; }
+  .zv-block__head { padding: 1rem 1.25rem; }
   .zv-ship__map { margin: 1.25rem 1.25rem 0; padding: 0 0 1rem; }
-  .zv-block__head .zv-block__logos--pay { display: grid; grid-template-columns: repeat(4, max-content); }   /* 4 + 4, never 7 + 1 */
+  .zv-block__head .zv-block__label { display: none; }   /* phones: the carrier tiles beside „Versand“ speak for themselves; the group keeps its name for screen readers */
   .zv-ship__data { padding-top: 1.25rem; }
   .zv-tabs .seg-tabs__bar { margin: 0 1.25rem; }
   .zv-tabs .seg-tabs__tab { padding: 0.75rem 0.5rem; }
@@ -414,6 +417,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-countries { padding: 0 0.5rem 1rem; column-gap: 0.25rem; }
   .zv-country-btn { gap: 0.5rem; padding: 0.375rem; hyphens: auto; }
   .zv-block__title, .zv-country__name { hyphens: auto; }
+  .zv-block__head { padding: 0.875rem 1rem; }
   .zv-more { white-space: normal; }
   .zv-paycols { margin: 1rem 1rem 1.25rem; }
   .zv-card__bar { padding: 0.5rem 1rem; }
@@ -446,15 +450,18 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
     <div class="container zv-stack">
 
       <!-- ── Versand ── -->
-      <div class="zv-block__head" id="versand">
-        <h2 class="zv-block__title" id="versand-title">Versand</h2>
-        <span class="ft-pay ft-pay--m zv-tiles zv-block__logos" role="group" aria-label="Versandpartner">
-          <span class="zv-tile ship-dhl"><span class="sr-only">DHL</span></span>
-          <span class="zv-tile ship-dpd"><span class="sr-only">DPD</span></span>
-          <span class="zv-tile ship-hk"><span class="sr-only">Hasenauer &amp; Koch</span></span>
-        </span>
-      </div>
-      <article class="card zv-card" aria-labelledby="versand-title">
+      <article class="card zv-card" id="versand" aria-labelledby="versand-title">
+        <header class="zv-block__head">
+          <h2 class="zv-block__title" id="versand-title">Versand</h2>
+          <p class="zv-block__meta">
+            <span class="zv-block__label" id="versand-partner">Versandpartner</span>
+            <span class="ft-pay ft-pay--m zv-tiles zv-block__logos" role="group" aria-labelledby="versand-partner">
+              <span class="zv-tile ship-dhl"><span class="sr-only">DHL</span></span>
+              <span class="zv-tile ship-dpd"><span class="sr-only">DPD</span></span>
+              <span class="zv-tile ship-hk"><span class="sr-only">Hasenauer &amp; Koch</span></span>
+            </span>
+          </p>
+        </header>
         <div class="zv-ship">
           <div class="zv-ship__map">
             <div class="zv-map">
@@ -622,20 +629,20 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
       </article>
 
       <!-- ── Zahlung ── -->
-      <div class="zv-block__head" id="zahlung">
-        <h2 class="zv-block__title" id="zahlung-title">Akzeptierte Zahlungs&shy;möglichkeiten</h2>
-        <span class="ft-pay ft-pay--m zv-tiles zv-block__logos zv-block__logos--pay" role="group" aria-label="Zahlungsarten">
-          <span class="zv-tile pay-paypal"><span class="sr-only">PayPal</span></span>
-          <span class="zv-tile pay-mastercard"><span class="sr-only">Mastercard</span></span>
-          <span class="zv-tile pay-visa"><span class="sr-only">Visa</span></span>
-          <span class="zv-tile pay-ae"><span class="sr-only">American Express</span></span>
-          <span class="zv-tile pay-klarna"><span class="sr-only">Klarna</span></span>
-          <span class="zv-tile pay-apple"><span class="sr-only">Apple Pay</span></span>
-          <span class="zv-tile pay-google"><span class="sr-only">Google Pay</span></span>
-          <span class="zv-tile pay-vorkasse"><span class="sr-only">Vorkasse</span></span>
-        </span>
-      </div>
-      <article class="card zv-card" aria-labelledby="zahlung-title">
+      <article class="card zv-card" id="zahlung" aria-labelledby="zahlung-title">
+        <header class="zv-block__head">
+          <h2 class="zv-block__title" id="zahlung-title">Akzeptierte Zahlungs&shy;möglichkeiten</h2>
+          <span class="ft-pay ft-pay--m zv-tiles zv-block__logos zv-block__logos--pay" role="group" aria-label="Zahlungsarten">
+            <span class="zv-tile pay-paypal"><span class="sr-only">PayPal</span></span>
+            <span class="zv-tile pay-mastercard"><span class="sr-only">Mastercard</span></span>
+            <span class="zv-tile pay-visa"><span class="sr-only">Visa</span></span>
+            <span class="zv-tile pay-ae"><span class="sr-only">American Express</span></span>
+            <span class="zv-tile pay-klarna"><span class="sr-only">Klarna</span></span>
+            <span class="zv-tile pay-apple"><span class="sr-only">Apple Pay</span></span>
+            <span class="zv-tile pay-google"><span class="sr-only">Google Pay</span></span>
+            <span class="zv-tile pay-vorkasse"><span class="sr-only">Vorkasse</span></span>
+          </span>
+        </header>
         <div class="zv-paycols">
           <section class="zv-paycol zv-paycol--sofort" aria-labelledby="pb-sofort">
             <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-sofort">Sofort bezahlen</h3></div>
