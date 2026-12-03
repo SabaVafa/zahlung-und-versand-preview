@@ -165,7 +165,7 @@ html { scrollbar-gutter: stable; }
    Großbritannien side by side on top (phones: one under the other), then the 25 „Übrige EU-Länder“ the table link counts;
    group titles as the table head, with the zone dot of the legend. Every group runs on the same columns, alphabetical,
    top → bottom per column; hover / focus shows the country on the map ── */
-.zv-cgroups { --cols: 2; --gap: 0.5rem; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 1rem var(--gap); padding: 0 1rem 1rem; }
+.zv-cgroups { --cols: 2; --gap: 0.5rem; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 1.5rem var(--gap); padding: 0 1rem 1rem; }   /* groups clearly further apart than two rows */
 .zv-cgroup { min-width: 0; }
 .zv-cgroup--a, .zv-cgroup--c { grid-column: span 2; }   /* phones: Großbritannien on its own row, the whole width */
 .zv-cgroup--b { grid-column: 1 / -1; }
@@ -416,7 +416,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 @media (min-width: 75rem) {
   /* the tabs share one height here: the grouped list stays within the price table (28 px rows), so its rows never stretch */
   .zv-country-btn { min-height: 1.75rem; padding-top: 0.125rem; padding-bottom: 0.125rem; }
-  .zv-cgroups { row-gap: 0.75rem; padding-bottom: 0.75rem; }
+  .zv-cgroups { row-gap: 1.25rem; padding-bottom: 0; }   /* 20 px between groups, the last row ends on the map's foot line (as the price table) */
+  .zv-cgroup__title { margin-bottom: 0.375rem; }
   .zv-weight { padding-top: 0.625rem; padding-bottom: 0.625rem; }
   .zv-ship { --zv-col1: 13.5rem; --zv-col3: 10.5rem; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "data map"; }   /* --zv-col1: title cell = country column; --zv-col3: price column */
   .zv-ship__data { padding-top: 1.5rem; padding-bottom: 1.5rem; }   /* 1.5 rem above the tabs and under the table */
