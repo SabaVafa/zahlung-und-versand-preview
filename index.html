@@ -233,7 +233,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
    methods sit side by side in shared columns, so they line up from row to row; the first row in light teal, then
    every other one, no lines inside. Phones: each group outlined, its label on top and its methods listed below. */
 .zv-paycols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin: 1.5rem 1.5rem 1.75rem; }
-.zv-paycol { min-width: 0; border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius); overflow: hidden; }
+.zv-paycol { min-width: 0; border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); overflow: hidden; }   /* panel radius, as the tab bar and the map (--radius = controls) */
 /* group label: small tracked capitals, as the price table head; no band of its own */
 .zv-paycol__head { display: flex; align-items: center; padding: 1rem 1rem 0.75rem; }
 /* the group title is a toggle on phones only: tablet and desktop show the whole table, the button reads as the title */
@@ -275,7 +275,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
      so every divider stands in the middle of its gap and no blank is left at the end of a full row. The first and last
      method get the same space against the label line and the outer border. Tablet: three methods per line, Sofort takes
      two lines. */
-  .zv-paycols { grid-template-columns: max-content repeat(3, minmax(1rem, 1fr) auto minmax(1rem, 1fr)); gap: 0; border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius); overflow: hidden; }
+  .zv-paycols { grid-template-columns: max-content repeat(3, minmax(1rem, 1fr) auto minmax(1rem, 1fr)); gap: 0; border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); overflow: hidden; }
   .zv-paycol { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; border: 0; border-radius: 0; overflow: visible; }
   .zv-paycol .zv-paylist { grid-column: 2 / -1; grid-template-columns: subgrid; }
   .zv-paylist li:nth-child(odd) { background: transparent; }
@@ -396,7 +396,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-ship__data .zv-table-scroll, .zv-ship__data .zv-weights { margin: 0 1.5rem; }
   .zv-ship__data .zv-table { border-collapse: separate; border-spacing: 0; }
   /* the whole table outlined, as the payment table: Paper head band with a line under it, full-height dividers between the column labels */
-  .zv-ship__data .zv-table-scroll { border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius); }
+  .zv-ship__data .zv-table-scroll { border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); }   /* = tab bar above, map beside */
   .zv-ship__data .zv-table thead th { position: relative; border-bottom: 0.0625rem solid var(--color-graphite-200); }
   .zv-ship__data .zv-table tbody th { width: var(--zv-col1); }
   .zv-ship__data .zv-table thead th:first-child { width: var(--zv-col1); }
