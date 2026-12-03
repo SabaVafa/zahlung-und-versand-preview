@@ -234,6 +234,22 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-paycol { min-width: 0; border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius); overflow: hidden; }
 /* group label: small tracked capitals, as the price table head; no band of its own */
 .zv-paycol__head { display: flex; align-items: center; padding: 1rem 1rem 0.75rem; }
+/* the group title is a toggle on phones only: tablet and desktop show the whole table, the button reads as the title */
+.zv-paycol__toggle { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; text-align: left; cursor: default; }
+.zv-paycol__chev { display: none; }
+@media (max-width: 47.9375rem) {
+  /* phones: each group folds like the FAQ — title row with a chevron (graphite → teal, flips when open), the first group open */
+  .zv-paycol__head { padding: 0; }
+  .zv-paycol__head .zv-paycol__title { flex: 1 1 auto; }   /* the row runs the full width: chevron on the right edge */
+  .zv-paycol__toggle { min-height: 2.75rem; padding: 1rem; cursor: pointer; transition: color 0.15s; }
+  .zv-paycol__chev { display: grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; color: var(--color-graphite-600); transition: color 0.15s; }
+  .zv-paycol__chev svg { width: 1.25rem; height: 1.25rem; transition: transform 0.2s ease; }
+  .zv-paycol.is-open .zv-paycol__chev svg { transform: rotate(180deg); }
+  .zv-paycol__toggle:hover, .zv-paycol__toggle:focus-visible { outline: none; color: var(--color-teal); }   /* keyboard focus = hover look */
+  .zv-paycol__toggle:hover .zv-paycol__chev, .zv-paycol__toggle:focus-visible .zv-paycol__chev { color: var(--color-teal); }
+  .zv-paycol:not(.is-open) .zv-paylist { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .zv-paycol__toggle, .zv-paycol__chev, .zv-paycol__chev svg { transition: none; } }
 .zv-paycol__title { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; color: var(--color-digital-black); }   /* kit h3 item title */
 @media (min-width: 48rem) { .zv-paycol__title { font-size: 1.25rem; } }
 .zv-paylist { display: grid; margin: 0; padding: 0; list-style: none; }
@@ -395,10 +411,9 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-table th, .zv-table td { padding: 0.875rem 0.75rem; vertical-align: top; }
   .zv-table tr > :first-child { padding-left: 1.25rem; }
   .zv-table tr > :last-child { padding-right: 1.25rem; }
-  .zv-table .zv-num { width: 1%; }
+  .zv-table .zv-num { width: 40%; }   /* the divider nearer the names: no wide empty strip in the country column */
+  .zv-table .zv-more { white-space: normal; }   /* „25 Länder anzeigen“ may take two lines, so the country column can narrow */
   .zv-table tbody tr { height: auto; }   /* stacked cells: each row as tall as its content, no empty foot under the last one */
-  .zv-table thead th { text-align: left; }   /* two columns without dividers: each title on the edge of its column's content */
-  .zv-table thead .zv-num { text-align: right; }
   .zv-table .zv-col-time { display: none; }
   .zv-m-time { display: block; }
   .zv-m-free { white-space: normal; }
@@ -552,7 +567,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
                         <span class="zv-country">
                           <img class="zv-flag" src="metzler/project/claude-code/assets/d2be953a6e60a5dce726cfa7357cb22e.jpg" width="60" height="40" alt="">
                           <span class="zv-country__text">
-                            <span class="zv-country__name">Übrige EU-Länder</span>
+                            <span class="zv-country__name">Übrige EU&#8209;Länder</span>
                             <span class="zv-m-time">3&#8288;–&#8288;5 Werktage</span>
                             <button class="zv-more" type="button" data-tab="tab-laender">25 Länder anzeigen<svg aria-hidden="true" data-icon="NAV-07-pfeil-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg></button>
                           </span>
@@ -661,8 +676,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
         </header>
         <div class="zv-paycols">
           <section class="zv-paycol zv-paycol--sofort" aria-labelledby="pb-sofort">
-            <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-sofort">Sofort bezahlen</h3></div>
-            <ul class="zv-paylist">
+            <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-sofort"><button class="zv-paycol__toggle" type="button" aria-controls="pl-sofort">Sofort bezahlen<span class="zv-paycol__chev" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></button></h3></div>
+            <ul class="zv-paylist" id="pl-sofort">
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-paypal"></span></span><span class="zv-paylist__name">PayPal</span><span class="zv-paylist__sub">auch PayPal Express</span></li>
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-mastercard"></span><span class="zv-tile pay-visa"></span><span class="zv-tile pay-ae"></span></span><span class="zv-paylist__name">Kreditkarte</span></li>
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-apple"></span></span><span class="zv-paylist__name">Apple Pay</span></li>
@@ -672,22 +687,22 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
             </ul>
           </section>
           <section class="zv-paycol zv-paycol--spaeter" aria-labelledby="pb-spaeter">
-            <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-spaeter">Später bezahlen</h3></div>
-            <ul class="zv-paylist">
+            <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-spaeter"><button class="zv-paycol__toggle" type="button" aria-controls="pl-spaeter">Später bezahlen<span class="zv-paycol__chev" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></button></h3></div>
+            <ul class="zv-paylist" id="pl-spaeter">
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Rechnung</span><span class="zv-paylist__sub">über Klarna</span></li>
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-paypal"></span></span><span class="zv-paylist__name">„Später bezahlen“</span><span class="zv-paylist__sub">mit PayPal</span></li>
               <li><span class="zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile zv-tile--icon"><svg aria-hidden="true" data-icon="SRV-12-rechnung" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 20.5H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h7l5 5v3.5"/><path d="M14 3.5v5h5M8.5 10h4M8.5 13.5h3"/><circle cx="17.25" cy="17.25" r="3.75"/><path d="M15.75 17.35l1.05 1.05 2.05-2.15"/></svg></span></span><span class="zv-paylist__name">Rechnung</span><span class="zv-paylist__sub">nur für Behörden</span></li>
             </ul>
           </section>
           <section class="zv-paycol zv-paycol--raten" aria-labelledby="pb-raten">
-            <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-raten">In Raten bezahlen</h3></div>
-            <ul class="zv-paylist">
+            <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-raten"><button class="zv-paycol__toggle" type="button" aria-controls="pl-raten">In Raten bezahlen<span class="zv-paycol__chev" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></button></h3></div>
+            <ul class="zv-paylist" id="pl-raten">
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Ratenkauf</span><span class="zv-paylist__sub">auch in 3 Raten</span></li>
             </ul>
           </section>
           <section class="zv-paycol zv-paycol--vorab" aria-labelledby="pb-vorab">
-            <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-vorab">Vorab bezahlen</h3></div>
-            <ul class="zv-paylist">
+            <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-vorab"><button class="zv-paycol__toggle" type="button" aria-controls="pl-vorab">Vorab bezahlen<span class="zv-paycol__chev" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></button></h3></div>
+            <ul class="zv-paylist" id="pl-vorab">
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-vorkasse"></span></span><span class="zv-paylist__name">Vorkasse</span><span class="zv-paylist__sub">per Überweisung, Lieferzeit ab Zahlungsanweisung</span></li>
             </ul>
           </section>
@@ -938,6 +953,23 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
       });
     });
     return { hide, filter };
+  })();
+
+  // Phones: each payment group folds (the first one open); tablet and desktop keep the whole table and the button is just the title
+  (() => {
+    const narrow = matchMedia('(max-width: 47.9375rem)');
+    const groups = [...document.querySelectorAll('.zv-paycol')];
+    const sync = () => groups.forEach((g) => {
+      const btn = g.querySelector('.zv-paycol__toggle');
+      if (narrow.matches) { btn.setAttribute('aria-expanded', String(g.classList.contains('is-open'))); btn.tabIndex = 0; }
+      else { btn.removeAttribute('aria-expanded'); btn.tabIndex = -1; }
+    });
+    groups.forEach((g, i) => {
+      g.classList.toggle('is-open', i === 0);
+      g.querySelector('.zv-paycol__toggle').addEventListener('click', () => { if (!narrow.matches) return; g.classList.toggle('is-open'); sync(); });
+    });
+    sync();
+    narrow.addEventListener('change', sync);
   })();
 
   // Segment tabs (Versandkosten · Lieferländer · Sperrgut) — click and arrow keys
