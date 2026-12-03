@@ -31,9 +31,9 @@ html { scrollbar-gutter: stable; }
 /* Block heads on the page, not in the cards: Versand and Zahlung open with a kit block title (1.875rem, phones 1.5rem —
    Section 08 .fd-stage--sub) on white, no lead: the page intro already says what both blocks hold; the hierarchy
    comes from size and space, the light tints stay for the content */
-.zv-block__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; min-width: 0; }
-/* the brands behind the block beside the title (under it where the title needs the width): carriers for Versand,
-   payment brands for Zahlung — kit footer tiles at kit size, once on the page */
+.zv-block__head { display: grid; justify-items: start; gap: 0.75rem; min-width: 0; }
+/* the brands behind the block right under the title, on its left edge — one heading group, the same on every screen:
+   carriers for Versand, payment brands for Zahlung; kit footer tiles at kit size, once on the page */
 .zv-block__logos { display: flex; flex-wrap: wrap; gap: 0.375rem; }
 .zv-block__head ~ .zv-block__head { margin-top: 2.25rem; }   /* 3.5 rem under the card above, 1.25 rem to its own card */
 .zv-block__title { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-digital-black); }
@@ -636,8 +636,6 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
         </span>
       </div>
       <article class="card zv-card" aria-labelledby="zahlung-title">
-        </div>
-
         <div class="zv-paycols">
           <section class="zv-paycol zv-paycol--sofort" aria-labelledby="pb-sofort">
             <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-sofort">Sofort bezahlen</h3></div>
