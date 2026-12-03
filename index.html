@@ -48,19 +48,34 @@ html { scrollbar-gutter: stable; }
 .zv-fact__sub { font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite-700); }
 .zv-fact .zv-tiles { display: flex; flex: 0 1 auto; flex-wrap: wrap; gap: 0.375rem; min-width: 0; }   /* three partners wrap in a narrow fact */
 @media (max-width: 39.9375rem) {
-  /* phones: the facts as a short spec list under a line — label and note on the left, the value on the right,
-     as the prices in the table below */
-  .zv-ship__head .zv-facts { border-top: 0.0625rem solid var(--color-graphite-200); }
-  .zv-fact { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 1rem; }
-  .zv-fact__label, .zv-fact__sub { grid-column: 1; }
-  .zv-fact__value { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: end; }
+  /* phones: the strip of the wider screens folded to two rows under a line — the two figures side by side
+     (label · value · note, a short divider between them), the partners below as one row: names left, logos right.
+     The band padding closes the last row: same space below as above the title. */
+  .zv-ship__head .zv-facts { grid-template-columns: auto minmax(6.5rem, 1fr); padding-top: 0.875rem;   /* the second figure keeps room for „Lieferländer“ */ border-top: 0.0625rem solid var(--color-graphite-200); }
+  .zv-fact { padding: 0; }
+  .zv-fact:first-child { padding-right: 1.5rem; }
+  .zv-fact:nth-child(2) { padding-left: 1.5rem; border-top: 0; border-left: 0.0625rem solid var(--color-graphite-200); }
+  .zv-fact:last-child { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 1rem; margin-top: 0.875rem; padding-top: 0.875rem; }
+  .zv-fact:last-child .zv-fact__label, .zv-fact:last-child .zv-fact__sub { grid-column: 1; }
+  .zv-fact:last-child .zv-fact__value { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: end; }
   .zv-fact .zv-tiles { flex-wrap: nowrap; }
-  .zv-fact:last-child { padding-bottom: 0; }   /* the band padding closes the list: same space below as above the title */
+}
+@media (max-width: 22.5rem) {
+  .zv-ship__head .zv-facts { padding-top: 0.75rem; }
+  .zv-fact:first-child { padding-right: 1rem; }
+  .zv-fact:nth-child(2) { padding-left: 1rem; }
+  .zv-fact:last-child { margin-top: 0.75rem; padding-top: 0.75rem; }
 }
 @container (max-width: 16rem) {
-  /* the narrowest phones: the partner logos go under their label instead of squeezing it */
+  /* small phones: the partner logos go under their label instead of squeezing it */
   .zv-fact:last-child { grid-template-columns: minmax(0, 1fr); }
   .zv-fact:last-child .zv-fact__value { grid-column: 1; grid-row: auto; justify-self: start; }
+}
+@container (max-width: 14.5rem) {
+  /* the narrowest phones: the two figures one under the other as well */
+  .zv-fact { grid-column: 1 / -1; }
+  .zv-fact:first-child { padding-right: 0; }
+  .zv-fact:nth-child(2) { margin-top: 0.75rem; padding-top: 0.75rem; padding-left: 0; border-left: 0; border-top: 0.0625rem solid var(--color-graphite-200); }
 }
 .zv-tile { display: block; }
 @media (min-width: 40rem) {
@@ -440,7 +455,6 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 }
 /* very small phones and foldables (≤ 360 px, down to 260 px): tighter insets, nothing leaves its card */
 @media (max-width: 22.5rem) {
-  .zv-fact { padding: 0.75rem 0; }
   .zv-country { flex-direction: column; gap: 0.5rem; }
   .zv-flag { margin-top: 0; }
   .zv-card__head { padding: 1rem 1rem 0.875rem; }
