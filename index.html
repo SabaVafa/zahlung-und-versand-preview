@@ -20,13 +20,21 @@ html { scrollbar-gutter: stable; }
 
 /* Page head — content starts 2rem under it, phones 1.25rem (v2.36/v2.41) */
 .breadcrumb-bar { padding-bottom: 2rem; }
+/* One type scale, every title clearly above the values it heads (kit ladder v2.74):
+   page title display-5 (2.25rem, phones 1.75rem) > block titles 1.875rem (1.5rem) > group titles h3 1.25rem (1.125rem)
+   > values 1rem */
+.breadcrumb-bar .page-title { font-size: 1.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-digital-black); }
+@media (min-width: 48rem) { .breadcrumb-bar .page-title { font-size: 2.25rem; } }
 .breadcrumb-bar .section-intro__lead { margin: 0.75rem 0 0; }
 .section.zv-first { padding-top: 0; }
 .zv-stack { display: grid; gap: 1.25rem; }
 /* Block heads on the page, not in the cards: Versand and Zahlung open with a kit block title (1.875rem, phones 1.5rem —
    Section 08 .fd-stage--sub) on white, no lead: the page intro already says what both blocks hold; the hierarchy
    comes from size and space, the light tints stay for the content */
-.zv-block__head { min-width: 0; }
+.zv-block__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 2rem; min-width: 0; }
+/* the brands behind the block beside the title (under it where the title needs the width): carriers for Versand,
+   payment brands for Zahlung — kit footer tiles at kit size, once on the page */
+.zv-block__logos { display: flex; flex-wrap: wrap; gap: 0.375rem; }
 .zv-block__head ~ .zv-block__head { margin-top: 2.25rem; }   /* 3.5 rem under the card above, 1.25 rem to its own card */
 .zv-block__title { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-digital-black); }
 @media (min-width: 48rem) { .zv-block__title { font-size: 1.875rem; } }
@@ -34,40 +42,15 @@ html { scrollbar-gutter: stable; }
 /* ── Cards ── */
 .zv-card { display: flex; flex-direction: column; box-shadow: var(--shadow-card); }
 .zv-card.card:hover { box-shadow: var(--shadow-card); border-color: var(--color-graphite-200); }   /* information, not a link: no hover */
-.zv-card__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem 1rem; padding: 1.5rem 1.5rem 1.25rem; }
 
 /* kit footer tiles on a light surface: hairline instead of the footer's teal outline */
 .zv-tiles { list-style: none; margin: 0; padding: 0; flex: none; }
 .zv-tiles li, .zv-tiles .zv-tile { outline: 0.0625rem solid var(--color-graphite-300); outline-offset: -0.0625rem; }
 .zv-tiles .zv-tile { width: 2.75rem; height: 1.75rem; border-radius: var(--radius); flex-shrink: 0; }
-/* Card heading: title + one fact strip (kit fact pattern: label · bold value · sub line).
-   Tiles in Paper, every part on one line across the strip (subgrid), carriers are data, not decoration. */
-/* the facts = one Teal 50 band at the top of the card, flush with its top and edge to edge (the card clips the corners) */
-.zv-ship__head { --zv-band-y: 1.25rem; --zv-band-x: 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr); margin-bottom: 1.5rem; padding: var(--zv-band-y) var(--zv-band-x); background: var(--color-teal-50); }
-.zv-facts { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; }
-.zv-fact { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; row-gap: 0.125rem; align-content: start; justify-items: center; min-width: 0; padding: 0.875rem 0; text-align: center; }   /* short stats: centred in their column, on phones in the list */
-.zv-fact + .zv-fact { border-top: 0.0625rem solid var(--color-graphite-200); }
-.zv-fact__label { font-size: 0.8125rem; font-weight: 600; line-height: 1.4; color: var(--color-graphite-700); }
-.zv-fact__value { display: flex; align-items: center; min-height: 1.75rem; font-size: var(--text-h3-size); font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--color-digital-black); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.zv-fact__sub { font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite-700); }
-.zv-fact .zv-tiles { display: flex; flex: 0 1 auto; flex-wrap: wrap; justify-content: center; gap: 0.375rem; min-width: 0; }   /* three partners wrap in a narrow fact */
-@media (max-width: 39.9375rem) {
-  /* phones: the strip of the wider screens as one column, in the same order — every fact reads label · value · note
-     as on the wider screens, one under the other with a hairline between: one reading direction, nothing side by side */
-  .zv-fact:first-child { padding-top: 0; }   /* Teal 50 above the list = below it */
-  .zv-fact:last-child { padding-bottom: 0; }   /* the band padding closes the list: same space below as above the title */
-}
 .zv-tile { display: block; }
-@media (min-width: 40rem) {
-  /* side by side; label, value and description on one line across the bar (subgrid) */
-  .zv-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, auto); }
-  .zv-fact { grid-row: span 3; grid-template-rows: subgrid; padding: 0.25rem 1.5rem; }   /* the same inset on both sides: each fact centred in an equal third */
-  .zv-fact + .zv-fact { border-top: 0; border-left: 0.0625rem solid var(--color-graphite-200); }
-}
 
-/* ── Versand card: data left, map right (phones: head · map · data) ──
-   No divider lines: the fact bar (Paper) and the map (Teal 50) are panels on the white card (the map's sea),
-   data sits on white between them — surfaces and spacing separate the parts, the tab bar is the only outline.
+/* ── Versand card: data left, map right (phones: map · data) ──
+   No divider lines: the map (Teal 50) is a panel on the white card (the map's sea), data sits on white beside or under it — surfaces and spacing separate the parts, the tab bar is the only outline.
    Zones = one ordered ramp on the kit accent gradient (mint → teal), darker = core market.
    Core market in the darkest teal so it reads on small dots exactly as in the legend: L* 14 → 52 → 69, monotone,
    light end 2.2 : 1 on the panel. */
@@ -75,11 +58,10 @@ html { scrollbar-gutter: stable; }
   --zone-a: var(--color-teal-700);
   --zone-b: color-mix(in srgb, var(--color-mint) 40%, var(--color-teal));
   --zone-c: color-mix(in srgb, var(--color-mint) 75%, var(--color-teal));
-  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "map" "data";
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "map" "data";
 }
-.zv-ship__head { grid-area: head; }
 .zv-ship__data { grid-area: data; min-width: 0; padding: 1.25rem 0 0.5rem; }
-.zv-ship__map { grid-area: map; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 0.75rem; margin: 0 1.5rem; padding: 0 0 1.25rem; background: var(--color-teal-50); border-radius: var(--radius-lg); }
+.zv-ship__map { grid-area: map; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 0.75rem; margin: 1.5rem 1.5rem 0; padding: 0 0 1.25rem; background: var(--color-teal-50); border-radius: var(--radius-lg); }
 .zv-ship__map::before, .zv-ship__map::after { content: ""; position: absolute; top: 0; bottom: 0; z-index: 1; width: 1.5rem; pointer-events: none; }
 .zv-ship__map::before { left: 0; background: linear-gradient(90deg, var(--color-teal-50), transparent); }
 .zv-ship__map::after { right: 0; background: linear-gradient(270deg, var(--color-teal-50), transparent); }
@@ -116,7 +98,7 @@ html { scrollbar-gutter: stable; }
    panel stretches the table the extra space is shared equally and all rows stay the same height */
 .zv-table tbody tr { height: 4.75rem; transition: background 0.15s; }
 /* a row lights up on hover and when its countries are hovered on the map — the same tint both ways */
-.zv-table tbody tr[data-show]:hover, .zv-table tbody tr.is-hl { background: var(--color-teal-75); }
+.zv-table tbody tr[data-show]:hover, .zv-table tbody tr.is-hl, .zv-table tbody tr.is-picked { background: var(--color-teal-75); }
 .zv-table tbody tr:last-child th { border-bottom: none; }
 .zv-table .zv-num { width: 7.5rem; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .zv-country { display: flex; align-items: center; gap: 0.875rem; }
@@ -159,7 +141,7 @@ html { scrollbar-gutter: stable; }
 /* ── Country list (Lieferländer tab): hover / focus shows the country on the map ── */
 .zv-countries { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(14, auto); grid-auto-flow: column; column-gap: 0.5rem; margin: 0; padding: 0 1rem 1rem; }
 .zv-country-btn { display: flex; align-items: center; gap: 0.625rem; width: 100%; min-height: 2.5rem; padding: 0.375rem 0.5rem; border: 0; border-radius: var(--radius); background: none; font: 400 1rem/1.35 var(--font-family); color: var(--color-graphite-800); text-align: left; cursor: pointer; transition: background 0.15s, color 0.15s; }
-.zv-country-btn:hover, .zv-country-btn:focus-visible, .zv-country-btn.is-hl { outline: none; background: var(--color-teal-50); color: var(--color-teal); }
+.zv-country-btn:hover, .zv-country-btn:focus-visible, .zv-country-btn.is-hl, .zv-country-btn.is-picked { outline: none; background: var(--color-teal-50); color: var(--color-teal); }
 .zv-list-flag { flex: none; display: block; width: 1.5rem; height: 1.125rem; border-radius: var(--radius-sm); outline: 0.0625rem solid var(--color-graphite-200); outline-offset: -0.0625rem; }
 
 /* ── Delivery map ── */
@@ -220,23 +202,19 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-legend__sw--none { background: var(--color-graphite-300); }
 .zv-legend__sw--hq { width: 0.75rem; height: 0.75rem; background: radial-gradient(circle, var(--color-teal) 0 0.125rem, var(--color-white) 0.15rem); border: 0.125rem solid var(--color-teal); }
 
-/* ── Payment methods: every brand once, as one logo row at the top of the card; below, four calm text columns by
+/* ── Payment methods: every brand once, as one logo row beside the title; below, four calm text columns by
    "when do I pay", split by the same hairlines as the Versand fact band. No boxes, no repeated logos —
    which provider handles what stays in the details fold. ── */
-.zv-paylogos { display: flex; flex: 0 1 auto; flex-wrap: wrap; justify-content: center; gap: 0.375rem; min-width: 0; align-self: center; }   /* one centred row; on phones centred rows */
-.zv-paylogos { gap: 0.5rem; }
-.zv-paylogos .zv-tile { width: 3.5rem; height: 2.25rem; }   /* brand logos a size up: they are the content of this band */
-/* logo band as the Versand fact band: Teal 50, flush with the card top and edge to edge */
-.zv-card__head--band { --zv-band-y: 1.25rem; --zv-band-x: 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--zv-band-y); margin-bottom: 1.5rem; padding: var(--zv-band-y) var(--zv-band-x); background: var(--color-teal-50); }
 /* The payment methods as a table on its side: one row per group (Sofort, Später, In Raten, Vorab), the whole table
    outlined. The group label is the first cell of its row and takes the row colour, like the methods beside it. The
    methods sit side by side in shared columns, so they line up from row to row; the first row in light teal, then
    every other one, no lines inside. Phones: each group outlined, its label on top and its methods listed below. */
-.zv-paycols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin: 0 1.5rem 1.75rem; }
+.zv-paycols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; margin: 1.5rem 1.5rem 1.75rem; }
 .zv-paycol { min-width: 0; border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius); overflow: hidden; }
 /* group label: small tracked capitals, as the price table head; no band of its own */
 .zv-paycol__head { display: flex; align-items: center; padding: 1rem 1rem 0.75rem; }
-.zv-paycol__title { margin: 0; font-size: 0.75rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-graphite-700); }
+.zv-paycol__title { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; color: var(--color-digital-black); }   /* kit h3 item title */
+@media (min-width: 48rem) { .zv-paycol__title { font-size: 1.25rem; } }
 .zv-paylist { display: grid; margin: 0; padding: 0; list-style: none; }
 .zv-paylist li { display: grid; align-content: start; min-width: 0; padding: 1rem; }
 .zv-paylist li:nth-child(odd) { background: var(--color-teal-50); }   /* phones: the first method in light teal, then every other one */
@@ -359,10 +337,9 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 @media (min-width: 75rem) {
   .zv-country-btn { min-height: 2rem; padding-top: 0.25rem; padding-bottom: 0.25rem; }
   .zv-weight { padding-top: 0.625rem; padding-bottom: 0.625rem; }
-  .zv-ship { --zv-col1: 13.5rem; --zv-col3: 10.5rem; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "head head" "data map"; grid-template-rows: auto 1fr; }   /* --zv-col1: title cell = country column; --zv-col3: price column */
-  .zv-ship__head, .zv-card__head--band { --zv-band-y: 1.5rem; }
-  .zv-ship__data { padding-top: 0; padding-bottom: 1.5rem; }   /* 1.5 rem under the table, as above the tabs */
-  .zv-ship__map { margin: 0; border-radius: var(--radius-lg) 0 0 0; }   /* against the card edge, down to the foot */
+  .zv-ship { --zv-col1: 13.5rem; --zv-col3: 10.5rem; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "data map"; }   /* --zv-col1: title cell = country column; --zv-col3: price column */
+  .zv-ship__data { padding-top: 1.5rem; padding-bottom: 1.5rem; }   /* 1.5 rem above the tabs and under the table */
+  .zv-ship__map { margin: 0; border-radius: 0; }   /* the right column of the card, edge to edge, top to foot */
   /* beside the map the data is inset like the tab bar: header band with round ends, rows on the same inset */
   .zv-ship__data .zv-table-scroll, .zv-ship__data .zv-weights { margin: 0 1.5rem; }
   .zv-ship__data .zv-table { border-collapse: separate; border-spacing: 0; }
@@ -386,10 +363,9 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 }
 @media (max-width: 47.9375rem) {
   .breadcrumb-bar { padding-bottom: 1.25rem; }
-  .zv-card__head { padding: 1.25rem 1.25rem 1rem; }
   .zv-block__head ~ .zv-block__head { margin-top: 1.25rem; }   /* 2.5 rem under the card above */
-  .zv-ship__head { --zv-band-x: 1.25rem; margin-bottom: 1.25rem; padding: var(--zv-band-y) var(--zv-band-x); }
-  .zv-ship__map { margin: 0 1.25rem; padding: 0 0 1rem; }
+  .zv-ship__map { margin: 1.25rem 1.25rem 0; padding: 0 0 1rem; }
+  .zv-block__head .zv-block__logos--pay { display: grid; grid-template-columns: repeat(4, max-content); }   /* 4 + 4, never 7 + 1 */
   .zv-ship__data { padding-top: 1.25rem; }
   .zv-tabs .seg-tabs__bar { margin: 0 1.25rem; }
   .zv-tabs .seg-tabs__tab { padding: 0.75rem 0.5rem; }
@@ -401,7 +377,9 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-table tr > :first-child { padding-left: 1.25rem; }
   .zv-table tr > :last-child { padding-right: 1.25rem; }
   .zv-table .zv-num { width: 1%; }
-  .zv-table tbody tr { height: 5.75rem; }   /* stacked cells: same base height for every row */
+  .zv-table tbody tr { height: auto; }   /* stacked cells: each row as tall as its content, no empty foot under the last one */
+  .zv-table thead th { text-align: left; }   /* two columns without dividers: each title on the edge of its column's content */
+  .zv-table thead .zv-num { text-align: right; }
   .zv-table .zv-col-time { display: none; }
   .zv-m-time { display: block; }
   .zv-m-free { white-space: normal; }
@@ -411,8 +389,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-legend { margin: 0 1rem; }
   .zv-countries { padding: 0 0.75rem 1rem; }
   .zv-country-btn { font-size: 0.875rem; }
-  .zv-card__head--band { --zv-band-x: 1.25rem; margin-bottom: 1.25rem; padding: var(--zv-band-y) var(--zv-band-x); }
-  .zv-paycols { margin: 0 1.25rem 1.5rem; }
+  .zv-paycols { margin: 1.25rem 1.25rem 1.5rem; }
   .zv-card__bar { padding: 0.5rem 1.25rem; }
   .zv-terms { padding: 0 1.25rem 1.25rem; }
   .zv-term { grid-template-columns: minmax(0, 1fr); padding: 0.875rem 0; }
@@ -421,9 +398,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 @media (max-width: 22.5rem) {
   .zv-country { flex-direction: column; gap: 0.5rem; }
   .zv-flag { margin-top: 0; }
-  .zv-card__head { padding: 1rem 1rem 0.875rem; }
-  .zv-ship__head { --zv-band-y: 1rem; --zv-band-x: 1rem; margin-bottom: 1rem; padding: var(--zv-band-y) var(--zv-band-x); }
-  .zv-ship__map { margin: 0 1rem; padding: 0 0 0.75rem; }
+  .zv-ship__map { margin: 1rem 1rem 0; padding: 0 0 0.75rem; }
   .zv-legend { margin: 0 0.75rem; }
   .zv-tabs .seg-tabs__bar { margin: 0 1rem; }
   .zv-tabs .seg-tabs__tab { min-height: 2.75rem; padding: 0.625rem 0.375rem; font-size: 0.875rem; }
@@ -440,8 +415,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-country-btn { gap: 0.5rem; padding: 0.375rem; hyphens: auto; }
   .zv-block__title, .zv-country__name { hyphens: auto; }
   .zv-more { white-space: normal; }
-  .zv-card__head--band { --zv-band-y: 1rem; --zv-band-x: 1rem; margin-bottom: 1rem; padding: var(--zv-band-y) var(--zv-band-x); }
-  .zv-paycols { margin: 0 1rem 1.25rem; }
+  .zv-paycols { margin: 1rem 1rem 1.25rem; }
   .zv-card__bar { padding: 0.5rem 1rem; }
   .zv-terms { padding: 0 1rem 1rem; }
 }
@@ -474,35 +448,14 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
       <!-- ── Versand ── -->
       <div class="zv-block__head" id="versand">
         <h2 class="zv-block__title" id="versand-title">Versand</h2>
+        <span class="ft-pay ft-pay--m zv-tiles zv-block__logos" role="group" aria-label="Versandpartner">
+          <span class="zv-tile ship-dhl"><span class="sr-only">DHL</span></span>
+          <span class="zv-tile ship-dpd"><span class="sr-only">DPD</span></span>
+          <span class="zv-tile ship-hk"><span class="sr-only">Hasenauer &amp; Koch</span></span>
+        </span>
       </div>
       <article class="card zv-card" aria-labelledby="versand-title">
         <div class="zv-ship">
-          <div class="zv-card__head zv-ship__head">
-            <div class="zv-facts" role="group" aria-label="Versand auf einen Blick">
-              <div class="zv-fact">
-                <span class="zv-fact__label">Versandkostenfrei</span>
-                <span class="zv-fact__value">ab 99,00&nbsp;€</span>
-                <span class="zv-fact__sub">Deutschland, Österreich</span>
-              </div>
-              <div class="zv-fact">
-                <span class="zv-fact__label">Lieferländer</span>
-                <span class="zv-fact__value">28</span>
-                <span class="zv-fact__sub">in Europa</span>
-              </div>
-              <div class="zv-fact">
-                <span class="zv-fact__label">Versandpartner</span>
-                <span class="zv-fact__value">
-                  <span class="ft-pay ft-pay--m zv-tiles">
-                    <span class="zv-tile ship-dhl"><span class="sr-only">DHL</span></span>
-                    <span class="zv-tile ship-dpd"><span class="sr-only">DPD</span></span>
-                    <span class="zv-tile ship-hk"><span class="sr-only">Hasenauer &amp; Koch</span></span>
-                  </span>
-                </span>
-                <span class="zv-fact__sub">Paket und Sperrgut</span>
-              </div>
-            </div>
-          </div>
-
           <div class="zv-ship__map">
             <div class="zv-map">
 <!-- europe-map:start -->
@@ -671,21 +624,18 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
       <!-- ── Zahlung ── -->
       <div class="zv-block__head" id="zahlung">
         <h2 class="zv-block__title" id="zahlung-title">Akzeptierte Zahlungs&shy;möglichkeiten</h2>
+        <span class="ft-pay ft-pay--m zv-tiles zv-block__logos zv-block__logos--pay" role="group" aria-label="Zahlungsarten">
+          <span class="zv-tile pay-paypal"><span class="sr-only">PayPal</span></span>
+          <span class="zv-tile pay-mastercard"><span class="sr-only">Mastercard</span></span>
+          <span class="zv-tile pay-visa"><span class="sr-only">Visa</span></span>
+          <span class="zv-tile pay-ae"><span class="sr-only">American Express</span></span>
+          <span class="zv-tile pay-klarna"><span class="sr-only">Klarna</span></span>
+          <span class="zv-tile pay-apple"><span class="sr-only">Apple Pay</span></span>
+          <span class="zv-tile pay-google"><span class="sr-only">Google Pay</span></span>
+          <span class="zv-tile pay-vorkasse"><span class="sr-only">Vorkasse</span></span>
+        </span>
       </div>
       <article class="card zv-card" aria-labelledby="zahlung-title">
-        <div class="zv-card__head zv-card__head--band">
-          <div class="zv-paybrands">
-            <span class="ft-pay ft-pay--m zv-tiles zv-paylogos">
-              <span class="zv-tile pay-paypal"><span class="sr-only">PayPal</span></span>
-              <span class="zv-tile pay-mastercard"><span class="sr-only">Mastercard</span></span>
-              <span class="zv-tile pay-visa"><span class="sr-only">Visa</span></span>
-              <span class="zv-tile pay-ae"><span class="sr-only">American Express</span></span>
-              <span class="zv-tile pay-klarna"><span class="sr-only">Klarna</span></span>
-              <span class="zv-tile pay-apple"><span class="sr-only">Apple Pay</span></span>
-              <span class="zv-tile pay-google"><span class="sr-only">Google Pay</span></span>
-              <span class="zv-tile pay-vorkasse"><span class="sr-only">Vorkasse</span></span>
-            </span>
-          </div>
         </div>
 
         <div class="zv-paycols">
@@ -916,7 +866,31 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
     // Map: mouse hover, tap / click
     svg.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const el = target(e); if (el) show(el, e.clientX, e.clientY); else hide(); });
     svg.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
-    svg.addEventListener('click', (e) => { const el = target(e); if (el) show(el, e.clientX, e.clientY); else hide(); });
+    // a tap or click picks a country: its row in the Kosten table (and its name in the country list) stays marked,
+    // also while the page scrolls, until another country is picked; a tap on the sea clears it
+    const pick = (code) => {
+      rows.forEach((row) => row.classList.toggle('is-picked', !!code && row.dataset.show === rowFor(code)));
+      names.forEach((n) => n.classList.toggle('is-picked', !!code && n.dataset.code === code));
+    };
+    // fingers are wide: a tap that misses every country takes the nearest one within 1.25 rem
+    // (the Greek islands, the Croatian coast, Malta, Zypern)
+    const near = (e) => {
+      const hit = target(e);
+      if (hit) return hit;
+      for (const r of [10, 20]) for (let a = 0; a < 8; a++) {
+        const el = document.elementFromPoint(e.clientX + r * Math.cos(a * Math.PI / 4), e.clientY + r * Math.sin(a * Math.PI / 4));
+        const c = el && el.closest('.zv-c--on');
+        if (c && svg.contains(c)) return c;
+      }
+      return null;
+    };
+    svg.addEventListener('click', (e) => {
+      const el = near(e);
+      pick(el ? el.dataset.code : null);
+      if (!el) { hide(); return; }
+      document.dispatchEvent(new CustomEvent('zv:pick'));   // the tab code opens Kosten
+      show(el, e.clientX, e.clientY);
+    });
     document.addEventListener('pointerdown', (e) => { if (!map.contains(e.target) && !e.target.closest('.zv-country-btn')) { hide(); filter(''); } });
 
     // Table rows and legend entries show their zone (mouse)
@@ -939,6 +913,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
         const r = map.getBoundingClientRect();
         if (r.top < 90 || r.bottom > innerHeight) { map.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' }); setTimeout(go, reduced ? 0 : 450); }
         go();
+        pick(btn.dataset.code);
       });
     });
     return { hide, filter };
@@ -983,8 +958,18 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
       selectTab(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
     });
   });
-  // Links into a tab („25 Länder anzeigen“, FAQ links)
-  document.querySelectorAll('[data-tab]').forEach((a) => a.addEventListener('click', () => selectTab(document.getElementById(a.dataset.tab))));
+  // a country picked on the map is shown in the Kosten table
+  const kostenTab = document.getElementById('tab-kosten');
+  document.addEventListener('zv:pick', () => { if (!kostenTab.classList.contains('is-active')) selectTab(kostenTab); });
+  // Links into a tab („25 Länder anzeigen“, FAQ links); the country list opens at the country picked on the map
+  document.querySelectorAll('[data-tab]').forEach((a) => a.addEventListener('click', () => {
+    selectTab(document.getElementById(a.dataset.tab));
+    const mark = a.dataset.tab === 'tab-laender' && document.querySelector('#panel-laender .zv-country-btn.is-picked');
+    if (mark) setTimeout(() => {   // after the panel has grown; only when the name is off screen, then into the middle
+      const r = mark.getBoundingClientRect();
+      if (r.top < 90 || r.bottom > innerHeight) mark.scrollIntoView({ block: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
+    }, calm.matches ? 0 : 320);
+  }));
 </script>
 </body>
 </html>
