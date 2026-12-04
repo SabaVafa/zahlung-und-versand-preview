@@ -187,7 +187,7 @@ html { scrollbar-gutter: stable; }
 .zv-map__land path, .zv-map__zones path { fill: transparent; stroke: none; }
 .zv-map__land { pointer-events: none; }   /* no delivery: no hover, no tooltip */
 .zv-dots--land path { stroke: var(--color-graphite-300); stroke-width: 0.4; }
-path.zv-dots { stroke-width: 0.55; transition: stroke-width 0.2s, opacity 0.2s; }
+path.zv-dots { stroke-width: 0.55; transition: stroke 0.2s, stroke-width 0.2s, opacity 0.2s; }
 path.zv-dots--a { stroke: var(--zone-a); }
 path.zv-dots--b { stroke: var(--zone-b); }
 path.zv-dots--c { stroke: var(--zone-c); }
@@ -213,8 +213,11 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-c--on { cursor: pointer; }
 .zv-mark { cursor: pointer; transition: opacity 0.2s; }
 .zv-mark__hit { fill: transparent; }
-/* a table row, legend entry or list name shows its countries, the rest steps back */
-.zv-map.is-filtering .zv-dots--land, .zv-map.is-filtering path.zv-dots:not(.is-shown), .zv-map.is-filtering .zv-map__marks > :not(.is-shown) { opacity: 0.3; }
+/* a table row, legend entry or list name shows its countries, the rest steps back: every other country takes the grey of
+   „Keine Lieferung“ (a faded dark Deutschland/Österreich stayed a dark patch round Reutlingen), the shown dots grow as on hover */
+.zv-map.is-filtering .zv-dots--land, .zv-map.is-filtering path.zv-dots:not(.is-shown), .zv-map.is-filtering .zv-map__marks > :not(.is-shown) { opacity: 0.6; }   /* Europe stays readable round the shown countries */
+.zv-map.is-filtering path.zv-dots:not(.is-shown) { stroke: var(--color-graphite-300); }
+.zv-map.is-filtering path.zv-dots.is-shown { stroke-width: 0.72; }
 
 /* Map tooltip = kit Tooltip (light, top, multiline), placed at the country */
 .zv-tip { top: var(--y, 0); bottom: auto; left: var(--x, 0); transform: translate(-50%, calc(-100% - 0.625rem)) !important; display: grid; gap: 0.125rem; font-size: 0.875rem; max-width: 15rem; }
