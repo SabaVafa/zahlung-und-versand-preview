@@ -23,7 +23,7 @@ const DELIVERY = {
 };
 for (const v of Object.values(DELIVERY)) if (v.length === 2) v.push('b', '3–5 Werktage', '9,90 €');
 
-// European neighbours outside the delivery area: grey, no hover („Keine Lieferung“ in the legend; the live list is exhaustive).
+// European neighbours outside the delivery area: grey, no hover (the live list is exhaustive).
 // A neighbour with its own Metzler shop names it on hover / tap (live /metzler-gmbh-fakten, 15.12.2026)
 const NEIGHBOURS = {
   756: 'Schweiz', 578: 'Norwegen', 352: 'Island', 438: 'Liechtenstein', 20: 'Andorra', 492: 'Monaco', 674: 'San Marino',

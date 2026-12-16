@@ -29,7 +29,7 @@ html { scrollbar-gutter: stable; }
 /* One type scale, every title clearly above the values it heads (kit ladder v2.74):
    page title display-5 (2.25rem, phones 1.75rem) > block titles 1.875rem (1.5rem) > group titles h3 1.25rem (1.125rem)
    > values 1rem */
-.breadcrumb-bar .page-title { font-size: 1.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-digital-black); }
+.breadcrumb-bar .page-title { font-size: 1.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-digital-black); text-wrap: balance; }
 @media (min-width: 48rem) { .breadcrumb-bar .page-title { font-size: 2.25rem; } }
 .breadcrumb-bar .section-intro__lead { margin: 0.75rem 0 0; color: var(--text-body-color); }   /* running text in the kit body colour, as every text on the page */
 .section.zv-first { padding-top: 0; }
@@ -166,6 +166,7 @@ html { scrollbar-gutter: stable; }
 /* Disclosure toggles in the card foot: label in ink, then the kit chevron (NAV-11), the same as in the FAQ —
    grey, teal on hover / keyboard focus, turned 180° when open; 44 px tap target (WCAG 2.5.5) */
 .zv-card__bar .zv-more { min-height: 2.75rem; gap: 0.25rem; font-size: 1rem; font-weight: 600; color: var(--color-digital-black); }
+.zv-card__bar .zv-more > span:first-child { text-wrap: balance; }   /* „Weitere Einzelheiten / zur Zahlung“, never one word alone */
 .zv-more__icon { display: grid; place-items: center; flex: none; width: 1.25rem; height: 1.25rem; color: var(--color-graphite-600); transition: color 0.15s; }
 .zv-more .zv-more__icon svg { width: 1.25rem; height: 1.25rem; }
 .zv-more .zv-nowrap { white-space: nowrap; }
@@ -218,7 +219,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 /* Firmensitz label (Warum-Metzler map): a white pill above the pin, 12 px at every map size. It takes the pointer
    itself, so hovering it never shows the country underneath. */
 .zv-map__pins { position: absolute; inset: 0; pointer-events: none; }
-.zv-pin { position: absolute; pointer-events: auto; cursor: default; translate: -50% calc(-100% - 0.375rem); padding: 0 0.5rem; border-radius: var(--radius-pill); background: var(--color-white); font-size: 0.75rem; font-weight: 700; line-height: 1.5; color: var(--color-digital-black); white-space: nowrap; }
+.zv-pin { position: absolute; pointer-events: none; translate: -50% calc(-100% - 0.375rem); padding: 0 0.5rem; border-radius: var(--radius-pill); background: var(--color-white); font-size: 0.75rem; font-weight: 700; line-height: 1.5; color: var(--color-digital-black); white-space: nowrap; }   /* a label only: taps and hover go through to Deutschland, Belgien, Niederlande under it */
 /* Firmensitz Reutlingen (Warum-Metzler marker): white disc, teal ring and core, a slow pulse */
 .zv-hq { color: var(--color-teal); pointer-events: none; }
 .zv-hq__pin { fill: var(--color-white); stroke: currentColor; stroke-width: 3; }
@@ -239,13 +240,13 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-map.is-filtering path.zv-dots.is-shown { stroke-width: 0.72; }
 
 /* Map tooltip = kit Tooltip (light, top, multiline), placed at the country */
-.zv-tip { top: var(--y, 0); bottom: auto; left: var(--x, 0); transform: translate(-50%, calc(-100% - 0.625rem)) !important; display: grid; gap: 0.125rem; font-size: 0.875rem; max-width: 15rem; }
+.zv-tip { top: var(--y, 0); bottom: auto; left: var(--x, 0); transform: translate(-50%, calc(-100% - 0.625rem)) !important; display: grid; gap: 0.125rem; font-size: 0.875rem; max-width: min(15rem, calc(100% - 0.5rem)); }   /* never wider than a narrow map (< 320 px) */
 .zv-tip.tooltip-bottom { transform: translate(-50%, 0.625rem) !important; }   /* no room above the country: the bubble opens below it */
 .zv-tip { transition: opacity 0.15s; }   /* it follows the pointer: flips and moves at once, no slide */
 .zv-tip.tooltip::after { left: calc(50% + var(--arrow, 0rem)); }   /* the arrow stays on the country when the bubble is kept inside the map */
 .zv-tip[hidden] { display: none; }
 .zv-tip__name { font-weight: 700; color: var(--color-digital-black); }
-.zv-tip__meta { color: var(--color-graphite-800); white-space: nowrap; }
+.zv-tip__meta { color: var(--color-graphite-800); }   /* may wrap in a narrow map */
 .zv-tip__note { font-weight: 600; color: var(--color-teal); }   /* may wrap: „Schweizer Onlineshop:“ / „metzlergmbh.ch“ */
 .zv-tip--none .zv-tip__meta { color: var(--color-graphite-600); }
 
@@ -256,7 +257,6 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-legend__sw--a { background: var(--zone-a); }
 .zv-legend__sw--b { background: var(--zone-b); }
 .zv-legend__sw--c { background: var(--zone-c); }
-.zv-legend__sw--none { background: var(--color-graphite-300); }
 .zv-legend__sw--hq { width: 0.75rem; height: 0.75rem; background: radial-gradient(circle, var(--color-teal) 0 0.125rem, var(--color-white) 0.15rem); border: 0.125rem solid var(--color-teal); }
 
 /* ── Payment methods: four groups by „when do I pay“ as calm Paper panels — no frame, no lines. Each method is a white
@@ -270,7 +270,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 /* the group title is a toggle on phones only: tablet and desktop show every group, the button reads as the title */
 .zv-paycol__toggle { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; text-align: left; cursor: default; }
 .zv-paycol__chev { display: none; }
-.zv-paycol__title { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; color: var(--color-digital-black); }   /* kit h3 item title */
+.zv-paycol__title { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; color: var(--color-digital-black); text-wrap: balance; }   /* kit h3 item title */
 @media (min-width: 48rem) { .zv-paycol__title { font-size: 1.25rem; } }
 /* the plates fill their panel: rows share the panel height, so beside a taller panel they grow evenly, never a blank foot */
 .zv-paylist { flex: 1 1 auto; display: grid; grid-auto-rows: 1fr; gap: 0.5rem; margin: 0; padding: 0 1.25rem 1.25rem; list-style: none; }
@@ -331,7 +331,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 @media (min-width: 48rem) { .fza-title { font-size: 2.25rem; } }
 @media (min-width: 64rem) { .fza-title { font-size: 2.875rem; } }
 .fza-phone-hours { font-weight: 600; }
-.fza-phone .fza-phone-number { justify-self: start; max-width: 100%; font-size: 1.375rem; line-height: 1.3; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.fza-phone .fza-phone-number { justify-self: start; max-width: 100%; font-size: 1.375rem; line-height: 1.3; font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
 @media (max-width: 47.9375rem) { .fza-phone .fza-phone-number--mail { font-size: 1.25rem; } }
 .fza-phone-number:hover { text-decoration: underline; }
 /* Answers from the live FAQ: paragraphs, lists, screenshots and the kit info alert („Hinweis“) inside the kit answer block */
@@ -346,7 +346,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-faq__item[open]::before { scale: 1; }
 .zv-faq__q { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.375rem 1.25rem; cursor: pointer; list-style: none; }
 .zv-faq__q::-webkit-details-marker { display: none; }
-.zv-faq__q h3 { margin: 0; font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.0125rem; color: var(--color-digital-black); text-wrap: pretty; transition: color 0.18s ease; }
+.zv-faq__q h3 { margin: 0; font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.0125rem; color: var(--color-digital-black); text-wrap: balance; transition: color 0.18s ease; }
 .zv-faq__item[open] .zv-faq__q h3 { color: var(--color-teal); }
 .zv-faq__icon { flex: none; display: block; width: 1.25rem; height: 0.375rem; color: var(--color-graphite-600); transition: color 0.18s ease; }
 .zv-faq__icon svg { display: block; width: 100%; height: 100%; }
@@ -368,8 +368,9 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-faq__a .fza-link { display: inline-flex; align-items: center; gap: 0.5rem; }
 .zv-faq__a .fza-link svg { flex: none; box-sizing: border-box; width: 1rem; height: 1rem; margin: 0; padding: 0.175rem; vertical-align: -0.1875rem; }
 /* Touch: small links and buttons get a 44 px tall hit area without moving anything (WCAG 2.5.5) */
-.breadcrumb-item a, .zv-card__links a, button.zv-more[data-tab] { position: relative; }
-.breadcrumb-item a::after, .zv-card__links a::after, button.zv-more[data-tab]::after { content: ""; position: absolute; top: 50%; left: -0.25rem; right: -0.25rem; height: 2.75rem; translate: 0 -50%; }
+.breadcrumb-item a, .zv-card__links a, button.zv-more[data-tab], .zv-faq__a .fza-link { position: relative; }
+.breadcrumb-item a::after, .zv-card__links a::after, button.zv-more[data-tab]::after, .zv-faq__a .fza-link::after { content: ""; position: absolute; top: 50%; left: -0.375rem; right: -0.375rem; height: 2.75rem; translate: 0 -50%; }
+.zv-faq__a .fza-link::after { left: 0; right: 0; min-height: 100%; }   /* a wide link: only taller (44 px), never past its answer */
 /* hotline and e-mail: the whole box is the link */
 .fza-phone { position: relative; }
 .fza-phone-number::after { content: ""; position: absolute; inset: 0; }
@@ -449,6 +450,12 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-tabs .seg-tabs__bar { display: grid; grid-template-columns: var(--zv-col1) minmax(0, 1fr) var(--zv-col3); }
   .zv-map__svg { position: absolute; inset: 0; height: 100%; max-height: none; }
 }
+/* 1200–1240 px: the narrowest data column beside the map — the time column gives up 1 rem so the price table fits its
+   panel, and the country buttons tighten so „Großbritannien“ stays on one line in its card */
+@media (min-width: 75rem) and (max-width: 77.5rem) {
+  .zv-table .zv-col-time { padding-inline: 0.5rem; }
+  .zv-country-btn { gap: 0.5rem; padding-inline: 0.375rem; }
+}
 @media (max-width: 47.9375rem) {
   .breadcrumb-bar { padding-bottom: 1.25rem; }
   .zv-stack { gap: 1.75rem; }
@@ -496,12 +503,12 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-terms { padding: 0 1.25rem 1.25rem; }
   .zv-term { grid-template-columns: minmax(0, 1fr); padding: 0.875rem 0; }
 }
-/* very small phones and foldables (≤ 360 px, down to 260 px): tighter insets, nothing leaves its card */
 /* „Kreditkarte“ and its three card logos need 17 rem side by side (from about 376 px): below, the logos go under the name */
 @media (max-width: 24rem) {
   .zv-paylist li:has(.zv-tile + .zv-tile + .zv-tile) { grid-template-columns: minmax(0, 1fr); row-gap: 0.5rem; }
   .zv-paylist li:has(.zv-tile + .zv-tile + .zv-tile) > .zv-paylist__logos { grid-column: 1; grid-row: 2; justify-self: start; }
 }
+/* very small phones and foldables (≤ 360 px, down to 260 px): tighter insets, nothing leaves its card */
 @media (max-width: 22.5rem) {
   .zv-country { flex-direction: column; gap: 0.5rem; }
   .zv-flag { margin-top: 0; }
@@ -532,6 +539,27 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-card__foot:has(> .zv-fold.is-open) .zv-card__meta, .zv-card__foot:has(> .zv-fold.is-open) .zv-card__links { margin: 0 1rem; }
   .zv-terms { padding: 0 1rem 1rem; }
 }
+/* below 320 px (foldables, the narrowest Android phones): the Versand card on half the inset, so the tabs, the price
+   table and the map tooltip still fit; every payment method shows its logos under its name */
+@media (max-width: 19.9375rem) {
+  .zv-ship__map { margin: 0.75rem 0.5rem 0; }
+  .zv-legend { margin: 0 0.5rem; }
+  .zv-tabs .seg-tabs__bar { margin: 0 0.5rem; padding: 0.25rem; gap: 0.25rem; }
+  .zv-tabs .seg-tabs__tab { padding-inline: 0.25rem; }
+  .zv-table thead th { white-space: normal; }   /* „Land · Lieferzeit“ may wrap: the label no longer sets the column width */
+  .zv-panel-note { margin: 0 0.5rem 0.875rem; }
+  .zv-freight { margin: 0 0.5rem; padding: 0.5rem; }
+  .zv-table-scroll { margin: 0 0.5rem; padding: 0 0.125rem 0.25rem; }
+  .zv-m-free svg { display: none; }   /* the ✓ gives way, „Gratis ab“ stays */
+  .zv-cgroups { margin: 0 0.5rem 1rem; }
+  .zv-paycols { margin: 1rem 0.5rem 1.25rem; }
+  .zv-paylist li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.125rem; }
+  .zv-paylist li > .zv-paylist__logos { order: 1; margin-top: 0.375rem; }
+}
+/* touch screens of every width (tablets in landscape, touch laptops): country buttons at least 44 px tall (WCAG 2.5.5) */
+@media (pointer: coarse) { .zv-country-btn { min-height: 2.75rem; } }
+/* phones in landscape: the map at most 70 % of the screen height, so the prices follow within a scroll */
+@media (orientation: landscape) and (max-height: 30rem) and (max-width: 74.9375rem) { .zv-map__svg { max-height: 70vh; } }
 @media (prefers-reduced-motion: reduce) {
   .zv-panels > .seg-tabs__panel, .zv-panels > .seg-tabs__panel.is-off { transition: none; }
   .zv-fold, .zv-more svg, path.zv-dots, .zv-dots--land, .zv-mark { transition: none; }
@@ -594,7 +622,6 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
               <li data-show="DE AT"><span class="zv-legend__sw zv-legend__sw--a"></span>Deutschland, Österreich</li>
               <li data-show="b"><span class="zv-legend__sw zv-legend__sw--b"></span>Übrige EU-Länder</li>
               <li data-show="GB"><span class="zv-legend__sw zv-legend__sw--c"></span>Großbritannien</li>
-              <li><span class="zv-legend__sw zv-legend__sw--none"></span>Keine Lieferung</li>
               <li><span class="zv-legend__sw zv-legend__sw--hq"></span>Firmensitz Reutlingen</li>
             </ul>
           </div>
@@ -675,7 +702,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
                   <div class="zv-freight__item"><dt>Sperrgutversand</dt><dd class="zv-freight__price zv-freight__price--free">Gratis</dd><dd>nach Deutschland und Österreich</dd><dd>z.&nbsp;B. Mülltonnenboxen, Mülltonnenzäune und Hochbeete</dd></div>
                   <div class="zv-freight__item"><dt>Speditionsversand</dt><dd class="zv-freight__price">120,00&nbsp;€</dd><dd>nach Deutschland und Österreich, auch bei Bestellungen ab 99,00&nbsp;€</dd><dd>z.&nbsp;B. Fahrradgaragen und Standbriefkästen mit Video-Türsprechanlage</dd></div>
                 </dl>
-                <p class="zv-panel-note zv-panel-note--after">Ob ein Artikel als Sperrgut oder per Spedition versendet wird, steht auf seiner Produktseite unter „Lieferung“. Eine Mülltonnenbox kommt in zwei Paketen, eine 4er-Box also in acht. Sperrgut und Speditionsware können wir nicht an eine Packstation liefern.</p>
+                <p class="zv-panel-note zv-panel-note--after">Ob ein Artikel als Sperrgut oder per Spedition versendet wird, steht auf seiner Produktseite unter „Lieferung“. Eine Mülltonnenbox kommt in zwei Paketen, eine 4er&#8209;Box also in acht. Sperrgut und Speditionsware können wir nicht an eine Packstation liefern.</p>
               </div>
 
               <div class="seg-tabs__panel is-off" role="tabpanel" id="panel-laender" aria-labelledby="tab-laender" inert>
@@ -709,16 +736,16 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 <li><button class="zv-country-btn" type="button" data-code="DK"><img class="zv-list-flag" src="assets/flags/dk.svg" width="24" height="18" alt=""><span>Dänemark</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
 <li><button class="zv-country-btn" type="button" data-code="EE"><img class="zv-list-flag" src="assets/flags/ee.svg" width="24" height="18" alt=""><span>Estland</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
 <li><button class="zv-country-btn" type="button" data-code="FI"><img class="zv-list-flag" src="assets/flags/fi.svg" width="24" height="18" alt=""><span>Finnland</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
-<li><button class="zv-country-btn" type="button" data-code="FR"><img class="zv-list-flag" src="assets/flags/fr.svg" width="24" height="18" alt=""><span>Frankreich</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
+<li><button class="zv-country-btn" type="button" data-code="FR"><img class="zv-list-flag" src="assets/flags/fr.svg" width="24" height="18" alt=""><span>Frankreich</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €, Französischer Onlineshop: metzler.fr</span></button></li>
 <li><button class="zv-country-btn" type="button" data-code="GR"><img class="zv-list-flag" src="assets/flags/gr.svg" width="24" height="18" alt=""><span>Griechen&shy;land</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
 <li><button class="zv-country-btn" type="button" data-code="IE"><img class="zv-list-flag" src="assets/flags/ie.svg" width="24" height="18" alt=""><span>Irland</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
-<li><button class="zv-country-btn" type="button" data-code="IT"><img class="zv-list-flag" src="assets/flags/it.svg" width="24" height="18" alt=""><span>Italien</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
+<li><button class="zv-country-btn" type="button" data-code="IT"><img class="zv-list-flag" src="assets/flags/it.svg" width="24" height="18" alt=""><span>Italien</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €, Italienischer Onlineshop: metzler.it</span></button></li>
 </ul>
 <ul class="zv-countries">
 <li><button class="zv-country-btn" type="button" data-code="HR"><img class="zv-list-flag" src="assets/flags/hr.svg" width="24" height="18" alt=""><span>Kroatien</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
 <li><button class="zv-country-btn" type="button" data-code="LV"><img class="zv-list-flag" src="assets/flags/lv.svg" width="24" height="18" alt=""><span>Lettland</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
 <li><button class="zv-country-btn" type="button" data-code="LT"><img class="zv-list-flag" src="assets/flags/lt.svg" width="24" height="18" alt=""><span>Litauen</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
-<li><button class="zv-country-btn" type="button" data-code="LU"><img class="zv-list-flag" src="assets/flags/lu.svg" width="24" height="18" alt=""><span>Luxemburg</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
+<li><button class="zv-country-btn" type="button" data-code="LU"><img class="zv-list-flag" src="assets/flags/lu.svg" width="24" height="18" alt=""><span>Luxemburg</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €, Luxemburger Onlineshop: metzlergmbh.lu</span></button></li>
 <li><button class="zv-country-btn" type="button" data-code="MT"><img class="zv-list-flag" src="assets/flags/mt.svg" width="24" height="18" alt=""><span>Malta</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
 <li><button class="zv-country-btn" type="button" data-code="NL"><img class="zv-list-flag" src="assets/flags/nl.svg" width="24" height="18" alt=""><span>Nieder&shy;lande</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
 <li><button class="zv-country-btn" type="button" data-code="PL"><img class="zv-list-flag" src="assets/flags/pl.svg" width="24" height="18" alt=""><span>Polen</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
@@ -753,7 +780,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
             <div class="zv-fold__inner">
               <dl class="zv-terms">
                 <div class="zv-term"><dt>Lieferfrist</dt><dd>Soweit im jeweiligen Angebot keine andere Frist angegeben ist, erfolgt die Lieferung der Ware im Inland (Deutschland) innerhalb von 1&#8288;–&#8288;3 Werktagen, bei Auslandslieferungen innerhalb von 3&#8288;–&#8288;5 Werktagen nach Vertragsschluss (bei vereinbarter Vorauszahlung nach dem Zeitpunkt Ihrer Zahlungsanweisung).</dd></div>
-                <div class="zv-term"><dt>Außerhalb der EU</dt><dd>Bei Lieferungen nach Großbritannien können von uns nicht zu vertretende weitere Kosten anfallen, wie z.&nbsp;B. Zölle, Steuern oder Geldübermittlungsgebühren, die von Ihnen zu tragen sind.</dd></div>
+                <div class="zv-term"><dt>Außerhalb der EU</dt><dd>Bei Lieferungen nach Großbritannien können von uns nicht zu vertretende weitere Kosten anfallen, wie z.&nbsp;B. Zölle, Steuern oder Geld&shy;übermittlungs&shy;gebühren, die von Ihnen zu tragen sind.</dd></div>
                 <div class="zv-term"><dt>Sonn- und Feiertage</dt><dd>Beachten Sie, dass an Sonn- und Feiertagen keine Zustellung erfolgt.</dd></div>
                 <div class="zv-term"><dt>Mehrere Artikel</dt><dd>Haben Sie Artikel mit unterschiedlichen Lieferzeiten bestellt, wird die Ware in einer gemeinsamen Sendung versandt, sofern wir keine abweichenden Vereinbarungen mit Ihnen getroffen haben. Die Lieferzeit bestimmt sich in diesem Fall nach dem Artikel mit der längsten Lieferzeit, den Sie bestellt haben.</dd></div>
               </dl>
@@ -848,7 +875,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
           </div>
           <div class="fza-phone">
             <span class="fza-phone-label">E-Mail</span>
-            <a class="fza-phone-number fza-phone-number--mail" href="mailto:service@metzlergmbh.de">service@metzlergmbh.de</a>
+            <a class="fza-phone-number fza-phone-number--mail" href="mailto:service@metzlergmbh.de">service@<wbr>metzlergmbh.de</a>
           </div>
         </aside>
 
@@ -859,7 +886,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
             <details class="zv-faq__item" open>
               <summary class="zv-faq__q"><h3>Welche Zahlungsarten bieten Sie an?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="5.75 8.75 12.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
               <div class="zv-faq__a zv-faq-answer">
-                    <p>Im Onlineshop bieten wir Ihnen die gängigsten Online-Zahlungsarten an. Hierzu zählen unter anderem:</p>
+                    <p>Im Onlineshop bieten wir Ihnen die gängigsten Online&#8209;Zahlungsarten an. Hierzu zählen unter anderem:</p>
                     <ol class="zv-faq-list"><li>PayPal</li><li>Klarna</li><li>Apple Pay</li><li>Vorkasse Überweisung</li></ol>
                     <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Als öffentlicher Träger oder staatliche Organisation können Sie nach Vereinbarung auch für den Kauf auf Rechnung mit Zahlungsziel freigeschaltet werden.</p></div></div>
               </div>
@@ -889,7 +916,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
                     <ul class="zv-faq-list"><li>PostNummer = DHL Packstation Kundennummer mit „/“ hinter Ihrem Nachnamen</li><li>Das Wort „Packstation“ im Feld Straße</li><li>Die „Nummer der Packstation“ im Feld Hausnummer</li></ul>
                     <img class="zv-faq-shot" src="https://metzlergmbh.de/faq/uploads/docs/packstat_1784210335202.png" width="651" height="601" alt="Adressfelder für die Lieferung an eine Packstation" loading="lazy">
                     <p>Der Versand erfolgt je nach Größe Ihrer Bestellung mit DHL, DPD oder per Spedition.</p>
-                    <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Sobald Ihre Bestellung unser Haus verlassen hat, erhalten Sie automatisch eine E-Mail mit den Trackinginformationen – mit einem Kundenkonto in unserem Onlineshop können Sie zudem jederzeit den aktuellen Bearbeitungsstand einsehen.</p></div></div>
+                    <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Sobald Ihre Bestellung unser Haus verlassen hat, erhalten Sie automatisch eine E&#8209;Mail mit den Trackinginformationen – mit einem Kundenkonto in unserem Onlineshop können Sie zudem jederzeit den aktuellen Bearbeitungsstand einsehen.</p></div></div>
               </div>
             </details>
             <details class="zv-faq__item">
@@ -1046,7 +1073,9 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
       const stop = () => { filter(''); hide(); };
       btn.addEventListener('mouseenter', go);
       btn.addEventListener('mouseleave', () => { if (document.activeElement !== btn) stop(); });
-      btn.addEventListener('focus', go);
+      // keyboard focus shows the country only while the map is on screen (below 1200 px it sits above the list):
+      // a tooltip out of sight helps nobody, and the button names the delivery time and cost for screen readers
+      btn.addEventListener('focus', () => { const r = map.getBoundingClientRect(); if (r.bottom > 90 && r.top < innerHeight) go(); });
       btn.addEventListener('blur', stop);
       btn.addEventListener('click', () => {
         const r = map.getBoundingClientRect();
@@ -1064,8 +1093,9 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
     const groups = [...document.querySelectorAll('.zv-paycol')];
     const sync = () => groups.forEach((g) => {
       const btn = g.querySelector('.zv-paycol__toggle');
-      if (narrow.matches) { btn.setAttribute('aria-expanded', String(g.classList.contains('is-open'))); btn.tabIndex = 0; }
-      else { btn.removeAttribute('aria-expanded'); btn.tabIndex = -1; }
+      // phones: a real toggle. Wider: just the title — disabled and presentational, so screen readers read a heading, not a dead button
+      if (narrow.matches) { btn.disabled = false; btn.removeAttribute('role'); btn.setAttribute('aria-expanded', String(g.classList.contains('is-open'))); }
+      else { btn.disabled = true; btn.setAttribute('role', 'presentation'); btn.removeAttribute('aria-expanded'); }
     });
     groups.forEach((g, i) => {
       g.classList.toggle('is-open', i === 0);
@@ -1108,10 +1138,11 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   };
   tabs.forEach((tab, i) => {
     tab.addEventListener('click', () => selectTab(tab));
-    tab.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    tab.addEventListener('keydown', (e) => {   // ← → (wrapping), Home, End — the ARIA tabs pattern
+      const to = { ArrowRight: i + 1, ArrowLeft: i + tabs.length - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
       e.preventDefault();
-      selectTab(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+      selectTab(tabs[to % tabs.length], true);
     });
   });
   // a country picked on the map is shown in the Kosten table
