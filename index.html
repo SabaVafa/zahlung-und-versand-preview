@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Versandkosten, Lieferzeiten &amp; Zahlungsarten | Metzler</title>
-<meta name="description" content="Gratis Versand ab 99,00 € nach Deutschland und Österreich, Lieferzeiten, alle 28 Lieferländer auf der Karte, Sperrgut-Preise und alle Zahlungsarten bei Metzler.">
+<meta name="description" content="Gratis Versand ab 99,00 € nach Deutschland und Österreich, Lieferzeiten, alle 28 Lieferländer auf der Karte, Sperrgut und Spedition und alle Zahlungsarten bei Metzler.">
 <script>if (/Windows|Win32|Win64/.test(navigator.userAgent)) document.documentElement.classList.add('os-windows');</script>
 <link rel="stylesheet" href="metzler/project/claude-code/metzler-tokens.css">
 <link rel="stylesheet" href="metzler/project/claude-code/bundle.css">
@@ -102,7 +102,7 @@ html { scrollbar-gutter: stable; }
 .zv-panel-note { margin: 0 1.5rem 1rem; font-size: 0.875rem; line-height: 1.5; color: var(--text-body-color); }
 .zv-panel-note--after { margin-top: 0.75rem; margin-bottom: 0; }   /* a note under a table or price list */
 
-/* ── Table (kit Table, info-table rules v2.47/v2.48) built like the payment groups and the Sperrgut prices: a Paper
+/* ── Table (kit Table, info-table rules v2.47/v2.48) built like the payment groups and the Sperrgut cards: a Paper
    panel without outline, the column labels on it, each country a white plate lifted by the card shadow. Still a real
    table (rows and columns for screen readers); the plates are its rows, 0.5 rem apart ── */
 .zv-table { font-size: 1rem; border-collapse: separate; border-spacing: 0 0.5rem; }
@@ -119,13 +119,15 @@ html { scrollbar-gutter: stable; }
 /* one row rhythm: every row starts at the height of the tallest (Übrige EU-Länder with its link), so when the
    panel stretches the table the extra space is shared equally and all plates stay the same height */
 .zv-table tbody tr { height: 4.75rem; border-radius: var(--radius); box-shadow: var(--shadow-card); }
-/* a plate lights up on hover and when its countries are hovered on the map — the same tint both ways */
-.zv-table tbody tr[data-show]:hover > *, .zv-table tbody tr.is-hl > *, .zv-table tbody tr.is-picked > * { background: var(--color-teal-75); }
+/* a plate lights up on hover and when its countries are hovered on the map — the same tint both ways, and the same as a
+   country in the Lieferländer list: teal-50, the name in teal */
+.zv-table tbody tr[data-show]:hover > *, .zv-table tbody tr.is-hl > *, .zv-table tbody tr.is-picked > * { background: var(--color-teal-50); }
+.zv-table tbody tr[data-show]:hover .zv-country__name, .zv-table tbody tr.is-hl .zv-country__name, .zv-table tbody tr.is-picked .zv-country__name { color: var(--color-teal); }
 .zv-table .zv-num { width: 7.5rem; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .zv-country { display: flex; align-items: center; gap: 0.875rem; }
 .zv-flag { flex: none; display: block; width: 1.5rem; height: 1rem; border-radius: var(--radius-sm); outline: 0.0625rem solid var(--color-graphite-200); outline-offset: -0.0625rem; }
 .zv-country__text { min-width: 0; }
-.zv-country__name { display: block; font-weight: 600; color: var(--color-digital-black); }
+.zv-country__name { display: block; font-weight: 600; color: var(--color-digital-black); transition: color 0.15s; }
 .zv-m-time { display: none; font-size: 0.875rem; color: var(--color-graphite-700); white-space: nowrap; }
 .zv-price { display: block; font-size: 1.125rem; font-weight: 700; line-height: 1.35; color: var(--color-digital-black); }   /* the one strong value per row */
 /* free shipping as a benefit line under the price (only where it applies — no empty cells) */
@@ -141,14 +143,23 @@ html { scrollbar-gutter: stable; }
   .zv-table thead th:first-child, .zv-table tbody th { width: 1%; white-space: nowrap; }
 }
 .zv-strong { font-weight: 700; color: var(--color-digital-black); }
-/* Sperrgut prices as price tiles: weight over price, so no empty run between them on a wide panel. Built like the
-   payment groups: a Paper panel without outline, each weight class a white plate lifted by the card shadow;
-   2 columns on phones, 3 from 40rem (2 rows, ascending) */
-.zv-weights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin: 0 1.5rem; padding: 1rem; border-radius: var(--radius-lg); background: var(--color-paper); }
-.zv-weight { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.125rem; padding: 0.875rem 1.25rem; text-align: center; background: var(--color-white); border-radius: var(--radius); box-shadow: var(--shadow-card); }   /* centred: even cards, no lopsided space */
-.zv-weight dt { font-size: 0.875rem; font-weight: 400; line-height: 1.4; color: var(--color-graphite-700); white-space: nowrap; }
-.zv-weight dd { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.35; color: var(--color-digital-black); white-space: nowrap; font-variant-numeric: tabular-nums; }   /* = .zv-price in the table */
-@media (min-width: 40rem) { .zv-weights { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Sperrgut and Spedition as two price cards (the product pages' „Lieferung“ lines: „Gratis Versand (DE + AT) ·
+   Sperrgutversand“, „120,00 € (DE + AT) · Speditionsversand“). Built like the payment groups: a Paper panel without
+   outline, each way of shipping a white plate lifted by the card shadow; one under the other on phones */
+.zv-freight { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; margin: 0 1.5rem; padding: 1rem; border-radius: var(--radius-lg); background: var(--color-paper); }
+.zv-freight__item { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.125rem; padding: 1rem 1.25rem; text-align: center; text-wrap: balance; background: var(--color-white); border-radius: var(--radius); box-shadow: var(--shadow-card); }   /* centred: even cards, no lopsided space */
+.zv-freight__item dt { font-weight: 600; line-height: 1.4; color: var(--color-digital-black); }
+.zv-freight__item dd { margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite-700); }
+.zv-freight__item .zv-freight__price { margin: 0.125rem 0 0.25rem; font-size: 1.5rem; font-weight: 700; line-height: 1.25; color: var(--color-digital-black); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.zv-freight__item .zv-freight__price--free { color: var(--color-teal); }   /* a benefit, as „Gratis ab 99,00 €“ in the price table */
+@media (min-width: 30rem) {
+  /* side by side: the four lines of both cards share rows (name, price, countries, examples), so they stand level;
+     spare height goes above and below them */
+  .zv-freight { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr auto auto 1fr; }
+  .zv-freight__item { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; row-gap: 0.125rem; justify-items: center; align-items: start; }
+  .zv-freight__item dt { align-self: end; }
+  .zv-freight__item dd:last-child { align-self: start; }
+}
 
 /* Action links (open details, switch to a tab) */
 .zv-more { display: inline-flex; align-items: center; gap: 0.25rem; min-height: 1.5rem; padding: 0; border: 0; background: none; text-align: left; white-space: nowrap; font: 500 0.875rem/1.5 var(--font-family); color: var(--color-teal); cursor: pointer; transition: color 0.15s; }
@@ -425,8 +436,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   /* … and the EU countries spread evenly over the card height, on the same lines in all three cards */
   .zv-cgroup--b .zv-countries { display: grid; grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); }
   .zv-cgroup--b .zv-country-btn { height: 100%; }
-  /* the tabs share one height here: the tiles fill it (both rows share the spare height), no empty foot under them */
-  .zv-weights { flex: 1 1 auto; grid-auto-rows: 1fr; }
+  /* the tabs share one height here: the two cards fill it, no empty foot under them */
+  .zv-freight { flex: 1 1 auto; }
   .zv-ship { --zv-col1: 13.5rem; --zv-col3: 10.5rem; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "data map"; }   /* --zv-col1: title cell = country column; --zv-col3: price column */
   .zv-ship__data { padding-top: 1.5rem; padding-bottom: 1.5rem; }   /* 1.5 rem above the tabs and under the table */
   .zv-ship__map { margin: 1.5rem 1.5rem 1.5rem 0; border-radius: var(--radius-lg); }   /* the right column on the card inset: top with the tabs, foot with the table */
@@ -451,8 +462,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-l-long { display: none; }
   .zv-l-short { display: inline; }
   .zv-panel-note { margin: 0 1.25rem 0.875rem; }
-  .zv-weights { margin: 0 1.25rem; padding: 0.75rem; }   /* = the payment panels on phones */
-  .zv-weight { padding: 0.75rem 1rem; }
+  .zv-freight { margin: 0 1.25rem; padding: 0.75rem; }   /* = the payment panels on phones */
+  .zv-freight__item { padding: 0.875rem 1rem; }
   .zv-table-scroll { margin: 0 1.25rem; padding: 0 0.5rem 0.25rem; }   /* = the Sperrgut panel's inset */
   .zv-table th, .zv-table td { padding: 0.875rem 0.75rem; vertical-align: top; }
   .zv-table tr > :first-child { padding-left: 0.875rem; }
@@ -501,8 +512,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .fza-support { padding: 1.25rem 1rem; }
   .fza-support .fza-cta { white-space: normal; }
   .zv-panel-note { margin: 0 1rem 0.875rem; }
-  .zv-weights { margin: 0 1rem; padding: 0.625rem; }
-  .zv-weight { padding: 0.625rem 0.5rem; }
+  .zv-freight { margin: 0 1rem; padding: 0.625rem; }
+  .zv-freight__item { padding: 0.75rem 0.625rem; }
   .zv-table-scroll { margin: 0 1rem; padding: 0 0.25rem 0.25rem; }
   .zv-table th, .zv-table td { padding: 0.75rem 0.5rem; }
   .zv-table tbody th { padding-right: 0.25rem; }   /* 320 px: „EU‑Länder“ and „✓ Gratis ab“ side by side without the table scrolling */
@@ -660,16 +671,11 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
               </div>
 
               <div class="seg-tabs__panel is-off" role="tabpanel" id="panel-sperrgut" aria-labelledby="tab-sperrgut" inert>
-                <p class="zv-panel-note">Sperrgüter werden als DPD Sperrgut versendet. Sperrige Güter sind als solche in der Artikelbeschreibung gekennzeichnet.</p>
-                <dl class="zv-weights" aria-label="Versandkosten für Sperrgut nach Gewicht, inklusive gesetzlicher Mehrwertsteuer">
-                  <div class="zv-weight"><dt>bis 30&nbsp;kg</dt><dd>29,00&nbsp;€</dd></div>
-                  <div class="zv-weight"><dt>bis 60&nbsp;kg</dt><dd>58,00&nbsp;€</dd></div>
-                  <div class="zv-weight"><dt>bis 90&nbsp;kg</dt><dd>87,00&nbsp;€</dd></div>
-                  <div class="zv-weight"><dt>bis 120&nbsp;kg</dt><dd>116,00&nbsp;€</dd></div>
-                  <div class="zv-weight"><dt>bis 150&nbsp;kg</dt><dd>145,00&nbsp;€</dd></div>
-                  <div class="zv-weight"><dt>bis 1.000&nbsp;kg</dt><dd>174,00&nbsp;€</dd></div>
+                <dl class="zv-freight" aria-label="Versandkosten für Sperrgut und Spedition, inklusive gesetzlicher Mehrwertsteuer">
+                  <div class="zv-freight__item"><dt>Sperrgutversand</dt><dd class="zv-freight__price zv-freight__price--free">Gratis</dd><dd>nach Deutschland und Österreich</dd><dd>z.&nbsp;B. Mülltonnenboxen, Mülltonnenzäune und Hochbeete</dd></div>
+                  <div class="zv-freight__item"><dt>Speditionsversand</dt><dd class="zv-freight__price">120,00&nbsp;€</dd><dd>nach Deutschland und Österreich, auch bei Bestellungen ab 99,00&nbsp;€</dd><dd>z.&nbsp;B. Fahrradgaragen und Standbriefkästen mit Video-Türsprechanlage</dd></div>
                 </dl>
-                <p class="zv-panel-note zv-panel-note--after">Einige große Artikel, z.&nbsp;B. Fahrradgaragen und Standbriefkästen mit Video-Türsprechanlage, liefern wir per Spedition: 120,00&nbsp;€ nach Deutschland und Österreich, auch bei Bestellungen ab 99,00&nbsp;€.</p>
+                <p class="zv-panel-note zv-panel-note--after">Ob ein Artikel als Sperrgut oder per Spedition versendet wird, steht auf seiner Produktseite unter „Lieferung“. Eine Mülltonnenbox kommt in zwei Paketen, eine 4er-Box also in acht. Sperrgut und Speditionsware können wir nicht an eine Packstation liefern.</p>
               </div>
 
               <div class="seg-tabs__panel is-off" role="tabpanel" id="panel-laender" aria-labelledby="tab-laender" inert>
@@ -801,7 +807,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
           <section class="zv-paycol zv-paycol--vorab" aria-labelledby="pb-vorab">
             <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-vorab"><button class="zv-paycol__toggle" type="button" aria-controls="pl-vorab">Vorab bezahlen<span class="zv-paycol__chev" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></button></h3></div>
             <ul class="zv-paylist" id="pl-vorab">
-              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-vorkasse"></span></span><span class="zv-paylist__name">Vorkasse</span><span class="zv-paylist__sub">per Überweisung, Lieferzeit ab Zahlungsanweisung</span></li>
+              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-vorkasse"></span></span><span class="zv-paylist__name">Vorkasse</span><span class="zv-paylist__sub">per Überweisung</span></li>
             </ul>
           </section>
         </div>
@@ -814,10 +820,9 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
           <div class="zv-fold" id="zahlungsdetails" role="region" aria-labelledby="btn-zahlungsdetails" inert>
             <div class="zv-fold__inner">
               <dl class="zv-terms">
-                <div class="zv-term"><dt>Direkt bei Metzler</dt><dd>Vorkasse per Überweisung, Kreditkarte und Rechnung. Die Zahlung per Rechnung ist nur für Behörden und öffentliche Institutionen möglich. Der Rechnungsbetrag ist bei Zahlung auf Rechnung innerhalb von 14 Tagen auszugleichen. Bei Zahlung per Kreditkarte (ohne Nutzung eines Zahlungsdienstleisters) erfolgt die Belastung Ihres Kreditkartenkontos mit Vertragsschluss.</dd></div>
+                <div class="zv-term"><dt>Direkt bei Metzler</dt><dd>Vorkasse per Überweisung. Öffentliche Träger und staatliche Organisationen können nach Vereinbarung für den Kauf auf Rechnung mit Zahlungsziel freigeschaltet werden.</dd></div>
                 <div class="zv-term"><dt>Über Klarna</dt><dd>Sofortüberweisung, Rechnung, Ratenkauf, Lastschrift und Kreditkarte. Die Zahlung erfolgt jeweils an Klarna. Die Nutzung der Zahlungsarten Rechnung, Ratenkauf und Lastschrift setzt eine positive Bonitätsprüfung voraus.</dd></div>
-                <div class="zv-term"><dt>Über PayPal Checkout</dt><dd>PayPal, PayPal Express, Kreditkarte, „Später bezahlen“, Ratenzahlung, Apple Pay und Google Pay. Die Ratenzahlung ist ab 99&nbsp;€ Bestellwert möglich, vorbehaltlich Kreditwürdigkeitsprüfung.</dd></div>
-                <div class="zv-term"><dt>Über Mollie</dt><dd>Rechnung (über Klarna).</dd></div>
+                <div class="zv-term"><dt>Über PayPal Checkout</dt><dd>PayPal, PayPal Express, Kreditkarte, Lastschrift, „Später bezahlen“ und Ratenzahlung. Die Ratenzahlung ist ab 99&nbsp;€ bis 10.000&nbsp;€ Bestellwert möglich (je nach Laufzeit), vorbehaltlich Kreditwürdigkeitsprüfung.</dd></div>
               </dl>
             </div>
           </div>
