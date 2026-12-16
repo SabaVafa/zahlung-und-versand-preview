@@ -31,7 +31,7 @@ html { scrollbar-gutter: stable; }
    > values 1rem */
 .breadcrumb-bar .page-title { font-size: 1.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-digital-black); }
 @media (min-width: 48rem) { .breadcrumb-bar .page-title { font-size: 2.25rem; } }
-.breadcrumb-bar .section-intro__lead { margin: 0.75rem 0 0; }
+.breadcrumb-bar .section-intro__lead { margin: 0.75rem 0 0; color: var(--text-body-color); }   /* running text in the kit body colour, as every text on the page */
 .section.zv-first { padding-top: 0; }
 .zv-stack { display: grid; gap: 2.5rem; }   /* kit block rhythm: 2.5rem between the cards, phones 1.75rem */
 /* Card header: the block title and the brands behind the block in one row at the top of the card, a hairline under it —
@@ -83,10 +83,11 @@ html { scrollbar-gutter: stable; }
 .zv-ship__map::after { right: 0; background: linear-gradient(270deg, var(--color-teal-50), transparent); }
 
 /* Segment tabs inside a card: bar on the card inset, panels edge to edge */
-.zv-tabs .seg-tabs__bar { width: auto; margin: 0 1.5rem; }
+/* the bar as a soft track, like the payment panels: Paper fill, no outline; the active tab is a white plate lifted by
+   the card shadow (= the payment plates); hover / keyboard focus = darker text */
+.zv-tabs .seg-tabs__bar { width: auto; margin: 0 1.5rem; background: var(--color-paper); border: 0; }
 .zv-tabs .seg-tabs__tab { flex: 1 1 0; }
-/* one light grey on the page (Paper #F5F6FA): active tab = Paper, hover / keyboard focus = darker text */
-.zv-tabs .seg-tabs__tab.is-active { background: var(--color-paper); }
+.zv-tabs .seg-tabs__tab.is-active { background: var(--color-white); box-shadow: var(--shadow-card); }
 .zv-tabs .seg-tabs__tab:not(.is-active):hover, .zv-tabs .seg-tabs__tab:not(.is-active):focus-visible { outline: none; background: transparent; color: var(--color-digital-black); }
 .zv-tabs .seg-tabs__panel { padding: 1.25rem 0 0; }
 /* No jump between tabs: all panels share one grid cell, so the box is as tall as the tallest panel
@@ -98,7 +99,7 @@ html { scrollbar-gutter: stable; }
 .zv-panels .zv-table-scroll { flex: 1 1 auto; }
 .zv-panels .zv-table { height: 100%; }
 .zv-l-short { display: none; }
-.zv-panel-note { margin: 0 1.5rem 1rem; font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
+.zv-panel-note { margin: 0 1.5rem 1rem; font-size: 0.875rem; line-height: 1.5; color: var(--text-body-color); }
 .zv-panel-note--after { margin-top: 0.75rem; margin-bottom: 0; }   /* a note under a table or price list */
 
 /* ── Table (kit Table, info-table rules v2.47/v2.48) — the card is the frame ── */
@@ -129,11 +130,8 @@ html { scrollbar-gutter: stable; }
 .zv-m-free svg { flex: none; width: 1rem; height: 1rem; margin-top: 0.0625rem; }   /* on the first text line */
 .zv-table td.zv-col-time { color: var(--color-graphite-800); }   /* values only: the head label keeps the head colour */
 .zv-table .zv-col-time { white-space: nowrap; text-align: center; }
-/* column dividers on every screen: full height in the head band, short between the cells — phones keep them between
-   „Land · Lieferzeit“ and „Kosten“, so the two columns read as a table there too */
-.zv-table thead th, .zv-table tbody tr > * { position: relative; }
-.zv-table thead th + th::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 0.0625rem; background: var(--color-graphite-300); }
-.zv-table tbody tr > * + *::before { content: ""; position: absolute; left: 0; top: 1rem; bottom: 1rem; width: 0.0625rem; background: var(--color-graphite-300); }   /* centred: same space left and right of the label and the values */
+/* no column lines: the alignment (country left, time centred, price right) and the head band carry the columns,
+   only the hairlines between the rows stay */
 .zv-table thead th { text-align: left; }   /* each title on the edge of its values: country left, time centred (.zv-col-time), price right (.zv-num) — kit v2.48 */
 @media (min-width: 48rem) {
   /* the country column hugs its names, the spare width goes to the centred time column — the gap splits evenly
@@ -265,8 +263,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-paylist li > .zv-paylist__logos { grid-column: 2; grid-row: 1 / span 2; justify-self: end; }
 .zv-paylist li:not(:has(.zv-paylist__sub)) > .zv-paylist__logos { grid-row: 1; }   /* name alone: name and logos share one centre line */
 .zv-paylist .zv-paylist__logos { display: flex; flex-wrap: nowrap; gap: 0.25rem; }   /* card logos stay on one line */
-/* Rechnung for public bodies is billed by Metzler itself: a grey tile with the teal kit icon next to the brand logos */
-.zv-tiles .zv-tile--icon { display: grid; place-items: center; background: var(--color-graphite-100); color: var(--color-teal); }
+/* Rechnung for public bodies is billed by Metzler itself: a white tile (as the brand logos) with the teal kit icon */
+.zv-tiles .zv-tile--icon { display: grid; place-items: center; background: var(--color-white); color: var(--color-teal); }
 .zv-tile--icon svg { width: 1.25rem; height: 1.25rem; }
 .zv-paylist__name { font-weight: 600; line-height: 1.4; color: var(--color-digital-black); }
 .zv-paylist__sub { font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-700); }
@@ -343,8 +341,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 }
 .zv-faq__q:focus-visible { outline: none; background: color-mix(in srgb, var(--color-digital-black) 2%, transparent); }   /* keyboard focus = hover look, on the focused row */
 .zv-faq__q:focus-visible h3, .zv-faq__q:focus-visible .zv-faq__icon { color: var(--color-teal); }
-.zv-faq__a { padding: 0 1.25rem 1.5rem; font-size: 1rem; line-height: 1.5; color: var(--color-digital-black); }
-.zv-faq__a :is(p, li) { font-size: 1rem; line-height: 1.5; color: var(--color-digital-black); }
+.zv-faq__a { padding: 0 1.25rem 1.5rem; font-size: 1rem; line-height: 1.5; color: var(--text-body-color); }   /* kit body colour (the live FAQ uses digital-black) */
+.zv-faq__a :is(p, li) { font-size: 1rem; line-height: 1.5; color: var(--text-body-color); }
 @media (prefers-reduced-motion: reduce) { .zv-faq__item, .zv-faq__item::before, .zv-faq__q, .zv-faq__icon, .zv-faq__q h3 { transition: none; } }
 .zv-faq-answer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; justify-items: start; overflow-wrap: break-word; }   /* one column as wide as the answer: images, notes and long words never push past it */
 .zv-faq-answer > p { margin: 0; }
@@ -375,7 +373,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 /* ── Card foot: conditions on demand ── */
 .zv-card__foot { margin-top: auto; border-top: 0.0625rem solid var(--color-graphite-200); }
 .zv-card__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; min-height: 3.25rem; padding: 0.5rem 1.5rem; }
-.zv-card__meta { font-size: 1rem; line-height: 1.5; color: var(--color-teal); }   /* legal note in the foot's teal, like AGB / Widerrufsrecht on the payment card; body size, AAA contrast */
+.zv-card__meta { font-size: 1rem; line-height: 1.5; color: var(--text-body-color); }   /* a note, not a link: kit body colour (teal = links and actions only) */
 /* payment bar: the two documents that govern payment, where the Versand bar shows its price note */
 .zv-card__links { display: flex; gap: 1.25rem; }
 .zv-card__links a { font-size: 1rem; line-height: 1.5; color: var(--color-teal); text-decoration: underline; text-underline-offset: 0.2em; transition: color 0.15s; }
@@ -419,13 +417,13 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   /* beside the map the data is inset like the tab bar: header band with round ends, rows on the same inset */
   .zv-ship__data .zv-table-scroll { margin: 0 1.5rem; }
   .zv-ship__data .zv-table { border-collapse: separate; border-spacing: 0; }
-  /* the whole table outlined, as the payment table: Paper head band with a line under it, full-height dividers between the column labels */
-  .zv-ship__data .zv-table-scroll { border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); }   /* = tab bar above, map beside */
-  .zv-ship__data .zv-table thead th { position: relative; border-bottom: 0.0625rem solid var(--color-graphite-200); }
+  /* no outline: the Paper head band with round ends, as the tab track above, then the rows on their hairlines */
+  .zv-ship__data .zv-table thead th:first-child { border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
+  .zv-ship__data .zv-table thead th:last-child { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
   .zv-ship__data .zv-table tbody th { width: var(--zv-col1); }
   .zv-ship__data .zv-table thead th:first-child { width: var(--zv-col1); }
   .zv-ship__data .zv-table .zv-num { width: var(--zv-col3); }
-  /* the tabs stand over the table columns: each column divider falls in the middle of the gap between two tabs
+  /* the tabs stand over the table columns: each column edge falls in the middle of the gap between two tabs
      (bar padding 0.5 rem + half the 0.5 rem gap = 0.75 rem) */
   .zv-tabs .seg-tabs__bar { display: grid; grid-template-columns: calc(var(--zv-col1) - 0.75rem) minmax(0, 1fr) calc(var(--zv-col3) - 0.75rem); }
   .zv-ship__data .zv-table tr > :first-child { padding-left: 1rem; }
