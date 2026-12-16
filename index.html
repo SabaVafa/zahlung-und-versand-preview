@@ -102,22 +102,25 @@ html { scrollbar-gutter: stable; }
 .zv-panel-note { margin: 0 1.5rem 1rem; font-size: 0.875rem; line-height: 1.5; color: var(--text-body-color); }
 .zv-panel-note--after { margin-top: 0.75rem; margin-bottom: 0; }   /* a note under a table or price list */
 
-/* ── Table (kit Table, info-table rules v2.47/v2.48) — the card is the frame ── */
-.zv-table { font-size: 1rem; }
-.zv-table-scroll { overflow-x: auto; }   /* a table never pushes past its card: on the narrowest screens it scrolls in its own box */
-.zv-table th, .zv-table td { height: auto; padding: 0.75rem 1rem; font-size: 1rem; vertical-align: middle; border-right: 0; }
-.zv-table thead tr { border-bottom: 0; }   /* the tinted header band is the separation, no extra rule under it */
-.zv-table thead th { background: var(--color-paper); padding-top: 0.75rem; padding-bottom: 0.75rem; font-size: 0.75rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-graphite-700); }   /* quiet tracked labels: the values lead */
-.zv-table tr > :first-child { padding-left: 1.5rem; }
-.zv-table tr > :last-child { padding-right: 1.5rem; }
+/* ── Table (kit Table, info-table rules v2.47/v2.48) built like the payment groups and the Sperrgut prices: a Paper
+   panel without outline, the column labels on it, each country a white plate lifted by the card shadow. Still a real
+   table (rows and columns for screen readers); the plates are its rows, 0.5 rem apart ── */
+.zv-table { font-size: 1rem; border-collapse: separate; border-spacing: 0 0.5rem; }
+/* a table never pushes past its card: on the narrowest screens it scrolls in its own box */
+.zv-table-scroll { overflow-x: auto; margin: 0 1.5rem; padding: 0 0.75rem 0.25rem; border-radius: var(--radius-lg); background: var(--color-paper); }
+.zv-table th, .zv-table td { height: auto; padding: 0.75rem 1rem; font-size: 1rem; vertical-align: middle; border: 0; }
+.zv-table thead tr { border-bottom: 0; }
+.zv-table thead th { background: transparent; padding-top: 0.5rem; padding-bottom: 0; font-size: 0.75rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-graphite-700); }   /* quiet tracked labels on the panel: the values lead */
 .zv-table td { color: var(--color-graphite-800); }
-.zv-table tbody th { background: transparent; font-weight: 400; white-space: normal; text-align: left; border-bottom: 0.0625rem solid var(--color-graphite-100); }
+.zv-table tbody th { font-weight: 400; white-space: normal; text-align: left; }
+.zv-table tbody th, .zv-table tbody td { background: var(--color-white); transition: background 0.15s; }
+.zv-table tbody tr > :first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.zv-table tbody tr > :last-child { border-radius: 0 var(--radius) var(--radius) 0; }
 /* one row rhythm: every row starts at the height of the tallest (Übrige EU-Länder with its link), so when the
-   panel stretches the table the extra space is shared equally and all rows stay the same height */
-.zv-table tbody tr { height: 4.75rem; transition: background 0.15s; }
-/* a row lights up on hover and when its countries are hovered on the map — the same tint both ways */
-.zv-table tbody tr[data-show]:hover, .zv-table tbody tr.is-hl, .zv-table tbody tr.is-picked { background: var(--color-teal-75); }
-.zv-table tbody tr:last-child th { border-bottom: none; }
+   panel stretches the table the extra space is shared equally and all plates stay the same height */
+.zv-table tbody tr { height: 4.75rem; border-radius: var(--radius); box-shadow: var(--shadow-card); }
+/* a plate lights up on hover and when its countries are hovered on the map — the same tint both ways */
+.zv-table tbody tr[data-show]:hover > *, .zv-table tbody tr.is-hl > *, .zv-table tbody tr.is-picked > * { background: var(--color-teal-75); }
 .zv-table .zv-num { width: 7.5rem; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .zv-country { display: flex; align-items: center; gap: 0.875rem; }
 .zv-flag { flex: none; display: block; width: 1.5rem; height: 1rem; border-radius: var(--radius-sm); outline: 0.0625rem solid var(--color-graphite-200); outline-offset: -0.0625rem; }
@@ -130,8 +133,7 @@ html { scrollbar-gutter: stable; }
 .zv-m-free svg { flex: none; width: 1rem; height: 1rem; margin-top: 0.0625rem; }   /* on the first text line */
 .zv-table td.zv-col-time { color: var(--color-graphite-800); }   /* values only: the head label keeps the head colour */
 .zv-table .zv-col-time { white-space: nowrap; text-align: center; }
-/* no column lines: the alignment (country left, time centred, price right) and the head band carry the columns,
-   only the hairlines between the rows stay */
+/* no column lines: the alignment (country left, time centred, price right) and the labels carry the columns */
 .zv-table thead th { text-align: left; }   /* each title on the edge of its values: country left, time centred (.zv-col-time), price right (.zv-num) — kit v2.48 */
 @media (min-width: 48rem) {
   /* the country column hugs its names, the spare width goes to the centred time column — the gap splits evenly
@@ -139,10 +141,11 @@ html { scrollbar-gutter: stable; }
   .zv-table thead th:first-child, .zv-table tbody th { width: 1%; white-space: nowrap; }
 }
 .zv-strong { font-weight: 700; color: var(--color-digital-black); }
-/* Sperrgut prices as price tiles: weight over price, so no empty run between them on a wide panel. One outlined
-   frame (= the price table beside the map), hairlines between the tiles; 2 columns on phones, 3 from 40rem (2 rows, ascending) */
-.zv-weights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.0625rem; margin: 0 1.5rem; overflow: hidden; border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-graphite-200); }
-.zv-weight { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.125rem; padding: 0.875rem 1.25rem; text-align: center; background: var(--color-white); }   /* centred: even cards, no lopsided space */
+/* Sperrgut prices as price tiles: weight over price, so no empty run between them on a wide panel. Built like the
+   payment groups: a Paper panel without outline, each weight class a white plate lifted by the card shadow;
+   2 columns on phones, 3 from 40rem (2 rows, ascending) */
+.zv-weights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin: 0 1.5rem; padding: 1rem; border-radius: var(--radius-lg); background: var(--color-paper); }
+.zv-weight { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.125rem; padding: 0.875rem 1.25rem; text-align: center; background: var(--color-white); border-radius: var(--radius); box-shadow: var(--shadow-card); }   /* centred: even cards, no lopsided space */
 .zv-weight dt { font-size: 0.875rem; font-weight: 400; line-height: 1.4; color: var(--color-graphite-700); white-space: nowrap; }
 .zv-weight dd { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.35; color: var(--color-digital-black); white-space: nowrap; font-variant-numeric: tabular-nums; }   /* = .zv-price in the table */
 @media (min-width: 40rem) { .zv-weights { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -165,17 +168,19 @@ html { scrollbar-gutter: stable; }
 /* ── Country list (Lieferländer tab), grouped as the price table and the map legend: Deutschland, Österreich and
    Großbritannien side by side on top (phones: one under the other), then the 25 „Übrige EU-Länder“ the table link counts;
    group titles as the table head, with the zone dot of the legend. Every group runs on the same columns, alphabetical,
-   top → bottom per column; hover / focus shows the country on the map ── */
-.zv-cgroups { --cols: 2; --gap: 0.5rem; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 1.5rem var(--gap); padding: 0 1rem 1rem; }   /* groups clearly further apart than two rows */
-.zv-cgroup { min-width: 0; }
+   top → bottom per column; hover / focus shows the country on the map. Built like the other tabs: one Paper panel
+   without outline, the titles on it, each column a white card lifted by the card shadow; the cards of the two rows
+   line up (Deutschland | Österreich | Großbritannien over the three EU columns). Phones: one card per group ── */
+.zv-cgroups { --cols: 2; --gap: 0.5rem; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 1rem var(--gap); margin: 0 1.5rem 1rem; padding: 0.75rem; border-radius: var(--radius-lg); background: var(--color-paper); }
+.zv-cgroup { min-width: 0; display: flex; flex-direction: column; }
 .zv-cgroup--a, .zv-cgroup--c { grid-column: span 2; }   /* phones: Großbritannien on its own row, the whole width */
 .zv-cgroup--b { grid-column: 1 / -1; }
-.zv-cgroup__title { margin: 0 0 0.25rem; padding: 0 0.5rem; font-size: 0.75rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-graphite-700); }
+.zv-cgroup__title { margin: 0 0 0.375rem; padding: 0; font-size: 0.75rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-graphite-700); }
 .zv-cgroup__title .zv-legend__sw { display: inline-block; margin-right: 0.5rem; vertical-align: 0.0625rem; }
-.zv-countries { list-style: none; columns: 1; column-gap: var(--gap); margin: 0; padding: 0; }
-.zv-countries li { break-inside: avoid; }
-.zv-cgroup--a .zv-countries { columns: 2; }
-.zv-cgroup--b .zv-countries { columns: var(--cols); }
+/* the columns of a group share the panel's column gap, so they stand exactly under / over the columns of the other row */
+.zv-ccols { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+.zv-cgroup--a .zv-ccols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.zv-countries { list-style: none; margin: 0; padding: 0.25rem; border-radius: var(--radius); background: var(--color-white); box-shadow: var(--shadow-card); }
 .zv-country-btn { display: flex; align-items: center; gap: 0.625rem; width: 100%; min-height: 2.5rem; padding: 0.375rem 0.5rem; border: 0; border-radius: var(--radius); background: none; font: 400 1rem/1.35 var(--font-family); color: var(--color-graphite-800); text-align: left; cursor: pointer; transition: background 0.15s, color 0.15s; }
 .zv-country-btn:hover, .zv-country-btn:focus-visible, .zv-country-btn.is-hl, .zv-country-btn.is-picked { outline: none; background: var(--color-teal-50); color: var(--color-teal); }
 .zv-list-flag { flex: none; display: block; width: 1.5rem; height: 1.125rem; border-radius: var(--radius-sm); outline: 0.0625rem solid var(--color-graphite-200); outline-offset: -0.0625rem; }
@@ -391,6 +396,15 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 @media (min-width: 40rem) {
   .zv-cgroups { --cols: 3; }
   .zv-cgroup--c { grid-column: span 1; }   /* beside Deutschland, Österreich */
+  .zv-cgroup--b .zv-ccols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 39.9375rem) {
+  /* phones: three narrow column cards do not fit — each group one white card, the EU countries in two columns inside it */
+  .zv-ccols { padding: 0.125rem; border-radius: var(--radius); background: var(--color-white); box-shadow: var(--shadow-card); }
+  .zv-country-btn { gap: 0.5rem; }   /* „Griechenland“ on one line at 375 px */
+  .zv-countries { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  .zv-cgroup--b .zv-ccols { display: block; columns: 2; column-gap: var(--gap); }
+  .zv-cgroup--b .zv-countries li { break-inside: avoid; }
 }
 @media (min-width: 64rem) {
 }
@@ -407,27 +421,21 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 @media (min-width: 75rem) {
   /* the tabs share one height here: the grouped list stays within the price table and its note (32 px rows), so the table rows never stretch */
   .zv-country-btn { min-height: 2rem; padding-top: 0.25rem; padding-bottom: 0.25rem; }
-  .zv-cgroups { row-gap: 1.25rem; padding-bottom: 0; }   /* 20 px between groups, the last row ends on the map's foot line (as the price table) */
-  .zv-cgroup__title { margin-bottom: 0.375rem; }
+  .zv-cgroups { flex: 1 1 auto; grid-template-rows: auto 1fr; margin-bottom: 0; }   /* the panel and the EU cards reach down to the map's foot line (as the price table) */
+  /* … and the EU countries spread evenly over the card height, on the same lines in all three cards */
+  .zv-cgroup--b .zv-countries { display: grid; grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); }
+  .zv-cgroup--b .zv-country-btn { height: 100%; }
   /* the tabs share one height here: the tiles fill it (both rows share the spare height), no empty foot under them */
   .zv-weights { flex: 1 1 auto; grid-auto-rows: 1fr; }
   .zv-ship { --zv-col1: 13.5rem; --zv-col3: 10.5rem; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "data map"; }   /* --zv-col1: title cell = country column; --zv-col3: price column */
   .zv-ship__data { padding-top: 1.5rem; padding-bottom: 1.5rem; }   /* 1.5 rem above the tabs and under the table */
   .zv-ship__map { margin: 1.5rem 1.5rem 1.5rem 0; border-radius: var(--radius-lg); }   /* the right column on the card inset: top with the tabs, foot with the table */
-  /* beside the map the data is inset like the tab bar: header band with round ends, rows on the same inset */
-  .zv-ship__data .zv-table-scroll { margin: 0 1.5rem; }
-  .zv-ship__data .zv-table { border-collapse: separate; border-spacing: 0; }
-  /* no outline: the Paper head band with round ends, as the tab track above, then the rows on their hairlines */
-  .zv-ship__data .zv-table thead th:first-child { border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
-  .zv-ship__data .zv-table thead th:last-child { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
   .zv-ship__data .zv-table tbody th { width: var(--zv-col1); }
   .zv-ship__data .zv-table thead th:first-child { width: var(--zv-col1); }
   .zv-ship__data .zv-table .zv-num { width: var(--zv-col3); }
   /* the tabs stand over the table columns: each column edge falls in the middle of the gap between two tabs
-     (bar padding 0.5 rem + half the 0.5 rem gap = 0.75 rem) */
-  .zv-tabs .seg-tabs__bar { display: grid; grid-template-columns: calc(var(--zv-col1) - 0.75rem) minmax(0, 1fr) calc(var(--zv-col3) - 0.75rem); }
-  .zv-ship__data .zv-table tr > :first-child { padding-left: 1rem; }
-  .zv-ship__data .zv-table tr > :last-child { padding-right: 1rem; }
+     (tab track and plates start on the same inset: bar padding 0.5 rem + half the 0.5 rem gap = the panel's 0.75 rem) */
+  .zv-tabs .seg-tabs__bar { display: grid; grid-template-columns: var(--zv-col1) minmax(0, 1fr) var(--zv-col3); }
   .zv-map__svg { position: absolute; inset: 0; height: 100%; max-height: none; }
 }
 @media (max-width: 47.9375rem) {
@@ -443,24 +451,27 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-l-long { display: none; }
   .zv-l-short { display: inline; }
   .zv-panel-note { margin: 0 1.25rem 0.875rem; }
-  .zv-weights { margin: 0 1.25rem; }
+  .zv-weights { margin: 0 1.25rem; padding: 0.75rem; }   /* = the payment panels on phones */
   .zv-weight { padding: 0.75rem 1rem; }
+  .zv-table-scroll { margin: 0 1.25rem; padding: 0 0.5rem 0.25rem; }   /* = the Sperrgut panel's inset */
   .zv-table th, .zv-table td { padding: 0.875rem 0.75rem; vertical-align: top; }
-  .zv-table tr > :first-child { padding-left: 1.25rem; }
-  .zv-table tr > :last-child { padding-right: 1.25rem; }
-  .zv-table .zv-num { width: 40%; }   /* the divider nearer the names: no wide empty strip in the country column */
+  .zv-table tr > :first-child { padding-left: 0.875rem; }
+  .zv-table tr > :last-child { padding-right: 0.875rem; }
+  .zv-table .zv-num { width: 1%; padding-left: 0.5rem; }   /* the price column only as wide as its values: the names keep the room */
+  .zv-table tbody th { padding-right: 0.5rem; }   /* no line between the columns: 1 rem between name and price is enough */
+  .zv-country { gap: 0.625rem; }
   .zv-table .zv-more { display: inline-block; white-space: normal; }   /* „25 Länder anzeigen“ may take two lines, so the country column can narrow … */
   .zv-table .zv-more svg { display: inline-block; }   /* … and the arrow runs on with „anzeigen“, never alone at the cell edge */
   .zv-table tbody tr { height: auto; }   /* stacked cells: each row as tall as its content, no empty foot under the last one */
   .zv-table .zv-col-time { display: none; }
   .zv-m-time { display: block; }
-  .zv-m-free { display: block; white-space: normal; }   /* two lines on phones: the ✓ stays in the text, right in front of „Gratis“ */
-  .zv-m-free svg { display: inline-block; margin: 0 0.25rem 0 0; vertical-align: -0.1875rem; }
+  .zv-m-free { white-space: normal; }   /* two lines on phones: the ✓ in front of „Gratis ab“, „99,00 €“ under it, never a ✓ alone */
+  .zv-m-free > span { text-align: right; }
 
   .zv-country { align-items: flex-start; }
   .zv-flag { margin-top: 0.125rem; }
   .zv-legend { margin: 0 1rem; }
-  .zv-cgroups { padding: 0 0.75rem 1rem; }
+  .zv-cgroups { margin: 0 1.25rem 1rem; padding: 0.5rem; }   /* = the price table panel on phones */
   .zv-country-btn { font-size: 0.875rem; }
   .zv-paycols { margin: 1.25rem 1.25rem 1.5rem; }
   /* phones: the bar opens into the foot column — the toggle, its fold-out, and the price note / AGB links at the bottom,
@@ -490,13 +501,16 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .fza-support { padding: 1.25rem 1rem; }
   .fza-support .fza-cta { white-space: normal; }
   .zv-panel-note { margin: 0 1rem 0.875rem; }
-  .zv-weights { margin: 0 1rem; }
-  .zv-weight { padding: 0.625rem 0.75rem; }
+  .zv-weights { margin: 0 1rem; padding: 0.625rem; }
+  .zv-weight { padding: 0.625rem 0.5rem; }
+  .zv-table-scroll { margin: 0 1rem; padding: 0 0.25rem 0.25rem; }
   .zv-table th, .zv-table td { padding: 0.75rem 0.5rem; }
-  .zv-table tr > :first-child { padding-left: 1rem; }
-  .zv-table tr > :last-child { padding-right: 1rem; }
-  .zv-cgroups { --gap: 0.25rem; padding: 0 0.5rem 1rem; }
-  .zv-cgroup__title { padding: 0 0.375rem; }
+  .zv-table tbody th { padding-right: 0.25rem; }   /* 320 px: „EU‑Länder“ and „✓ Gratis ab“ side by side without the table scrolling */
+  .zv-table .zv-num { padding-left: 0.25rem; }
+  .zv-table tr > :first-child { padding-left: 0.625rem; }
+  .zv-table tr > :last-child { padding-right: 0.625rem; }
+  .zv-cgroups { --gap: 0.25rem; margin: 0 1rem 1rem; padding: 0.375rem; }
+  .zv-cgroup--a .zv-ccols { grid-template-columns: minmax(0, 1fr); }   /* „Deutschland“ needs more than half the card: the two one under the other */
   .zv-country-btn { gap: 0.5rem; padding: 0.375rem; hyphens: auto; }
   .zv-block__title, .zv-country__name { hyphens: auto; }
   .zv-block__head { padding: 0.875rem 1rem; }
@@ -663,19 +677,26 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 <!-- country-list:start -->
 <div class="zv-cgroup zv-cgroup--a">
 <h3 class="zv-cgroup__title"><span class="zv-legend__sw zv-legend__sw--a" aria-hidden="true"></span>Deutschland, Österreich</h3>
+<div class="zv-ccols" style="--rows: 1">
 <ul class="zv-countries">
 <li><button class="zv-country-btn" type="button" data-code="DE"><img class="zv-list-flag" src="assets/flags/de.svg" width="24" height="18" alt=""><span>Deutschland</span><span class="sr-only">: Lieferzeit 1–3 Werktage, Versand 4,95 €, gratis ab 99,00 €</span></button></li>
+</ul>
+<ul class="zv-countries">
 <li><button class="zv-country-btn" type="button" data-code="AT"><img class="zv-list-flag" src="assets/flags/at.svg" width="24" height="18" alt=""><span>Österreich</span><span class="sr-only">: Lieferzeit 2–4 Werktage, Versand 4,95 €, gratis ab 99,00 €</span></button></li>
 </ul>
 </div>
+</div>
 <div class="zv-cgroup zv-cgroup--c">
 <h3 class="zv-cgroup__title"><span class="zv-legend__sw zv-legend__sw--c" aria-hidden="true"></span>Großbritannien</h3>
+<div class="zv-ccols" style="--rows: 1">
 <ul class="zv-countries">
 <li><button class="zv-country-btn" type="button" data-code="GB"><img class="zv-list-flag" src="assets/flags/gb.svg" width="24" height="18" alt=""><span>Groß&shy;britannien</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 19,90 €</span></button></li>
 </ul>
 </div>
+</div>
 <div class="zv-cgroup zv-cgroup--b">
 <h3 class="zv-cgroup__title"><span class="zv-legend__sw zv-legend__sw--b" aria-hidden="true"></span>Übrige EU-Länder · 25</h3>
+<div class="zv-ccols" style="--rows: 9">
 <ul class="zv-countries">
 <li><button class="zv-country-btn" type="button" data-code="BE"><img class="zv-list-flag" src="assets/flags/be.svg" width="24" height="18" alt=""><span>Belgien</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
 <li><button class="zv-country-btn" type="button" data-code="BG"><img class="zv-list-flag" src="assets/flags/bg.svg" width="24" height="18" alt=""><span>Bulgarien</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
@@ -686,6 +707,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 <li><button class="zv-country-btn" type="button" data-code="GR"><img class="zv-list-flag" src="assets/flags/gr.svg" width="24" height="18" alt=""><span>Griechen&shy;land</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
 <li><button class="zv-country-btn" type="button" data-code="IE"><img class="zv-list-flag" src="assets/flags/ie.svg" width="24" height="18" alt=""><span>Irland</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
 <li><button class="zv-country-btn" type="button" data-code="IT"><img class="zv-list-flag" src="assets/flags/it.svg" width="24" height="18" alt=""><span>Italien</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
+</ul>
+<ul class="zv-countries">
 <li><button class="zv-country-btn" type="button" data-code="HR"><img class="zv-list-flag" src="assets/flags/hr.svg" width="24" height="18" alt=""><span>Kroatien</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
 <li><button class="zv-country-btn" type="button" data-code="LV"><img class="zv-list-flag" src="assets/flags/lv.svg" width="24" height="18" alt=""><span>Lettland</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
 <li><button class="zv-country-btn" type="button" data-code="LT"><img class="zv-list-flag" src="assets/flags/lt.svg" width="24" height="18" alt=""><span>Litauen</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
@@ -695,6 +718,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 <li><button class="zv-country-btn" type="button" data-code="PL"><img class="zv-list-flag" src="assets/flags/pl.svg" width="24" height="18" alt=""><span>Polen</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
 <li><button class="zv-country-btn" type="button" data-code="PT"><img class="zv-list-flag" src="assets/flags/pt.svg" width="24" height="18" alt=""><span>Portugal</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
 <li><button class="zv-country-btn" type="button" data-code="RO"><img class="zv-list-flag" src="assets/flags/ro.svg" width="24" height="18" alt=""><span>Rumänien</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
+</ul>
+<ul class="zv-countries">
 <li><button class="zv-country-btn" type="button" data-code="SE"><img class="zv-list-flag" src="assets/flags/se.svg" width="24" height="18" alt=""><span>Schweden</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
 <li><button class="zv-country-btn" type="button" data-code="SK"><img class="zv-list-flag" src="assets/flags/sk.svg" width="24" height="18" alt=""><span>Slowakei</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
 <li><button class="zv-country-btn" type="button" data-code="SI"><img class="zv-list-flag" src="assets/flags/si.svg" width="24" height="18" alt=""><span>Slowenien</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
@@ -703,6 +728,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 <li><button class="zv-country-btn" type="button" data-code="HU"><img class="zv-list-flag" src="assets/flags/hu.svg" width="24" height="18" alt=""><span>Ungarn</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
 <li><button class="zv-country-btn" type="button" data-code="CY"><img class="zv-list-flag" src="assets/flags/cy.svg" width="24" height="18" alt=""><span>Zypern</span><span class="sr-only">: Lieferzeit 3–5 Werktage, Versand 9,90 €</span></button></li>
 </ul>
+</div>
 </div>
 <!-- country-list:end -->
                 </div>
