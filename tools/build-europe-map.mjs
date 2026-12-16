@@ -23,13 +23,19 @@ const DELIVERY = {
 };
 for (const v of Object.values(DELIVERY)) if (v.length === 2) v.push('b', '3–5 Werktage', '9,90 €');
 
-// European neighbours outside the delivery area: hover says „Keine Lieferung“ (the live list is exhaustive)
+// European neighbours outside the delivery area: grey, no hover („Keine Lieferung“ in the legend; the live list is exhaustive).
+// A neighbour with its own Metzler shop names it on hover / tap (live /metzler-gmbh-fakten, 15.12.2026)
 const NEIGHBOURS = {
   756: 'Schweiz', 578: 'Norwegen', 352: 'Island', 438: 'Liechtenstein', 20: 'Andorra', 492: 'Monaco', 674: 'San Marino',
   688: 'Serbien', 70: 'Bosnien und Herzegowina', 499: 'Montenegro', 807: 'Nordmazedonien', 8: 'Albanien', 498: 'Moldau',
   804: 'Ukraine', 112: 'Belarus', 643: 'Russland', 792: 'Türkei',
 };
 const NEIGHBOUR_NAMES = { Kosovo: 'Kosovo' };
+// Metzler's own shops abroad (live /metzler-gmbh-fakten): named on hover / tap; Schweiz is not delivered from this shop
+const SHOPS = {
+  756: 'Schweizer Onlineshop: metzlergmbh.ch', 250: 'Französischer Onlineshop: metzler.fr',
+  380: 'Italienischer Onlineshop: metzler.it', 442: 'Luxemburger Onlineshop: metzlergmbh.lu',
+};
 
 // ── TopoJSON decode ──
 const topo = JSON.parse(readFileSync(dataPath, 'utf8'));
@@ -129,9 +135,9 @@ for (const g of geoms) {
   areas[del ? 'unshift' : 'push']({ code: del?.[0], zone: del?.[2], rings, bbox: bboxOf(rings.flat()) });
   if (del) {
     const [code, nm, zone, time, cost, note] = del;
-    out.zones.push({ nm, code, zone, d, time, cost, note, bbox: bboxOf(rings.flat()) });
+    out.zones.push({ nm, code, zone, d, time, cost, note, shop: SHOPS[id], bbox: bboxOf(rings.flat()) });
   } else {
-    out.land.push(`<path class="zv-c"${name ? ` data-name="${name}"` : ''} d="${d}"/>`);
+    out.land.push(`<path class="zv-c${SHOPS[id] ? ' zv-c--shop' : ''}"${name ? ` data-name="${name}"` : ''}${SHOPS[id] ? ` data-shop="${SHOPS[id]}"` : ''} d="${d}"/>`);
   }
 }
 
@@ -140,7 +146,7 @@ const TINY = 22;   // viewBox units (~11 px on a desktop map): smaller countries
 out.zones.sort((x, y) => x.nm.localeCompare(y.nm, 'de'));
 const zonePaths = out.zones.map((z) => {
   const [x0, y0, x1, y1] = z.bbox, tiny = Math.max(x1 - x0, y1 - y0) < TINY;
-  const attrs = `data-code="${z.code}" data-zone="${z.zone}" data-name="${z.nm}" data-time="${z.time}" data-cost="${z.cost}"${z.note ? ` data-note="${z.note}"` : ''}`;
+  const attrs = `data-code="${z.code}" data-zone="${z.zone}" data-name="${z.nm}" data-time="${z.time}" data-cost="${z.cost}"${z.note ? ` data-note="${z.note}"` : ''}${z.shop ? ` data-shop="${z.shop}"` : ''}`;
   if (!tiny) return `<path id="zv-c-${z.code}" class="zv-c zv-c--${z.zone} zv-c--on" ${attrs} d="${z.d}"/>`;
   const cx = f((x0 + x1) / 2), cy = f((y0 + y1) / 2);
   out.marks.push(`<g id="zv-c-${z.code}" class="zv-mark zv-c--${z.zone} zv-c--on" ${attrs}><circle class="zv-mark__hit" cx="${cx}" cy="${cy}" r="14"/></g>`);
