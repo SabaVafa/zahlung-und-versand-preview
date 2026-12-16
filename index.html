@@ -16,6 +16,11 @@
    Principle: the overview is visible, every detail opens on demand.
 ───────────────────────────────────────── */
 html { scrollbar-gutter: stable; }
+/* The layout follows the room the content has (container queries on <main>), not the window: with very large text
+   (a bigger root font size) the cards switch to their tablet / phone layouts instead of squeezing. Thresholds in rem
+   = the page's text size; from 48 rem up minus the 15 px scrollbar gutter, so on desktop they switch at the same window
+   widths as the media queries they replace. */
+main { container: zv / inline-size; }
 /* Kit header fix (phones): the kit sizes its header spacer from the header height on every resize. iOS Safari fires a
    resize while the page scrolls (the address bar shrinks) — by then the trust bar is hidden (scrolled > 150 px), so the
    spacer drops to the 50 px logo bar; back at the top the trust bar returns (90 px) and covers the breadcrumbs.
@@ -30,7 +35,7 @@ html { scrollbar-gutter: stable; }
    page title display-5 (2.25rem, phones 1.75rem) > block titles 1.875rem (1.5rem) > group titles h3 1.25rem (1.125rem)
    > values 1rem */
 .breadcrumb-bar .page-title { font-size: 1.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-digital-black); text-wrap: balance; }
-@media (min-width: 48rem) { .breadcrumb-bar .page-title { font-size: 2.25rem; } }
+@container zv (min-width: calc(48rem - 15px)) { .breadcrumb-bar .page-title { font-size: 2.25rem; } }
 .breadcrumb-bar .section-intro__lead { margin: 0.75rem 0 0; color: var(--text-body-color); }   /* running text in the kit body colour, as every text on the page */
 .section.zv-first { padding-top: 0; }
 .zv-stack { display: grid; gap: 2.5rem; }   /* kit block rhythm: 2.5rem between the cards, phones 1.75rem */
@@ -53,7 +58,7 @@ html { scrollbar-gutter: stable; }
 .zv-block__head .zv-block__logos--pay .zv-tile { flex: 1 1 1.625rem; width: auto; min-width: 0; max-width: 3.5rem; height: auto; aspect-ratio: 14 / 9; }
 @container (max-width: 14.75rem) { .zv-block__head .zv-block__logos--pay { display: grid; grid-template-columns: repeat(4, minmax(0, 3.5rem)); } }   /* 8 × 1.625rem + gaps no longer fit: 4 + 4, never 7 + 1 */
 .zv-block__title { flex: 1 1 0; margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-digital-black); }   /* takes the room left by the brands and wraps there, so the row holds */
-@media (min-width: 48rem) { .zv-block__title { font-size: 1.875rem; } }
+@container zv (min-width: calc(48rem - 15px)) { .zv-block__title { font-size: 1.875rem; } }
 
 /* ── Cards ── */
 .zv-card { display: flex; flex-direction: column; box-shadow: var(--shadow-card); }
@@ -137,7 +142,7 @@ html { scrollbar-gutter: stable; }
 .zv-table .zv-col-time { white-space: nowrap; text-align: center; }
 /* no column lines: the alignment (country left, time centred, price right) and the labels carry the columns */
 .zv-table thead th { text-align: left; }   /* each title on the edge of its values: country left, time centred (.zv-col-time), price right (.zv-num) — kit v2.48 */
-@media (min-width: 48rem) {
+@container zv (min-width: calc(48rem - 15px)) {
   /* the country column hugs its names, the spare width goes to the centred time column — the gap splits evenly
      on both sides of the times instead of opening up behind the country names */
   .zv-table thead th:first-child, .zv-table tbody th { width: 1%; white-space: nowrap; }
@@ -152,7 +157,7 @@ html { scrollbar-gutter: stable; }
 .zv-freight__item dd { margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite-700); }
 .zv-freight__item .zv-freight__price { margin: 0.125rem 0 0.25rem; font-size: 1.5rem; font-weight: 700; line-height: 1.25; color: var(--color-digital-black); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .zv-freight__item .zv-freight__price--free { color: var(--color-teal); }   /* a benefit, as „Gratis ab 99,00 €“ in the price table */
-@media (min-width: 30rem) {
+@container zv (min-width: 30rem) {
   /* side by side: the four lines of both cards share rows (name, price, countries, examples), so they stand level;
      spare height goes above and below them */
   .zv-freight { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr auto auto 1fr; }
@@ -271,7 +276,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-paycol__toggle { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; text-align: left; cursor: default; }
 .zv-paycol__chev { display: none; }
 .zv-paycol__title { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; color: var(--color-digital-black); text-wrap: balance; }   /* kit h3 item title */
-@media (min-width: 48rem) { .zv-paycol__title { font-size: 1.25rem; } }
+@container zv (min-width: calc(48rem - 15px)) { .zv-paycol__title { font-size: 1.25rem; } }
 /* the plates fill their panel: rows share the panel height, so beside a taller panel they grow evenly, never a blank foot */
 .zv-paylist { flex: 1 1 auto; display: grid; grid-auto-rows: 1fr; gap: 0.5rem; margin: 0; padding: 0 1.25rem 1.25rem; list-style: none; }
 .zv-paylist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; column-gap: 1rem; min-width: 0; padding: 0.875rem 1rem; background: var(--color-white); border-radius: var(--radius); box-shadow: var(--shadow-card); }
@@ -284,9 +289,9 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-tile--icon svg { width: 1.25rem; height: 1.25rem; }
 .zv-paylist__name { font-weight: 600; line-height: 1.4; color: var(--color-digital-black); }
 .zv-paylist__sub { font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-700); }
-@media (max-width: 47.9375rem) {
+@container zv (max-width: calc(47.9375rem - 15px)) {
   /* phones: each group folds like the FAQ — title row with a chevron (graphite → teal, flips when open), the first group open */
-  .zv-paycols { gap: 0.75rem; }
+  .zv-paycols { --zv-fold: 1; gap: 0.75rem; }   /* --zv-fold tells the script the groups fold (same condition as this block) */
   .zv-paycol__head { padding: 0; }
   .zv-paycol__head .zv-paycol__title { flex: 1 1 auto; }   /* the row runs the full width: chevron on the right edge */
   .zv-paycol__toggle { min-height: 2.75rem; padding: 1rem; cursor: pointer; transition: color 0.15s; }
@@ -301,13 +306,13 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 }
 @media (prefers-reduced-motion: reduce) { .zv-paycol__toggle, .zv-paycol__chev, .zv-paycol__chev svg { transition: none; } }
 /* tablet: the groups stacked, their methods in two columns */
-@media (min-width: 48rem) {
+@container zv (min-width: calc(48rem - 15px)) {
   .zv-paylist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .zv-paylist li:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* an odd last method takes the whole row, no half-empty one */
 }
 /* desktop (with the Versand map beside its data): the bento — three equal tracks; Sofort and Raten take two, their
    methods in two columns, Später and Vorab one */
-@media (min-width: 75rem) {
+@container zv (min-width: calc(75rem - 15px)) {
   .zv-paycols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .zv-paycol--sofort, .zv-paycol--raten { grid-column: span 2; }
   .zv-paycol--spaeter .zv-paylist, .zv-paycol--vorab .zv-paylist { grid-template-columns: minmax(0, 1fr); }
@@ -328,11 +333,11 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .fza-eyebrow { margin-bottom: 1.25rem; }
 .fza-title { margin-bottom: 0; font-size: 2rem; line-height: 1.15; letter-spacing: -0.01em; }
 .fza-inner { gap: 2.5rem clamp(2rem, 4vw, 4rem); }
-@media (min-width: 48rem) { .fza-title { font-size: 2.25rem; } }
-@media (min-width: 64rem) { .fza-title { font-size: 2.875rem; } }
+@container zv (min-width: calc(48rem - 15px)) { .fza-title { font-size: 2.25rem; } }
+@container zv (min-width: calc(64rem - 15px)) { .fza-title { font-size: 2.875rem; } }
 .fza-phone-hours { font-weight: 600; }
 .fza-phone .fza-phone-number { justify-self: start; max-width: 100%; font-size: 1.375rem; line-height: 1.3; font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
-@media (max-width: 47.9375rem) { .fza-phone .fza-phone-number--mail { font-size: 1.25rem; } }
+@container zv (max-width: calc(47.9375rem - 15px)) { .fza-phone .fza-phone-number--mail { font-size: 1.25rem; } }
 .fza-phone-number:hover { text-decoration: underline; }
 /* Answers from the live FAQ: paragraphs, lists, screenshots and the kit info alert („Hinweis“) inside the kit answer block */
 /* FAQ exactly as on the live Warum-Metzler page (.wm-faq): native disclosure, the first answer open, each item opens on
@@ -380,7 +385,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-faq-answer .alert { justify-self: stretch; align-items: flex-start; margin: 0.25rem 0 0; }   /* long notes: the icon box on the first line … */
 .zv-faq-answer .alert__body { padding-top: 0.5625rem; }   /* … its centre on the centre of „Hinweis“ (2.5rem box, 1.35 line) */
 /* phones: icon box and „Hinweis“ on one line, the note below across the whole box — no 3.25 rem indent on every line */
-@media (max-width: 47.9375rem) {
+@container zv (max-width: calc(47.9375rem - 15px)) {
   .zv-faq-answer .alert { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.625rem 0.75rem; }
   .zv-faq-answer .alert__body { display: contents; }
   .zv-faq-answer .alert__title { grid-column: 2; }
@@ -405,12 +410,12 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-term dd { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--color-graphite-800); }
 
 /* ── Responsive ── */
-@media (min-width: 40rem) {
+@container zv (min-width: 40rem) {
   .zv-cgroups { --cols: 3; }
   .zv-cgroup--c { grid-column: span 1; }   /* beside Deutschland, Österreich */
   .zv-cgroup--b .zv-ccols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 39.9375rem) {
+@container zv (max-width: 39.9375rem) {
   /* phones: three narrow column cards do not fit — each group one white card, the EU countries in two columns inside it */
   .zv-ccols { padding: 0.125rem; border-radius: var(--radius); background: var(--color-white); box-shadow: var(--shadow-card); }
   .zv-country-btn { gap: 0.5rem; }   /* „Griechenland“ on one line at 375 px */
@@ -418,19 +423,19 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-cgroup--b .zv-ccols { display: block; columns: 2; column-gap: var(--gap); }
   .zv-cgroup--b .zv-countries li { break-inside: avoid; }
 }
-@media (min-width: 64rem) {
+@container zv (min-width: calc(64rem - 15px)) {
 }
-@media (min-width: 48rem) {
+@container zv (min-width: calc(48rem - 15px)) {
   .zv-ship__map { flex-direction: row; align-items: center; gap: 0; padding: 0; }
   .zv-map { min-width: 0; align-self: stretch; }
   .zv-legend { flex: none; align-self: flex-start; margin: 1.5rem 1.5rem 1.5rem 0; }   /* top-right corner of the map */
 }
-@media (max-width: 74.9375rem) {
+@container zv (max-width: calc(74.9375rem - 15px)) {
   .zv-panels > .seg-tabs__panel.is-off { display: none; }
   .zv-panels .zv-table { height: auto; }
 }
 /* map beside the data only where the table keeps all three columns (≥ 1200 px) */
-@media (min-width: 75rem) {
+@container zv (min-width: calc(75rem - 15px)) {
   /* the tabs share one height here: the grouped list stays within the price table and its note (32 px rows), so the table rows never stretch */
   .zv-country-btn { min-height: 2rem; padding-top: 0.25rem; padding-bottom: 0.25rem; }
   .zv-cgroups { flex: 1 1 auto; grid-template-rows: auto 1fr; margin-bottom: 0; }   /* the panel and the EU cards reach down to the map's foot line (as the price table) */
@@ -452,11 +457,11 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 }
 /* 1200–1240 px: the narrowest data column beside the map — the time column gives up 1 rem so the price table fits its
    panel, and the country buttons tighten so „Großbritannien“ stays on one line in its card */
-@media (min-width: 75rem) and (max-width: 77.5rem) {
+@container zv (min-width: calc(75rem - 15px)) and (max-width: calc(77.5rem - 15px)) {
   .zv-table .zv-col-time { padding-inline: 0.5rem; }
   .zv-country-btn { gap: 0.5rem; padding-inline: 0.375rem; }
 }
-@media (max-width: 47.9375rem) {
+@container zv (max-width: calc(47.9375rem - 15px)) {
   .breadcrumb-bar { padding-bottom: 1.25rem; }
   .zv-stack { gap: 1.75rem; }
   .zv-block__head { column-gap: 1rem; padding: 1rem 1.25rem; }   /* the brands stay beside the title */
@@ -504,12 +509,12 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-term { grid-template-columns: minmax(0, 1fr); padding: 0.875rem 0; }
 }
 /* „Kreditkarte“ and its three card logos need 17 rem side by side (from about 376 px): below, the logos go under the name */
-@media (max-width: 24rem) {
+@container zv (max-width: 24rem) {
   .zv-paylist li:has(.zv-tile + .zv-tile + .zv-tile) { grid-template-columns: minmax(0, 1fr); row-gap: 0.5rem; }
   .zv-paylist li:has(.zv-tile + .zv-tile + .zv-tile) > .zv-paylist__logos { grid-column: 1; grid-row: 2; justify-self: start; }
 }
 /* very small phones and foldables (≤ 360 px, down to 260 px): tighter insets, nothing leaves its card */
-@media (max-width: 22.5rem) {
+@container zv (max-width: 22.5rem) {
   .zv-country { flex-direction: column; gap: 0.5rem; }
   .zv-flag { margin-top: 0; }
   .zv-ship__map { margin: 1rem 1rem 0; padding: 0 0 0.75rem; }
@@ -541,7 +546,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 }
 /* below 320 px (foldables, the narrowest Android phones): the Versand card on half the inset, so the tabs, the price
    table and the map tooltip still fit; every payment method shows its logos under its name */
-@media (max-width: 19.9375rem) {
+@container zv (max-width: 19.9375rem) {
   .zv-ship__map { margin: 0.75rem 0.5rem 0; }
   .zv-legend { margin: 0 0.5rem; }
   .zv-tabs .seg-tabs__bar { margin: 0 0.5rem; padding: 0.25rem; gap: 0.25rem; }
@@ -1089,20 +1094,23 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 
   // Phones: each payment group folds (the first one open); tablet and desktop keep the whole table and the button is just the title
   (() => {
-    const narrow = matchMedia('(max-width: 47.9375rem)');
+    // the CSS container query decides (it sets --zv-fold on .zv-paycols), so script and layout always agree,
+    // also with very large text; re-checked whenever the content area changes width
+    const box = document.querySelector('.zv-paycols');
+    const folds = () => getComputedStyle(box).getPropertyValue('--zv-fold').trim() === '1';
     const groups = [...document.querySelectorAll('.zv-paycol')];
     const sync = () => groups.forEach((g) => {
       const btn = g.querySelector('.zv-paycol__toggle');
       // phones: a real toggle. Wider: just the title — disabled and presentational, so screen readers read a heading, not a dead button
-      if (narrow.matches) { btn.disabled = false; btn.removeAttribute('role'); btn.setAttribute('aria-expanded', String(g.classList.contains('is-open'))); }
+      if (folds()) { btn.disabled = false; btn.removeAttribute('role'); btn.setAttribute('aria-expanded', String(g.classList.contains('is-open'))); }
       else { btn.disabled = true; btn.setAttribute('role', 'presentation'); btn.removeAttribute('aria-expanded'); }
     });
     groups.forEach((g, i) => {
       g.classList.toggle('is-open', i === 0);
-      g.querySelector('.zv-paycol__toggle').addEventListener('click', () => { if (!narrow.matches) return; g.classList.toggle('is-open'); sync(); });
+      g.querySelector('.zv-paycol__toggle').addEventListener('click', () => { if (!folds()) return; g.classList.toggle('is-open'); sync(); });
     });
     sync();
-    narrow.addEventListener('change', sync);
+    new ResizeObserver(sync).observe(document.querySelector('main'));
   })();
 
   // Segment tabs (Versandkosten · Sperrgut · Lieferländer) — click and arrow keys
