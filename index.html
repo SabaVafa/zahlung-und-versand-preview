@@ -304,6 +304,14 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 /* Rechnung for public bodies is billed by Metzler itself: a white tile (as the brand logos) with the teal kit icon */
 .zv-tiles .zv-tile--icon { display: grid; place-items: center; background: var(--color-white); color: var(--color-teal); }
 .zv-tile--icon svg { width: 1.25rem; height: 1.25rem; }
+/* eps and iDEAL have no kit brand file: the logos the shop's checkout shows (Mollie plugin). Each file is a whole card with
+   its own rounded edge, so it fills the tile and is scaled just past that edge: eps reads as a brand-colour tile like Klarna,
+   iDEAL as a white logo tile like PayPal — never a small card inside the tile */
+.zv-tiles .zv-tile--logo { position: relative; overflow: hidden; background: var(--color-white); }
+.zv-tile--logo img { display: block; width: 100%; height: 100%; object-fit: cover; scale: 1.2; }
+/* the same hairline frame as the kit tiles, drawn above the scaled logo (an outline would sit under it) */
+.zv-tiles .zv-tile--logo::after { content: ""; position: absolute; inset: 0; border: 0.0625rem solid var(--color-graphite-300); border-radius: inherit; pointer-events: none; }
+.zv-tile--fit img { object-fit: contain; scale: 1; padding: 0.1875rem 0.25rem; }   /* a wide logo without its own card (SEPA): whole, with air, like PayPal */
 .zv-paylist__name { font-weight: 600; line-height: 1.4; color: var(--color-digital-black); }
 .zv-paylist__sub { font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-700); }
 /* ── Payment methods by country: one select above the groups. A method not offered in that country stays in place but
@@ -312,12 +320,34 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-paycountry { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 1.5rem 1.5rem 0; }
 .zv-paycountry + .zv-paycols { margin-top: 1rem; }
 .zv-paycountry__label { font-weight: 600; color: var(--color-digital-black); }
-.zv-paycountry__field { position: relative; display: inline-flex; align-items: center; }
-.zv-paycountry__field .zv-list-flag { position: absolute; left: 0.875rem; pointer-events: none; }
-.zv-paycountry__select { appearance: none; min-width: 15rem; height: 2.75rem; margin: 0; padding: 0 2.75rem 0 3rem; border: 0.0625rem solid var(--color-graphite-300); border-radius: var(--radius); background: var(--color-white); font: 400 1rem/1.35 var(--font-family); color: var(--color-digital-black); cursor: pointer; transition: border-color 0.15s; }
-.zv-paycountry__select:hover, .zv-paycountry__select:focus { outline: none; border-color: var(--color-teal); }   /* = kit .form-control:focus, no ring */
-.zv-paycountry__chev { position: absolute; right: 0.875rem; width: 1rem; height: 1rem; pointer-events: none; color: var(--color-graphite-700); }
-.zv-paycountry__note { flex: 1 1 18rem; margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--text-body-color); text-wrap: pretty; }
+/* Country choice: a select-only combobox (WAI-ARIA pattern) in the kit form style. The native <select> keeps the value and
+   is the fallback without script; the script builds the list from its options. Field: white, hairline, the kit radius,
+   flag + country + chevron; list: a white card (radius-lg, tooltip shadow, hairline) under the field, group titles as the
+   country list's (they stay on top while the list scrolls), rows with flag, hover / keyboard row teal-50 + teal text,
+   the chosen country bold with the kit check */
+.zv-cselect { position: relative; min-width: 17.5rem; }
+@container zv (max-width: 29.9375rem) { .zv-cselect { width: 100%; min-width: 0; } }   /* phones: the field and its list take the whole row */
+.zv-cselect__native { height: 2.75rem; min-width: 16rem; padding: 0 0.75rem; border: 0.0625rem solid var(--color-graphite-300); border-radius: var(--radius); background: var(--color-white); font: 400 1rem/1.35 var(--font-family); color: var(--color-digital-black); }
+.zv-cselect.is-enhanced .zv-cselect__native { display: none; }
+.zv-cselect__btn { display: flex; align-items: center; gap: 0.75rem; height: 2.75rem; padding: 0 0.875rem; border: 0.0625rem solid var(--color-graphite-300); border-radius: var(--radius); background: var(--color-white); font-weight: 600; color: var(--color-digital-black); cursor: pointer; user-select: none; transition: border-color 0.15s; }
+.zv-cselect__btn[hidden] { display: none; }
+.zv-cselect__btn:hover, .zv-cselect__btn:focus, .zv-cselect__btn[aria-expanded="true"] { outline: none; border-color: var(--color-teal); }   /* = kit .form-control:focus, no ring */
+.zv-cselect__value { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zv-cselect__chev { flex: none; width: 1rem; height: 1rem; color: var(--color-graphite-700); transition: rotate 0.2s; }
+.zv-cselect__btn[aria-expanded="true"] .zv-cselect__chev { rotate: 180deg; color: var(--color-teal); }
+.zv-cselect__panel { position: absolute; z-index: 30; top: calc(100% + 0.375rem); left: 0; width: 100%; max-height: min(22rem, 62vh); overflow-y: auto; overscroll-behavior: contain; padding: 0 0.375rem 0.375rem; border: 0.0625rem solid var(--color-graphite-200); border-radius: var(--radius-lg); background: var(--color-white); box-shadow: var(--shadow-tooltip); scrollbar-width: thin; scrollbar-color: var(--color-graphite-300) transparent; }
+.zv-cselect__panel:focus { outline: none; }
+.zv-cselect__panel:not([hidden]) { animation: zv-cselect-in 0.14s ease-out; }
+@keyframes zv-cselect-in { from { opacity: 0; translate: 0 -0.25rem; } }
+.zv-cselect__group { position: sticky; top: 0; z-index: 1; margin: 0 -0.375rem; padding: 0.75rem 1rem 0.375rem; background: var(--color-white); font-size: 0.75rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-graphite-600); }
+.zv-cselect__opt { display: flex; align-items: center; gap: 0.625rem; min-height: 2.5rem; padding: 0.375rem 0.625rem; border-radius: var(--radius); color: var(--color-graphite-800); cursor: pointer; }
+.zv-cselect__opt.is-active { background: var(--color-teal-50); color: var(--color-teal); }
+.zv-cselect__opt[aria-selected="true"] { font-weight: 600; }
+.zv-cselect__opt[aria-selected="true"]:not(.is-active) { color: var(--color-digital-black); }
+.zv-cselect__check { flex: none; width: 1.125rem; height: 1.125rem; margin-left: auto; color: var(--color-teal); visibility: hidden; }
+.zv-cselect__opt[aria-selected="true"] .zv-cselect__check { visibility: visible; }
+@media (pointer: coarse) { .zv-cselect__opt { min-height: 2.75rem; } }
+@media (prefers-reduced-motion: reduce) { .zv-paylist li, .zv-cselect__btn, .zv-cselect__chev { transition: none; } .zv-cselect__panel:not([hidden]) { animation: none; } }
 .zv-paylist__off { display: none; font-size: 0.875rem; font-weight: 600; line-height: 1.4; color: var(--color-graphite-800); }
 .zv-paylist li { transition: background-color 0.2s, box-shadow 0.2s; }
 .zv-paylist li.is-off { background: transparent; box-shadow: none; outline: 0.0625rem dashed var(--color-graphite-400); outline-offset: -0.0625rem; }
@@ -325,7 +355,6 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-paylist li.is-off .zv-paylist__logos { opacity: 0.35; filter: grayscale(1); }
 .zv-paylist li.is-off .zv-paylist__off { display: block; }
 .zv-paylist li[hidden] { display: none; }   /* a country-only method (eps, iDEAL) outside its country */
-@media (prefers-reduced-motion: reduce) { .zv-paylist li, .zv-paycountry__select { transition: none; } }
 @container zv (max-width: calc(47.9375rem - 15px)) {
   /* phones: each group folds like the FAQ — title row with a chevron (graphite → teal, flips when open), the first group open */
   .zv-paycols { --zv-fold: 1; gap: 0.75rem; }   /* --zv-fold tells the script the groups fold (same condition as this block) */
@@ -578,7 +607,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-more { white-space: normal; }
   .zv-paycols { margin: 1rem 1rem 1.25rem; }
   .zv-paycountry { margin: 1rem 1rem 0; }
-  .zv-paycountry__field, .zv-paycountry__select { width: 100%; min-width: 0; }   /* the field takes the whole row on a narrow phone */
+  .zv-cselect, .zv-cselect__native { width: 100%; min-width: 0; }   /* the field takes the whole row on a narrow phone */
   .zv-card__bar .zv-more { margin: 0.5rem 1rem 0; }
   .zv-card__meta, .zv-card__links { padding: 0.25rem 1rem 0.75rem; }
   .zv-card__foot:has(> .zv-fold.is-open) .zv-card__meta, .zv-card__foot:has(> .zv-fold.is-open) .zv-card__links { margin: 0 1rem; }
@@ -859,21 +888,21 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
             <span class="zv-tile pay-klarna"><span class="sr-only">Klarna</span></span>
             <span class="zv-tile pay-apple"><span class="sr-only">Apple Pay</span></span>
             <span class="zv-tile pay-google"><span class="sr-only">Google Pay</span></span>
-            <span class="zv-tile pay-vorkasse"><span class="sr-only">Vorkasse</span></span>
+            <span class="zv-tile zv-tile--logo zv-tile--fit"><img src="https://metzlergmbh.de/gfx/paymentmethods/SEPA.svg" width="1024" height="442" alt=""><span class="sr-only">Vorkasse</span></span>
           </span>
         </header>
         <div class="zv-paycountry">
-          <label class="zv-paycountry__label" for="zv-paycountry">Zahlungsarten für</label>
-          <span class="zv-paycountry__field">
-            <img class="zv-list-flag" id="zv-paycountry-flag" src="assets/flags/de.svg" width="24" height="18" alt="">
-            <select class="zv-paycountry__select" id="zv-paycountry" aria-describedby="zv-paycountry-note">
+          <span class="zv-paycountry__label" id="zv-paycountry-label">Zahlungsarten für</span>
+          <div class="zv-cselect">
+            <select class="zv-cselect__native" id="zv-paycountry" aria-labelledby="zv-paycountry-label" aria-describedby="zv-paycountry-note">
               <optgroup label="Deutschland, Österreich"><option value="DE" selected>Deutschland</option><option value="AT">Österreich</option></optgroup>
               <optgroup label="Großbritannien"><option value="GB">Großbritannien</option></optgroup>
               <optgroup label="Übrige EU-Länder"><option value="BE">Belgien</option><option value="BG">Bulgarien</option><option value="DK">Dänemark</option><option value="EE">Estland</option><option value="FI">Finnland</option><option value="FR">Frankreich</option><option value="GR">Griechenland</option><option value="IE">Irland</option><option value="IT">Italien</option><option value="HR">Kroatien</option><option value="LV">Lettland</option><option value="LT">Litauen</option><option value="LU">Luxemburg</option><option value="MT">Malta</option><option value="NL">Niederlande</option><option value="PL">Polen</option><option value="PT">Portugal</option><option value="RO">Rumänien</option><option value="SE">Schweden</option><option value="SK">Slowakei</option><option value="SI">Slowenien</option><option value="ES">Spanien</option><option value="CZ">Tschechien</option><option value="HU">Ungarn</option><option value="CY">Zypern</option></optgroup>
             </select>
-            <svg class="zv-paycountry__chev" aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg>
-          </span>
-          <p class="zv-paycountry__note" id="zv-paycountry-note" aria-live="polite">Für Deutschland gelten alle Zahlungsarten unten.</p>
+            <div class="zv-cselect__btn" id="zv-paycountry-btn" role="combobox" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-controls="zv-paycountry-list" aria-labelledby="zv-paycountry-label zv-paycountry-value" aria-describedby="zv-paycountry-note" hidden><img class="zv-list-flag" id="zv-paycountry-flag" src="assets/flags/de.svg" width="24" height="18" alt=""><span class="zv-cselect__value" id="zv-paycountry-value">Deutschland</span><svg class="zv-cselect__chev" aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></div>
+            <div class="zv-cselect__panel" id="zv-paycountry-list" role="listbox" aria-labelledby="zv-paycountry-label" tabindex="-1" hidden></div>
+          </div>
+          <p class="sr-only" id="zv-paycountry-note" aria-live="polite">Für Deutschland gelten alle Zahlungsarten unten.</p>
         </div>
         <div class="zv-paycols">
           <section class="zv-paycol zv-paycol--sofort" aria-labelledby="pb-sofort">
@@ -885,8 +914,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-google"></span></span><span class="zv-paylist__name">Google Pay</span></li>
               <li data-only="DE AT GB BE DK FI FR GR IE IT NL PL PT RO SE SK ES CZ HU" data-via="klarna"><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Sofortüberweisung</span><span class="zv-paylist__off">Klarna gibt es für dieses Land nicht</span></li>
               <li data-only="DE AT GB BE DK FI FR GR IE IT NL PL PT RO SE SK ES CZ HU" data-via="klarna"><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Lastschrift</span><span class="zv-paylist__off">Klarna gibt es für dieses Land nicht</span></li>
-              <li class="zv-pay-extra" data-only="AT" data-say="die eps-Überweisung" hidden><span class="zv-paylist__name">eps-Überweisung</span><span class="zv-paylist__sub">Online-Überweisung</span></li>
-              <li class="zv-pay-extra" data-only="BE BG DK EE FI FR GR IE IT HR LV LT LU MT NL PL PT RO SE SK SI ES CZ HU CY" hidden><span class="zv-paylist__name">iDEAL</span><span class="zv-paylist__sub">Online-Überweisung</span></li>
+              <li class="zv-pay-extra" data-only="AT" data-say="die eps-Überweisung" hidden><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile zv-tile--logo"><img src="https://metzlergmbh.de/plugins/ws5_mollie/paymentmethod/images/Payment_methods/eps@2x.png" width="32" height="24" alt=""></span></span><span class="zv-paylist__name">eps-Überweisung</span><span class="zv-paylist__sub">Online-Überweisung</span></li>
+              <li class="zv-pay-extra" data-only="BE BG DK EE FI FR GR IE IT HR LV LT LU MT NL PL PT RO SE SK SI ES CZ HU CY" hidden><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile zv-tile--logo"><img src="https://metzlergmbh.de/plugins/ws5_mollie/paymentmethod/images/Payment_methods/ideal@2x.png" width="32" height="24" alt=""></span></span><span class="zv-paylist__name">iDEAL</span><span class="zv-paylist__sub">Online-Überweisung</span></li>
             </ul>
           </section>
           <section class="zv-paycol zv-paycol--spaeter" aria-labelledby="pb-spaeter">
@@ -907,7 +936,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
           <section class="zv-paycol zv-paycol--vorab" aria-labelledby="pb-vorab">
             <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-vorab"><button class="zv-paycol__toggle" type="button" aria-controls="pl-vorab">Vorab bezahlen<span class="zv-paycol__chev" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></button></h3></div>
             <ul class="zv-paylist" id="pl-vorab">
-              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-vorkasse"></span></span><span class="zv-paylist__name">Vorkasse</span><span class="zv-paylist__sub">per Überweisung</span></li>
+              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile zv-tile--logo zv-tile--fit"><img src="https://metzlergmbh.de/gfx/paymentmethods/SEPA.svg" width="1024" height="442" alt=""></span></span><span class="zv-paylist__name">Vorkasse</span><span class="zv-paylist__sub">per Überweisung</span></li>
             </ul>
           </section>
         </div>
@@ -1171,9 +1200,76 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
     const flag = document.getElementById('zv-paycountry-flag'), note = document.getElementById('zv-paycountry-note');
     const plates = [...document.querySelectorAll('#zahlung .zv-paylist li[data-only]')];
     const inCountry = { NL: 'in den Niederlanden', SK: 'in der Slowakei' };   // the rest without article: „in Frankreich“
+
+    // The country field: a select-only combobox (WAI-ARIA) over the native select, which keeps the value.
+    // Focus stays on the field; the list follows with aria-activedescendant
+    const box = sel.closest('.zv-cselect'), btn = document.getElementById('zv-paycountry-btn');
+    const list = document.getElementById('zv-paycountry-list'), value = document.getElementById('zv-paycountry-value');
+    const check = '<svg class="zv-cselect__check" aria-hidden="true" data-icon="STA-01-haekchen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    [...sel.querySelectorAll('optgroup')].forEach((group, g) => {
+      const wrap = document.createElement('div');
+      wrap.setAttribute('role', 'group');
+      wrap.setAttribute('aria-labelledby', `zv-pc-g${g}`);
+      wrap.innerHTML = `<div class="zv-cselect__group" id="zv-pc-g${g}" role="presentation">${group.label}</div>` + [...group.children].map((o) =>
+        `<div class="zv-cselect__opt" role="option" id="zv-pc-${o.value}" data-value="${o.value}" aria-selected="false"><img class="zv-list-flag" src="assets/flags/${o.value.toLowerCase()}.svg" width="24" height="18" alt="">${o.textContent}${check}</div>`).join('');
+      list.append(wrap);
+    });
+    const opts = [...list.querySelectorAll('[role=option]')];
+    let active = null, typed = '', typedAt = 0;
+    const setActive = (o, scroll) => {
+      if (active) active.classList.remove('is-active');
+      active = o || null;
+      if (!active) { btn.removeAttribute('aria-activedescendant'); return; }
+      active.classList.add('is-active');
+      btn.setAttribute('aria-activedescendant', active.id);
+      if (!scroll) return;
+      // scroll the list only (never the page, which would close it), clear of the sticky group title
+      const head = active.closest('[role=group]').querySelector('.zv-cselect__group').offsetHeight;
+      const top = active.offsetTop - head, bottom = active.offsetTop + active.offsetHeight + 6;
+      if (top < list.scrollTop) list.scrollTop = top;
+      else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+    };
+    const isOpen = () => !list.hidden;
+    const open = () => { if (isOpen()) return; list.hidden = false; btn.setAttribute('aria-expanded', 'true'); setActive(opts.find((o) => o.dataset.value === sel.value), true); };
+    const close = () => { if (!isOpen()) return; list.hidden = true; btn.setAttribute('aria-expanded', 'false'); setActive(null); };
+    const choose = (o) => { if (o && o.dataset.value !== sel.value) { sel.value = o.dataset.value; sel.dispatchEvent(new Event('change')); } close(); btn.focus(); };
+    const move = (to) => setActive(opts[Math.max(0, Math.min(opts.length - 1, to))], true);
+    const typeahead = (ch) => {   // typing jumps to the next country starting with the letters
+      const now = Date.now();
+      typed = now - typedAt > 700 ? ch : typed + ch;
+      typedAt = now;
+      const from = Math.max(0, opts.indexOf(active)) + (typed.length === 1 ? 1 : 0);
+      const hit = [...opts.slice(from), ...opts.slice(0, from)].find((o) => o.textContent.toLowerCase().startsWith(typed.toLowerCase()));
+      if (hit) setActive(hit, true);
+    };
+    btn.addEventListener('click', () => (isOpen() ? close() : open()));
+    btn.addEventListener('keydown', (e) => {
+      const k = e.key;
+      if (k.length === 1 && k !== ' ' && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); open(); typeahead(k); return; }
+      if (!isOpen()) {
+        if (['ArrowDown', 'ArrowUp', 'Enter', ' ', 'Home', 'End'].includes(k)) { e.preventDefault(); open(); if (k === 'Home') move(0); if (k === 'End') move(opts.length - 1); }
+        return;
+      }
+      const i = opts.indexOf(active), to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: opts.length - 1, PageDown: i + 8, PageUp: i - 8 }[k];
+      if (to !== undefined) { e.preventDefault(); move(to); }
+      else if (k === 'Enter' || k === ' ') { e.preventDefault(); choose(active); }
+      else if (k === 'Escape') { e.preventDefault(); close(); }
+      else if (k === 'Tab') close();
+    });
+    list.addEventListener('mousedown', (e) => e.preventDefault());   // the field keeps the focus
+    list.addEventListener('click', (e) => { const o = e.target.closest('[role=option]'); if (o) choose(o); });
+    list.addEventListener('mousemove', (e) => { const o = e.target.closest('[role=option]'); if (o && o !== active) setActive(o, false); });
+    document.addEventListener('pointerdown', (e) => { if (isOpen() && !box.contains(e.target)) close(); });
+    addEventListener('scroll', () => { if (isOpen()) close(); }, { passive: true });   // the page scrolls: the list folds away (its own scrolling does not reach here)
+    btn.addEventListener('blur', () => setTimeout(() => { if (!box.contains(document.activeElement)) close(); }, 0));
+    box.classList.add('is-enhanced');
+    btn.hidden = false;
+
     const update = () => {
       const code = sel.value, name = sel.selectedOptions[0].textContent;
       flag.src = `assets/flags/${code.toLowerCase()}.svg`;
+      value.textContent = name;
+      opts.forEach((o) => o.setAttribute('aria-selected', String(o.dataset.value === code)));
       const extra = [];   // [„die eps-Überweisung“, „eps-Überweisung“]
       let off = 0, noKlarna = false;
       for (const li of plates) {
