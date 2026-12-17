@@ -3,6 +3,8 @@ _kit-check/
 
 # internal design notes stay local
 BRIEF.md
+Lieferlaender-Analyse.md
+Lieferlaender-Analyse.pptx
 
 # Metzler UI Kit download: guidelines, component docs, kit tools and the asset library stay local.
 # Only what index.html loads at runtime is tracked.

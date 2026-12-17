@@ -201,6 +201,17 @@ main { container: zv / inline-size; }
 .zv-country-btn { display: flex; align-items: center; gap: 0.625rem; width: 100%; min-height: 2.5rem; padding: 0.375rem 0.5rem; border: 0; border-radius: var(--radius); background: none; font: 400 1rem/1.35 var(--font-family); color: var(--color-graphite-800); text-align: left; cursor: pointer; transition: background 0.15s, color 0.15s; }
 .zv-country-btn:hover, .zv-country-btn:focus-visible, .zv-country-btn.is-hl, .zv-country-btn.is-picked { outline: none; background: var(--color-teal-50); color: var(--color-teal); }
 .zv-list-flag { flex: none; display: block; width: 1.5rem; height: 1.125rem; border-radius: var(--radius-sm); outline: 0.0625rem solid var(--color-graphite-200); outline-offset: -0.0625rem; }
+/* Frankreich, Schweiz, Italien and Luxemburg have their own Metzler shop: one white card under the countries, rows as the
+   country buttons (flag, country, domain); external links get the kit arrow turned up-right, as on Warum Metzler */
+.zv-cgroup--shops { grid-column: 1 / -1; }
+.zv-shops { list-style: none; margin: 0; padding: 0.25rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--gap); border-radius: var(--radius); background: var(--color-white); box-shadow: var(--shadow-card); }
+.zv-shop { display: flex; align-items: center; gap: 0.625rem; min-height: 2.5rem; padding: 0.375rem 0.5rem; border-radius: var(--radius); color: var(--color-digital-black); text-decoration: none; }
+.zv-shop:hover, .zv-shop:focus-visible { outline: none; background: var(--color-teal-50); color: var(--color-teal); }
+.zv-shop__txt { display: flex; flex-direction: column; min-width: 0; }
+.zv-shop__cc { font-size: 0.75rem; font-weight: 600; line-height: 1.35; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-graphite-700); }
+.zv-shop__name { font-weight: 600; line-height: 1.35; }
+.zv-shop__ext { flex: none; width: 1rem; height: 1rem; margin-left: auto; rotate: -45deg; color: var(--color-teal); }
+@container zv (min-width: 30rem) { .zv-shops { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ── Delivery map ── */
 .zv-map { position: relative; flex: 1 1 auto; min-height: 0; }
@@ -225,6 +236,12 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
    itself, so hovering it never shows the country underneath. */
 .zv-map__pins { position: absolute; inset: 0; pointer-events: none; }
 .zv-pin { position: absolute; pointer-events: none; translate: -50% calc(-100% - 0.375rem); padding: 0 0.5rem; border-radius: var(--radius-pill); background: var(--color-white); font-size: 0.75rem; font-weight: 700; line-height: 1.5; color: var(--color-digital-black); white-space: nowrap; }   /* a label only: taps and hover go through to Deutschland, Belgien, Niederlande under it */
+/* the four countries with their own Metzler shop: flag + code on the country, as on Warum Metzler; LU sits west of
+   Luxemburg, clear of the Reutlingen label; a narrow map has no room for them (the script sets is-narrow; the list names the shops) */
+.zv-pin--shop { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0 0.375rem 0 0.25rem; translate: -50% -50%; }
+.zv-pin--shop img { display: block; width: 0.875rem; height: 0.65625rem; border-radius: 0.0625rem; outline: 0.0625rem solid var(--color-graphite-200); outline-offset: -0.0625rem; }
+.zv-pin--w { translate: -100% -50%; }
+.zv-map.is-narrow .zv-pin--shop { display: none; }
 /* Firmensitz Reutlingen (Warum-Metzler marker): white disc, teal ring and core, a slow pulse */
 .zv-hq { color: var(--color-teal); pointer-events: none; }
 .zv-hq__pin { fill: var(--color-white); stroke: currentColor; stroke-width: 3; }
@@ -289,6 +306,26 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-tile--icon svg { width: 1.25rem; height: 1.25rem; }
 .zv-paylist__name { font-weight: 600; line-height: 1.4; color: var(--color-digital-black); }
 .zv-paylist__sub { font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-700); }
+/* ── Payment methods by country: one select above the groups. A method not offered in that country stays in place but
+   steps back (no plate, dashed outline, grey logos) and says where it is offered; country-only methods (eps, iDEAL) appear.
+   Rules from the live checkout (all 28 countries, 17 Dec 2026) and AGB § 5 (Klarna Rechnung and Ratenkauf DE + AT) ── */
+.zv-paycountry { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 1.5rem 1.5rem 0; }
+.zv-paycountry + .zv-paycols { margin-top: 1rem; }
+.zv-paycountry__label { font-weight: 600; color: var(--color-digital-black); }
+.zv-paycountry__field { position: relative; display: inline-flex; align-items: center; }
+.zv-paycountry__field .zv-list-flag { position: absolute; left: 0.875rem; pointer-events: none; }
+.zv-paycountry__select { appearance: none; min-width: 15rem; height: 2.75rem; margin: 0; padding: 0 2.75rem 0 3rem; border: 0.0625rem solid var(--color-graphite-300); border-radius: var(--radius); background: var(--color-white); font: 400 1rem/1.35 var(--font-family); color: var(--color-digital-black); cursor: pointer; transition: border-color 0.15s; }
+.zv-paycountry__select:hover, .zv-paycountry__select:focus { outline: none; border-color: var(--color-teal); }   /* = kit .form-control:focus, no ring */
+.zv-paycountry__chev { position: absolute; right: 0.875rem; width: 1rem; height: 1rem; pointer-events: none; color: var(--color-graphite-700); }
+.zv-paycountry__note { flex: 1 1 18rem; margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--text-body-color); text-wrap: pretty; }
+.zv-paylist__off { display: none; font-size: 0.875rem; font-weight: 600; line-height: 1.4; color: var(--color-graphite-800); }
+.zv-paylist li { transition: background-color 0.2s, box-shadow 0.2s; }
+.zv-paylist li.is-off { background: transparent; box-shadow: none; outline: 0.0625rem dashed var(--color-graphite-400); outline-offset: -0.0625rem; }
+.zv-paylist li.is-off .zv-paylist__name, .zv-paylist li.is-off .zv-paylist__sub { color: var(--color-graphite-500); }
+.zv-paylist li.is-off .zv-paylist__logos { opacity: 0.35; filter: grayscale(1); }
+.zv-paylist li.is-off .zv-paylist__off { display: block; }
+.zv-paylist li[hidden] { display: none; }   /* a country-only method (eps, iDEAL) outside its country */
+@media (prefers-reduced-motion: reduce) { .zv-paylist li, .zv-paycountry__select { transition: none; } }
 @container zv (max-width: calc(47.9375rem - 15px)) {
   /* phones: each group folds like the FAQ — title row with a chevron (graphite → teal, flips when open), the first group open */
   .zv-paycols { --zv-fold: 1; gap: 0.75rem; }   /* --zv-fold tells the script the groups fold (same condition as this block) */
@@ -308,7 +345,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 /* tablet: the groups stacked, their methods in two columns */
 @container zv (min-width: calc(48rem - 15px)) {
   .zv-paylist { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .zv-paylist li:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* an odd last method takes the whole row, no half-empty one */
+  .zv-paylist li:nth-last-child(1 of :not([hidden])):nth-child(odd of :not([hidden])) { grid-column: 1 / -1; }   /* an odd last method takes the whole row, no half-empty one (counting only the shown ones) */
 }
 /* desktop (with the Versand map beside its data): the bento — three equal tracks; Sofort and Raten take two, their
    methods in two columns, Später and Vorab one */
@@ -497,6 +534,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-cgroups { margin: 0 1.25rem 1rem; padding: 0.5rem; }   /* = the price table panel on phones */
   .zv-country-btn { font-size: 0.875rem; }
   .zv-paycols { margin: 1.25rem 1.25rem 1.5rem; }
+  .zv-paycountry { margin: 1.25rem 1.25rem 0; }
   /* phones: the bar opens into the foot column — the toggle, its fold-out, and the price note / AGB links at the bottom,
      so the opened conditions follow their toggle directly */
   .zv-card__foot { display: flex; flex-direction: column; }
@@ -539,6 +577,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-block__head { padding: 0.875rem 1rem; }
   .zv-more { white-space: normal; }
   .zv-paycols { margin: 1rem 1rem 1.25rem; }
+  .zv-paycountry { margin: 1rem 1rem 0; }
+  .zv-paycountry__field, .zv-paycountry__select { width: 100%; min-width: 0; }   /* the field takes the whole row on a narrow phone */
   .zv-card__bar .zv-more { margin: 0.5rem 1rem 0; }
   .zv-card__meta, .zv-card__links { padding: 0.25rem 1rem 0.75rem; }
   .zv-card__foot:has(> .zv-fold.is-open) .zv-card__meta, .zv-card__foot:has(> .zv-fold.is-open) .zv-card__links { margin: 0 1rem; }
@@ -558,6 +598,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-m-free svg { display: none; }   /* the ✓ gives way, „Gratis ab“ stays */
   .zv-cgroups { margin: 0 0.5rem 1rem; }
   .zv-paycols { margin: 1rem 0.5rem 1.25rem; }
+  .zv-paycountry { margin: 1rem 0.5rem 0; }
   .zv-paylist li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.125rem; }
   .zv-paylist li > .zv-paylist__logos { order: 1; margin-top: 0.375rem; }
 }
@@ -617,6 +658,10 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 <!-- europe-map:end -->
               <div class="zv-map__pins" aria-hidden="true">
                 <span class="zv-pin" data-at="hq">Reutlingen</span>
+                <span class="zv-pin zv-pin--shop zv-pin--w" data-x="342" data-y="604"><img src="assets/flags/lu.svg" width="24" height="18" alt="">LU</span>
+                <span class="zv-pin zv-pin--shop" data-x="285" data-y="675"><img src="assets/flags/fr.svg" width="24" height="18" alt="">FR</span>
+                <span class="zv-pin zv-pin--shop" data-x="398" data-y="686"><img src="assets/flags/ch.svg" width="24" height="18" alt="">CH</span>
+                <span class="zv-pin zv-pin--shop" data-x="488" data-y="772"><img src="assets/flags/it.svg" width="24" height="18" alt="">IT</span>
               </div>
               <div class="tooltip tooltip-light tooltip-top tooltip-multiline is-open zv-tip" aria-hidden="true" hidden>
                 <span class="zv-tip__name"></span><span class="zv-tip__meta"></span><span class="zv-tip__note"></span>
@@ -706,7 +751,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
                   <div class="zv-freight__item"><dt>Sperrgutversand</dt><dd class="zv-freight__price zv-freight__price--free">Gratis</dd><dd>nach Deutschland und Österreich</dd><dd>z.&nbsp;B. Mülltonnenboxen, Mülltonnenzäune und Hochbeete</dd></div>
                   <div class="zv-freight__item"><dt>Speditionsversand</dt><dd class="zv-freight__price">120,00&nbsp;€</dd><dd>nach Deutschland und Österreich, auch bei Bestellungen ab 99,00&nbsp;€</dd><dd>z.&nbsp;B. Fahrradgaragen und Standbriefkästen mit Video-Türsprechanlage</dd></div>
                 </dl>
-                <p class="zv-panel-note zv-panel-note--after">Ob ein Artikel als Sperrgut oder per Spedition versendet wird, steht auf seiner Produktseite unter „Lieferung“. Eine Mülltonnenbox kommt in zwei Paketen, eine 4er&#8209;Box also in acht. Sperrgut und Speditionsware können wir nicht an eine Packstation liefern.</p>
+                <p class="zv-panel-note zv-panel-note--after">Für Sperrgut kommen keine weiteren Versandkosten dazu. Ob ein Artikel als Sperrgut oder per Spedition versendet wird, steht auf seiner Produktseite unter „Lieferung“. Eine Mülltonnenbox kommt in zwei Paketen, eine 4er&#8209;Box also in acht. Sperrgut und Speditionsware können wir nicht an eine Packstation liefern.</p>
               </div>
 
               <div class="seg-tabs__panel is-off" role="tabpanel" id="panel-laender" aria-labelledby="tab-laender" inert>
@@ -768,6 +813,15 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 </div>
 </div>
 <!-- country-list:end -->
+                  <div class="zv-cgroup zv-cgroup--shops">
+                    <h3 class="zv-cgroup__title" id="zv-shops-title">Eigene Onlineshops</h3>
+                    <ul class="zv-shops" aria-labelledby="zv-shops-title">
+                      <li><a class="zv-shop" href="https://metzler.fr/"><img class="zv-list-flag" src="assets/flags/fr.svg" width="24" height="18" alt=""><span class="zv-shop__txt"><span class="zv-shop__cc">Frankreich</span><span class="zv-shop__name">metzler.fr</span></span><svg class="zv-shop__ext" aria-hidden="true" data-icon="NAV-07-pfeil-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg><span class="sr-only"> (externe Website)</span></a></li>
+                      <li><a class="zv-shop" href="https://metzlergmbh.ch/"><img class="zv-list-flag" src="assets/flags/ch.svg" width="24" height="18" alt=""><span class="zv-shop__txt"><span class="zv-shop__cc">Schweiz</span><span class="zv-shop__name">metzlergmbh.ch</span></span><svg class="zv-shop__ext" aria-hidden="true" data-icon="NAV-07-pfeil-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg><span class="sr-only"> (externe Website)</span></a></li>
+                      <li><a class="zv-shop" href="https://metzler.it/"><img class="zv-list-flag" src="assets/flags/it.svg" width="24" height="18" alt=""><span class="zv-shop__txt"><span class="zv-shop__cc">Italien</span><span class="zv-shop__name">metzler.it</span></span><svg class="zv-shop__ext" aria-hidden="true" data-icon="NAV-07-pfeil-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg><span class="sr-only"> (externe Website)</span></a></li>
+                      <li><a class="zv-shop" href="https://metzlergmbh.lu/"><img class="zv-list-flag" src="assets/flags/lu.svg" width="24" height="18" alt=""><span class="zv-shop__txt"><span class="zv-shop__cc">Luxemburg</span><span class="zv-shop__name">metzlergmbh.lu</span></span><svg class="zv-shop__ext" aria-hidden="true" data-icon="NAV-07-pfeil-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg><span class="sr-only"> (externe Website)</span></a></li>
+                    </ul>
+                  </div>
                 </div>
               </div>
               </div>
@@ -808,6 +862,19 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
             <span class="zv-tile pay-vorkasse"><span class="sr-only">Vorkasse</span></span>
           </span>
         </header>
+        <div class="zv-paycountry">
+          <label class="zv-paycountry__label" for="zv-paycountry">Zahlungsarten für</label>
+          <span class="zv-paycountry__field">
+            <img class="zv-list-flag" id="zv-paycountry-flag" src="assets/flags/de.svg" width="24" height="18" alt="">
+            <select class="zv-paycountry__select" id="zv-paycountry" aria-describedby="zv-paycountry-note">
+              <optgroup label="Deutschland, Österreich"><option value="DE" selected>Deutschland</option><option value="AT">Österreich</option></optgroup>
+              <optgroup label="Großbritannien"><option value="GB">Großbritannien</option></optgroup>
+              <optgroup label="Übrige EU-Länder"><option value="BE">Belgien</option><option value="BG">Bulgarien</option><option value="DK">Dänemark</option><option value="EE">Estland</option><option value="FI">Finnland</option><option value="FR">Frankreich</option><option value="GR">Griechenland</option><option value="IE">Irland</option><option value="IT">Italien</option><option value="HR">Kroatien</option><option value="LV">Lettland</option><option value="LT">Litauen</option><option value="LU">Luxemburg</option><option value="MT">Malta</option><option value="NL">Niederlande</option><option value="PL">Polen</option><option value="PT">Portugal</option><option value="RO">Rumänien</option><option value="SE">Schweden</option><option value="SK">Slowakei</option><option value="SI">Slowenien</option><option value="ES">Spanien</option><option value="CZ">Tschechien</option><option value="HU">Ungarn</option><option value="CY">Zypern</option></optgroup>
+            </select>
+            <svg class="zv-paycountry__chev" aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg>
+          </span>
+          <p class="zv-paycountry__note" id="zv-paycountry-note" aria-live="polite">Für Deutschland gelten alle Zahlungsarten unten.</p>
+        </div>
         <div class="zv-paycols">
           <section class="zv-paycol zv-paycol--sofort" aria-labelledby="pb-sofort">
             <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-sofort"><button class="zv-paycol__toggle" type="button" aria-controls="pl-sofort">Sofort bezahlen<span class="zv-paycol__chev" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></button></h3></div>
@@ -816,14 +883,16 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-mastercard"></span><span class="zv-tile pay-visa"></span><span class="zv-tile pay-ae"></span></span><span class="zv-paylist__name">Kreditkarte</span></li>
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-apple"></span></span><span class="zv-paylist__name">Apple Pay</span></li>
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-google"></span></span><span class="zv-paylist__name">Google Pay</span></li>
-              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Sofortüberweisung</span></li>
-              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Lastschrift</span></li>
+              <li data-only="DE AT GB BE DK FI FR GR IE IT NL PL PT RO SE SK ES CZ HU" data-via="klarna"><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Sofortüberweisung</span><span class="zv-paylist__off">Klarna gibt es für dieses Land nicht</span></li>
+              <li data-only="DE AT GB BE DK FI FR GR IE IT NL PL PT RO SE SK ES CZ HU" data-via="klarna"><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Lastschrift</span><span class="zv-paylist__off">Klarna gibt es für dieses Land nicht</span></li>
+              <li class="zv-pay-extra" data-only="AT" data-say="die eps-Überweisung" hidden><span class="zv-paylist__name">eps-Überweisung</span><span class="zv-paylist__sub">Online-Überweisung</span></li>
+              <li class="zv-pay-extra" data-only="BE BG DK EE FI FR GR IE IT HR LV LT LU MT NL PL PT RO SE SK SI ES CZ HU CY" hidden><span class="zv-paylist__name">iDEAL</span><span class="zv-paylist__sub">Online-Überweisung</span></li>
             </ul>
           </section>
           <section class="zv-paycol zv-paycol--spaeter" aria-labelledby="pb-spaeter">
             <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-spaeter"><button class="zv-paycol__toggle" type="button" aria-controls="pl-spaeter">Später bezahlen<span class="zv-paycol__chev" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></button></h3></div>
             <ul class="zv-paylist" id="pl-spaeter">
-              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Rechnung</span><span class="zv-paylist__sub">über Klarna</span></li>
+              <li data-only="DE AT"><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Rechnung</span><span class="zv-paylist__sub">über Klarna</span><span class="zv-paylist__off">Nur für Deutschland und Österreich</span></li>
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-paypal"></span></span><span class="zv-paylist__name">„Später bezahlen“</span><span class="zv-paylist__sub">mit PayPal</span></li>
               <li><span class="zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile zv-tile--icon"><svg aria-hidden="true" data-icon="SRV-12-rechnung" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 20.5H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h7l5 5v3.5"/><path d="M14 3.5v5h5M8.5 10h4M8.5 13.5h3"/><circle cx="17.25" cy="17.25" r="3.75"/><path d="M15.75 17.35l1.05 1.05 2.05-2.15"/></svg></span></span><span class="zv-paylist__name">Rechnung</span><span class="zv-paylist__sub">für Behörden und öffentliche Institutionen</span></li>
             </ul>
@@ -831,7 +900,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
           <section class="zv-paycol zv-paycol--raten" aria-labelledby="pb-raten">
             <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-raten"><button class="zv-paycol__toggle" type="button" aria-controls="pl-raten">In Raten bezahlen<span class="zv-paycol__chev" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></button></h3></div>
             <ul class="zv-paylist" id="pl-raten">
-              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Ratenkauf</span><span class="zv-paylist__sub">auch in 3 Raten</span></li>
+              <li data-only="DE AT"><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Ratenkauf</span><span class="zv-paylist__sub">auch in 3 Raten</span><span class="zv-paylist__off">Nur für Deutschland und Österreich</span></li>
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-paypal"></span></span><span class="zv-paylist__name">Ratenzahlung</span><span class="zv-paylist__sub">mit PayPal, ab 99&nbsp;€</span></li>
             </ul>
           </section>
@@ -888,14 +957,6 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
           <h2 class="fza-title" id="fragen-title">Häufige Fragen</h2>
           <div class="zv-faq">
             <details class="zv-faq__item" open>
-              <summary class="zv-faq__q"><h3>Welche Zahlungsarten bieten Sie an?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="5.75 8.75 12.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
-              <div class="zv-faq__a zv-faq-answer">
-                    <p>Im Onlineshop bieten wir Ihnen die gängigsten Online&#8209;Zahlungsarten an. Hierzu zählen unter anderem:</p>
-                    <ol class="zv-faq-list"><li>PayPal</li><li>Klarna</li><li>Apple Pay</li><li>Vorkasse Überweisung</li></ol>
-                    <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Als öffentlicher Träger oder staatliche Organisation können Sie nach Vereinbarung auch für den Kauf auf Rechnung mit Zahlungsziel freigeschaltet werden.</p></div></div>
-              </div>
-            </details>
-            <details class="zv-faq__item">
               <summary class="zv-faq__q"><h3>Wie lange dauert die Lieferung?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="5.75 8.75 12.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
               <div class="zv-faq__a zv-faq-answer">
                     <p>Als Anbieter für Briefkästen, Sprechanlagen, Türklingeln und Hausnummern mit Sitz in Deutschland wird Ihre Bestellung direkt nach dem Kauf bzw. der Bezahlung in unserer Produktion angefertigt.</p>
@@ -905,39 +966,30 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
               </div>
             </details>
             <details class="zv-faq__item">
+              <summary class="zv-faq__q"><h3>Kann ich einen Gutschein einlösen?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="5.75 8.75 12.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
+              <div class="zv-faq__a zv-faq-answer">
+                    <p>Ja. Ihren Gutschein- oder Rabattcode geben Sie im Warenkorb ein.</p>
+                    <p>Unsere Geschenkgutscheine gelten für alle Artikel im Onlineshop und sind ab dem Ausstellungsdatum 3&nbsp;Jahre gültig.</p>
+                    <p><a class="fza-link" href="https://metzlergmbh.de/metzler-geschenkgutschein"><svg aria-hidden="true" data-icon="NAV-07-pfeil-rechts" viewBox="4.25 5.75 15.5 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg>Zum Geschenkgutschein</a></p>
+              </div>
+            </details>
+            <details class="zv-faq__item">
               <summary class="zv-faq__q"><h3>Kann ich an eine Packstation liefern lassen?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="5.75 8.75 12.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
               <div class="zv-faq__a zv-faq-answer">
                     <p>Die Lieferung an Packstationen ist für alle paketversandfähigen Bestellungen möglich. Dies umfasst die Lieferung von:</p>
                     <ul class="zv-faq-list"><li>Sprechanlagen</li><li>Briefkästen (ausg. Standbriefkästen)</li><li>Türklingeln</li><li>Leuchten</li><li>Hausnummern</li></ul>
-                    <p>Die Lieferung an Packstationen ist nur innerhalb Deutschlands möglich.</p>
+                    <p>Die Lieferung an Packstationen ist nur innerhalb Deutschlands möglich. Hinterlegen Sie dafür folgende Angaben:</p>
+                    <ul class="zv-faq-list"><li>PostNummer = DHL Packstation Kundennummer mit „/“ hinter Ihrem Nachnamen</li><li>Das Wort „Packstation“ im Feld Straße</li><li>Die „Nummer der Packstation“ im Feld Hausnummer</li></ul>
+                    <img class="zv-faq-shot" src="https://metzlergmbh.de/faq/uploads/docs/packstat_1784210335202.png" width="651" height="601" alt="Adressfelder für die Lieferung an eine Packstation" loading="lazy">
                     <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Die Lieferung von Artikeln, welche als Sperrgut versendet werden, kann nicht an Packstationen avisiert werden. Hierzu zählen u.&nbsp;a. Mülltonnenboxen, Paketboxen, Standbriefkästen, Hochbeete und Fahrradgaragen.</p></div></div>
               </div>
             </details>
             <details class="zv-faq__item">
-              <summary class="zv-faq__q"><h3>Wie gebe ich eine Packstation als Lieferadresse an?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="5.75 8.75 12.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
+              <summary class="zv-faq__q"><h3>Kann ich einen Artikel zurückgeben?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="5.75 8.75 12.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
               <div class="zv-faq__a zv-faq-answer">
-                    <p>Folgende Informationen müssen hinterlegt werden:</p>
-                    <ul class="zv-faq-list"><li>PostNummer = DHL Packstation Kundennummer mit „/“ hinter Ihrem Nachnamen</li><li>Das Wort „Packstation“ im Feld Straße</li><li>Die „Nummer der Packstation“ im Feld Hausnummer</li></ul>
-                    <img class="zv-faq-shot" src="https://metzlergmbh.de/faq/uploads/docs/packstat_1784210335202.png" width="651" height="601" alt="Adressfelder für die Lieferung an eine Packstation" loading="lazy">
-                    <p>Der Versand erfolgt je nach Größe Ihrer Bestellung mit DHL oder per Spedition.</p>
-                    <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Sobald Ihre Bestellung unser Haus verlassen hat, erhalten Sie automatisch eine E&#8209;Mail mit den Trackinginformationen – mit einem Kundenkonto in unserem Onlineshop können Sie zudem jederzeit den aktuellen Bearbeitungsstand einsehen.</p></div></div>
-              </div>
-            </details>
-            <details class="zv-faq__item">
-              <summary class="zv-faq__q"><h3>Wie erhalte ich meine Rückerstattung?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="5.75 8.75 12.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
-              <div class="zv-faq__a zv-faq-answer">
-                    <p>Nach Erhalt Ihrer Retoure wird diese zuerst auf Vollständigkeit und Unversehrtheit geprüft. Nach Prüfung erhalten Sie die Rückerstattung über die ursprünglich gewählte Zahlungsart erstattet.</p>
-                    <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Je nach Auslastung unserer Retourenbearbeitung kann die Rückerstattung nach Erhalt bis zu 5 Werktage in Anspruch nehmen.</p></div></div>
-              </div>
-            </details>
-            <details class="zv-faq__item">
-              <summary class="zv-faq__q"><h3>Wie sende ich einen Artikel zurück?</h3><span class="zv-faq__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="5.75 8.75 12.5 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></summary>
-              <div class="zv-faq__a zv-faq-answer">
-                    <p>Wenn Sie einen gekauften Artikel bei Nichtgefallen an Metzler zurücksenden möchten, dann informieren Sie uns über unser Kontaktformular vor der Rücksendung darüber.</p>
-                    <p>Wählen Sie hierzu im Formular den Betreff Rücksendung aus.</p>
-                    <p>Wir senden Ihnen daraufhin einen Retourenbegleitschein zu.</p>
-                    <p><a class="fza-link" href="https://metzlergmbh.de/kontakt"><svg aria-hidden="true" data-icon="NAV-07-pfeil-rechts" viewBox="4.25 5.75 15.5 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg>Hier geht’s zum Kontaktformular</a></p>
-                    <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Bitte beachten Sie, dass individuelle Sonderanfertigungen nicht zurückgesendet werden können, wenn eine entsprechende Personalisierung angebracht wurde. Alle rechtlichen Informationen zur Rückgabe erhalten Sie in unserer <a class="alert__link" href="https://metzlergmbh.de/widerrufsrecht">Widerrufsbelehrung / Widerrufsrecht</a></p></div></div>
+                    <p>Ja, innerhalb eines Monats nach Erhalt der Ware können Sie Ihren Kauf ohne Angabe von Gründen widerrufen, am einfachsten mit unserem Online&#8209;Widerrufsformular. Den Betrag erstatten wir über die Zahlungsart, mit der Sie bezahlt haben.</p>
+                    <p><a class="fza-link" href="https://metzlergmbh.de/online-widerrufsformular"><svg aria-hidden="true" data-icon="NAV-07-pfeil-rechts" viewBox="4.25 5.75 15.5 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg>Zum Online&#8209;Widerrufsformular</a></p>
+                    <div class="alert alert-info alert--flat" role="status"><span class="alert__icon" aria-hidden="true"><svg aria-hidden="true" data-icon="STA-04-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8" /><path d="M12 11v5" /><circle cx="12" cy="7.9" r="0.9" fill="currentColor" stroke="none" /></svg></span><div class="alert__body"><p class="alert__title">Hinweis</p><p class="alert__text">Individuell angefertigte Artikel, zum Beispiel mit Gravur oder Personalisierung, sind vom Widerruf ausgeschlossen. Alle rechtlichen Informationen finden Sie in unserer <a class="alert__link" href="https://metzlergmbh.de/widerrufsrecht">Widerrufsbelehrung</a>.</p></div></div>
               </div>
             </details>
           </div>
@@ -979,12 +1031,18 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
     const names = [...document.querySelectorAll('.zv-country-btn')];
     const shapes = [...map.querySelectorAll('.zv-map__zones [data-code], .zv-map__marks [data-code]')];
     const dots = [...map.querySelectorAll('path.zv-dots[data-for]')];   // the visible dots of each delivery country
-    // Firmensitz label: HTML on the map, kept above the pin whenever the map resizes
-    const hqLabel = map.querySelector('.zv-pin'), hqPin = svg.querySelector('.zv-hq__pin');
+    // Labels on the map (HTML): Firmensitz above its pin, the shop countries at their map point; kept in place whenever the map resizes
+    const pins = [...map.querySelectorAll('.zv-pin')], hqPin = svg.querySelector('.zv-hq__pin');
     new ResizeObserver(() => {
-      const m = map.getBoundingClientRect(), b = hqPin.getBoundingClientRect();
-      hqLabel.style.left = b.left + b.width / 2 - m.left + 'px';
-      hqLabel.style.top = b.top - m.top + 'px';
+      const m = map.getBoundingClientRect(), ctm = svg.getScreenCTM();
+      map.classList.toggle('is-narrow', m.width < 560);   // a smaller map has no room: the shop labels would cover each other and Reutlingen
+      for (const pin of pins) {
+        let x, y;
+        if (pin.dataset.at === 'hq') { const b = hqPin.getBoundingClientRect(); x = b.left + b.width / 2; y = b.top; }
+        else ({ x, y } = new DOMPoint(+pin.dataset.x, +pin.dataset.y).matrixTransform(ctm));
+        pin.style.left = x - m.left + 'px';
+        pin.style.top = y - m.top + 'px';
+      }
     }).observe(map);
     const rowFor = (code) => (['DE', 'AT', 'GB'].includes(code) ? code : 'b');
     let active = null;
@@ -1041,6 +1099,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
     const pick = (code) => {
       rows.forEach((row) => row.classList.toggle('is-picked', !!code && row.dataset.show === rowFor(code)));
       names.forEach((n) => n.classList.toggle('is-picked', !!code && n.dataset.code === code));
+      if (code) document.dispatchEvent(new CustomEvent('zv:country', { detail: code }));   // the payment methods follow the picked country
     };
     // fingers are wide: a tap that misses every country takes the nearest one within 1.25 rem
     // (the Greek islands, the Croatian coast, Malta, Zypern)
@@ -1088,7 +1147,55 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
         pick(btn.dataset.code);
       });
     });
+    // Own shops (Lieferländer tab): hover / keyboard focus shows the country on the map; a click leaves for the shop
+    document.querySelectorAll('.zv-shop').forEach((a) => {
+      const shape = svg.querySelector(`[data-shop$="${a.hostname}"]`);   // „Schweizer Onlineshop: metzlergmbh.ch“
+      if (!shape) return;
+      const go = () => { filter(shape.dataset.code || ''); show(shape); };
+      const stop = () => { filter(''); hide(); };
+      a.addEventListener('mouseenter', go);
+      a.addEventListener('mouseleave', () => { if (document.activeElement !== a) stop(); });
+      a.addEventListener('focus', () => { const r = map.getBoundingClientRect(); if (r.bottom > 90 && r.top < innerHeight) go(); });
+      a.addEventListener('blur', stop);
+    });
     return { hide, filter };
+  })();
+
+  // Payment methods by country: the select marks what is not offered there and shows country-only methods.
+  // data-only on the plates = what the live checkout offers (read for all 28 countries on 17 Dec 2026, guest, 199 € cart):
+  // Klarna in 19 countries, eps AT, iDEAL in the EU outside DE/AT; Klarna Rechnung and Ratenkauf only DE + AT (AGB § 5).
+  // A country picked on the map or in the country list is taken over
+  (() => {
+    const sel = document.getElementById('zv-paycountry');
+    if (!sel) return;
+    const flag = document.getElementById('zv-paycountry-flag'), note = document.getElementById('zv-paycountry-note');
+    const plates = [...document.querySelectorAll('#zahlung .zv-paylist li[data-only]')];
+    const inCountry = { NL: 'in den Niederlanden', SK: 'in der Slowakei' };   // the rest without article: „in Frankreich“
+    const update = () => {
+      const code = sel.value, name = sel.selectedOptions[0].textContent;
+      flag.src = `assets/flags/${code.toLowerCase()}.svg`;
+      const extra = [];   // [„die eps-Überweisung“, „eps-Überweisung“]
+      let off = 0, noKlarna = false;
+      for (const li of plates) {
+        const here = li.dataset.only.split(' ').includes(code);
+        if (li.classList.contains('zv-pay-extra')) {
+          li.hidden = !here;
+          const n = li.querySelector('.zv-paylist__name').textContent;
+          if (here) extra.push([li.dataset.say || n, n]);
+        } else {
+          li.classList.toggle('is-off', !here);
+          if (!here) { off++; if (li.dataset.via === 'klarna') noKlarna = true; }
+        }
+      }
+      const where = inCountry[code] || `in ${name}`, Where = where[0].toUpperCase() + where.slice(1);
+      const lead = noKlarna ? `Klarna gibt es ${where.replace(/^in /, 'für ')} nicht.` : 'Rechnung und Ratenkauf über Klarna gibt es nur für Deutschland und Österreich.';
+      note.textContent = off
+        ? lead + (extra.length ? ` ${Where} zahlen Sie auch mit ${extra.map((e) => e[1]).join(' und ')}.` : '')
+        : `Für ${name} gelten alle Zahlungsarten unten${extra.length ? `, auch ${extra.map((e) => e[0]).join(' und ')}` : ''}.`;
+    };
+    sel.addEventListener('change', update);
+    document.addEventListener('zv:country', (e) => { if ([...sel.options].some((o) => o.value === e.detail)) { sel.value = e.detail; update(); } });
+    update();
   })();
 
   // Phones: each payment group folds (the first one open); tablet and desktop keep the whole table and the button is just the title
