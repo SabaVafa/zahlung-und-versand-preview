@@ -1,17 +1,16 @@
-// Country list of the Lieferländer tab, grouped as the price table and the map legend: Deutschland, Österreich and
-// Großbritannien (their own price rows) first, then the 25 „Übrige EU-Länder“ that the table's link counts.
+// Country list of the Lieferländer tab, grouped as the price table and the map legend: Deutschland, Österreich
+// (their own price rows) first, then the 25 „Übrige EU-Länder“ that the table's link counts.
 // Alphabetical inside each group, top → bottom per column; hover / focus shows the country on the map.
-// Each column is its own list: the white cards of the tab (Deutschland | Österreich | Großbritannien, then the EU
-// countries in three cards), so the cards of both rows line up.
-// Flags: flag-icons 7.2.3 (MIT, assets/flags/LICENSE-flag-icons.txt), one set for all 28 so they look identical.
+// Each column is its own list: the white cards of the tab (Deutschland | Österreich, then the EU countries in three
+// cards), so the cards of both rows line up.
+// Flags: flag-icons 7.2.3 (MIT, assets/flags/LICENSE-flag-icons.txt), one set for all 27 so they look identical.
 // Used by build-europe-map.mjs; zones = [{ code, nm, zone, time, cost, note, shop }], sorted by name. The hidden text of
 // each button repeats what the map tooltip says (time, cost, free-shipping note, own Metzler shop) for screen readers.
 
 // soft hyphens for the longest names, so a narrow column breaks them cleanly (Chrome on Windows has no German hyphenation)
-const SHY = { Großbritannien: 'Groß&shy;britannien', Griechenland: 'Griechen&shy;land', Niederlande: 'Nieder&shy;lande' };
+const SHY = { Griechenland: 'Griechen&shy;land', Niederlande: 'Nieder&shy;lande' };
 const GROUPS = [
   { zone: 'a', title: 'Deutschland, Österreich', cols: 2 },
-  { zone: 'c', title: 'Großbritannien', cols: 1 },
   { zone: 'b', title: 'Übrige EU-Länder', count: true, cols: 3 },
 ];
 

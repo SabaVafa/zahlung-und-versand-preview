@@ -9,12 +9,11 @@ import { countryList } from './country-list.mjs';
 const [dataPath, htmlPath] = process.argv.slice(2);
 if (!dataPath || !htmlPath) { console.error('Usage: node build-europe-map.mjs <countries-50m.json> <index.html>'); process.exit(1); }
 
-// ── Delivery zones (live page /zahlung-und-versand, 02.12.2026) ──
+// ── Delivery zones (live page /zahlung-und-versand, 02.12.2026; Großbritannien off the page since 18.12.2026) ──
 const DELIVERY = {
   // ISO 3166-1 numeric → [code, German name, zone, delivery time, cost, note]
   276: ['DE', 'Deutschland', 'a', '1–3 Werktage', '4,95 €', 'gratis ab 99,00 €'],
   40:  ['AT', 'Österreich', 'a', '2–4 Werktage', '4,95 €', 'gratis ab 99,00 €'],
-  826: ['GB', 'Großbritannien', 'c', '3–5 Werktage', '19,90 €'],
   56: ['BE', 'Belgien'], 100: ['BG', 'Bulgarien'], 208: ['DK', 'Dänemark'], 233: ['EE', 'Estland'], 246: ['FI', 'Finnland'],
   250: ['FR', 'Frankreich'], 300: ['GR', 'Griechenland'], 372: ['IE', 'Irland'], 380: ['IT', 'Italien'], 191: ['HR', 'Kroatien'],
   428: ['LV', 'Lettland'], 440: ['LT', 'Litauen'], 442: ['LU', 'Luxemburg'], 470: ['MT', 'Malta'], 528: ['NL', 'Niederlande'],
@@ -28,7 +27,7 @@ for (const v of Object.values(DELIVERY)) if (v.length === 2) v.push('b', '3–5 
 const NEIGHBOURS = {
   756: 'Schweiz', 578: 'Norwegen', 352: 'Island', 438: 'Liechtenstein', 20: 'Andorra', 492: 'Monaco', 674: 'San Marino',
   688: 'Serbien', 70: 'Bosnien und Herzegowina', 499: 'Montenegro', 807: 'Nordmazedonien', 8: 'Albanien', 498: 'Moldau',
-  804: 'Ukraine', 112: 'Belarus', 643: 'Russland', 792: 'Türkei',
+  804: 'Ukraine', 112: 'Belarus', 643: 'Russland', 792: 'Türkei', 826: 'Großbritannien',
 };
 const NEIGHBOUR_NAMES = { Kosovo: 'Kosovo' };
 // Metzler's own shops abroad (live /metzler-gmbh-fakten): named on hover / tap; Schweiz is not delivered from this shop
@@ -211,7 +210,7 @@ const zoneDots = grid(out.zones.filter((z) => runs.has(z.code)).map((z) => `<pat
 const [hqX, hqY] = toView(project([9.2044, 48.4914]));
 const hq = `<g class="zv-hq" transform="translate(${f(hqX)} ${f(hqY)})"><circle class="zv-hq__ring" r="30"/><circle class="zv-hq__ring" r="30"/><circle class="zv-hq__pin" r="30"/><circle class="zv-hq__core" r="11"/></g>`;
 
-const svg = `<svg class="zv-map__svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Karte der Lieferländer: Deutschland und 27 weitere Länder Europas – alle Länder auch in der Liste „Lieferländer“">
+const svg = `<svg class="zv-map__svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Karte der Lieferländer: Deutschland und 26 weitere Länder Europas – alle Länder auch in der Liste „Lieferländer“">
 <g class="zv-map__land">${out.land.join('')}</g>
 <g class="zv-map__dots">${landDots}${zoneDots}</g>
 <g class="zv-map__zones">${zonePaths.join('')}</g>
