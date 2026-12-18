@@ -187,12 +187,12 @@ html { scroll-padding-top: 7.5rem; }   /* anchors and keyboard focus land clear 
 .zv-more[aria-expanded="true"] svg { transform: rotate(180deg); }
 
 /* ── Country list (Lieferländer tab), grouped and ordered as the price table, the map legend and the payment country
-   list: Deutschland, Österreich → the 25 „Übrige EU-Länder“ the table link counts → own shops;
+   list: Deutschland, Österreich → the 25 „Übrige EU-Länder“ the table link counts;
    group titles as the table head, with the zone dot of the legend. Every group runs on the same columns, alphabetical,
    top → bottom per column; hover / focus shows the country on the map. Built like the other tabs: one Paper panel
    without outline, the titles on it, each column a white card lifted by the card shadow; the cards of all rows
    line up (Deutschland | Österreich over the first two EU columns). Phones: one card per group ── */
-.zv-cgroups { --cols: 2; --gap: 0.5rem; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 1rem var(--gap); margin: 0 1.5rem 1rem; padding: 0.75rem; border-radius: var(--radius-lg); background: var(--color-paper); }
+.zv-cgroups { --cols: 2; --gap: 0.5rem; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 1rem var(--gap); margin: 0 1.5rem; padding: 0.75rem; border-radius: var(--radius-lg); background: var(--color-paper); }
 .zv-cgroup { min-width: 0; display: flex; flex-direction: column; }
 .zv-cgroup--a { grid-column: span 2; }
 .zv-cgroup--b { grid-column: 1 / -1; }
@@ -205,9 +205,10 @@ html { scroll-padding-top: 7.5rem; }   /* anchors and keyboard focus land clear 
 .zv-country-btn { display: flex; align-items: center; gap: 0.625rem; width: 100%; min-height: 2.5rem; padding: 0.375rem 0.5rem; border: 0; border-radius: var(--radius); background: none; font: 400 1rem/1.35 var(--font-family); color: var(--color-graphite-800); text-align: left; cursor: pointer; transition: background var(--zv-t-fast), color var(--zv-t-fast); }
 .zv-country-btn:hover, .zv-country-btn:focus-visible, .zv-country-btn.is-hl, .zv-country-btn.is-picked { outline: none; background: var(--color-teal-50); color: var(--color-teal); }
 .zv-list-flag { flex: none; display: block; width: 1.5rem; height: 1.125rem; border-radius: var(--radius-sm); outline: 0.0625rem solid var(--color-graphite-200); outline-offset: -0.0625rem; }
-/* Frankreich, Schweiz, Italien and Luxemburg have their own Metzler shop: one white card under the countries, rows as the
-   country buttons (flag, country, domain); external links get the kit arrow turned up-right, as on Warum Metzler */
-.zv-cgroup--shops { grid-column: 1 / -1; }
+/* Frankreich, Schweiz, Italien and Luxemburg have their own Metzler shop: under all three tabs, a Paper panel on the
+   inset of the tab panels, 1.25 rem under them (= tab bar → panel); one white card inside, rows as the country buttons
+   (flag, country, domain); external links get the kit arrow turned up-right, as on Warum Metzler */
+.zv-shopband { --gap: 0.5rem; margin: 1.25rem 1.5rem 1rem; padding: 0.75rem; border-radius: var(--radius-lg); background: var(--color-paper); }
 .zv-shops { list-style: none; margin: 0; padding: 0.25rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--gap); border-radius: var(--radius); background: var(--color-white); box-shadow: var(--shadow-card); }
 .zv-shop { display: flex; align-items: center; gap: 0.625rem; min-height: 2.5rem; padding: 0.375rem 0.5rem; border-radius: var(--radius); color: var(--color-digital-black); text-decoration: none; }
 .zv-shop:hover, .zv-shop:focus-visible { outline: none; background: var(--color-teal-50); color: var(--color-teal); }
@@ -243,6 +244,9 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-pin--shop { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0 0.375rem 0 0.25rem; translate: -50% -50%; }
 .zv-pin--shop img { display: block; width: 0.875rem; height: 0.65625rem; border-radius: 0.0625rem; outline: 0.0625rem solid var(--color-graphite-200); outline-offset: -0.0625rem; }
 .zv-pin--w { translate: -100% -50%; }
+/* „Reutlingen“ starts just left of its disc and runs east over Germany: centred above it, it covered Luxembourg and most of
+   Belgium (a small map puts it west of the disc instead, script: .zv-pin--w) */
+.zv-pin[data-at="hq"]:not(.zv-pin--w) { translate: -1.25rem calc(-100% - 0.375rem); }
 .zv-map.is-narrow .zv-pin--shop { display: none; }
 /* Firmensitz Reutlingen (Warum-Metzler marker): white disc, teal ring and core, a slow pulse */
 .zv-hq { color: var(--color-teal); pointer-events: none; }
@@ -264,7 +268,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-map.is-filtering path.zv-dots.is-shown { stroke-width: 0.72; }
 
 /* Map tooltip = kit Tooltip (light, top, multiline), placed at the country */
-.zv-tip { top: var(--y, 0); bottom: auto; left: var(--x, 0); transform: translate(-50%, calc(-100% - 0.625rem)) !important; display: grid; gap: 0.125rem; font-size: 0.875rem; max-width: min(15rem, calc(100% - 0.5rem)); }   /* never wider than a narrow map (< 320 px) */
+.zv-tip { z-index: 3; top: var(--y, 0); bottom: auto; left: var(--x, 0); transform: translate(-50%, calc(-100% - 0.625rem)) !important; display: grid; gap: 0.125rem; font-size: 0.875rem; max-width: min(15rem, calc(100% - 0.5rem)); }   /* never wider than a narrow map (< 320 px); over the legend where it floats on the map */
 .zv-tip.tooltip-bottom { transform: translate(-50%, 0.625rem) !important; }   /* no room above the country: the bubble opens below it */
 .zv-tip { transition: opacity var(--zv-t-fast) var(--zv-ease), display var(--zv-t-fast) allow-discrete; }   /* it follows the pointer: flips and moves at once, no slide; only appearing and going fade */
 @starting-style { .zv-tip:not([hidden]) { opacity: 0; } }
@@ -529,10 +533,16 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 @container zv (max-width: 14.9375rem) { .zv-paylist .zv-paylist__logos { flex-wrap: wrap; } }
 @container zv (min-width: calc(64rem - 15px)) {
 }
+/* from 768 px the legend floats on the map's top-left corner (North Sea, Norway, Great Britain: no delivery there, at every
+   width) and the map takes the whole panel: its box comes from CSS (the frame's aspect ratio, 24–34 rem tall as the panel
+   was beside the legend; ≥ 1200 px the panel beside the data), the svg fills it and the script fits the view (--zv-fit):
+   the delivery countries as large as the padding box allows (1.5 rem at the sides: clear of the edge fades), centred,
+   0.75 rem clear of the legend */
 @container zv (min-width: calc(48rem - 15px)) {
-  .zv-ship__map { flex-direction: row; align-items: center; gap: 0; padding: 0; }
-  .zv-map { min-width: 0; align-self: stretch; }
-  .zv-legend { flex: none; align-self: flex-start; margin: 1.5rem 1.5rem 1.5rem 0; }   /* top-right corner of the map */
+  .zv-ship__map { gap: 0; padding: 0; }
+  .zv-map { --zv-fit: 1; aspect-ratio: 1000 / 994; max-height: clamp(24rem, 100cqi - 24rem, 34rem); padding: 1rem 1.5rem; }
+  .zv-map__svg { position: absolute; inset: 0; height: 100%; max-height: none; }
+  .zv-legend { position: absolute; top: 1.5rem; left: 1.5rem; margin: 0; }
 }
 @container zv (max-width: calc(74.9375rem - 15px)) {
   .zv-panels > .seg-tabs__panel.is-off { display: none; }
@@ -542,7 +552,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 @container zv (min-width: calc(75rem - 15px)) {
   /* the tabs share one height here: the grouped list stays within the price table and its note (32 px rows), so the table rows never stretch */
   .zv-country-btn { min-height: 2rem; padding-top: 0.25rem; padding-bottom: 0.25rem; }
-  .zv-cgroups { flex: 1 1 auto; grid-template-rows: auto 1fr; margin-bottom: 0; }   /* the panel and the EU cards reach down to the map's foot line (as the price table) */
+  .zv-cgroups { flex: 1 1 auto; grid-template-rows: auto 1fr; }   /* the panel and the EU cards reach down to the shops (as the price table) */
+  .zv-shopband { margin-bottom: 0; }   /* its foot on the map's foot line */
   /* … and the EU countries spread evenly over the card height, on the same lines in all three cards */
   .zv-cgroup--b .zv-countries { display: grid; grid-template-rows: repeat(var(--rows), minmax(0, 1fr)); }
   .zv-cgroup--b .zv-country-btn { height: 100%; }
@@ -551,13 +562,13 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-ship { --zv-col1: 13.5rem; --zv-col3: 10.5rem; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "data map"; }   /* --zv-col1: title cell = country column; --zv-col3: price column */
   .zv-ship__data { padding-top: 1.5rem; padding-bottom: 1.5rem; }   /* 1.5 rem above the tabs and under the table */
   .zv-ship__map { margin: 1.5rem 1.5rem 1.5rem 0; border-radius: var(--radius-lg); }   /* the right column on the card inset: top with the tabs, foot with the table */
+  .zv-map { aspect-ratio: auto; max-height: none; }   /* a tall, narrow panel: the map fills it, its height set by the data column */
   .zv-ship__data .zv-table tbody th { width: var(--zv-col1); }
   .zv-ship__data .zv-table thead th:first-child { width: var(--zv-col1); }
   .zv-ship__data .zv-table .zv-num { width: var(--zv-col3); }
   /* the tabs stand over the table columns: each column edge falls in the middle of the gap between two tabs
      (tab track and plates start on the same inset: bar padding 0.5 rem + half the 0.5 rem gap = the panel's 0.75 rem) */
   .zv-tabs .seg-tabs__bar { display: grid; grid-template-columns: var(--zv-col1) minmax(0, 1fr) var(--zv-col3); }
-  .zv-map__svg { position: absolute; inset: 0; height: 100%; max-height: none; }
 }
 /* 1200–1240 px: the narrowest data column beside the map — the time column gives up 1 rem so the price table fits its
    panel, and the country buttons tighten so every name stays on one line in its card */
@@ -569,7 +580,10 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .breadcrumb-bar { padding-bottom: 1.25rem; }
   .zv-stack { gap: 1.75rem; }
   .zv-block__head { column-gap: 1rem; padding: 1rem 1.25rem; }   /* the brands stay beside the title */
-  .zv-ship__map { margin: 1.25rem 1.25rem 0; padding: 0 0 1rem; }
+  /* phones: the map 0.5 rem in from each side and the edge fades 0.75 rem, so Portugal's and Cyprus's outer dots are never washed out */
+  .zv-ship__map { margin: 1.25rem 1.25rem 0; padding: 0.75rem 0 1rem; }
+  .zv-ship__map::before, .zv-ship__map::after { width: 0.75rem; }
+  .zv-map__svg { width: calc(100% - 1rem); margin-inline: auto; }
   .zv-block__head .zv-block__label { display: none; }   /* phones: the carrier tiles beside „Versand“ speak for themselves; the group keeps its name for screen readers */
   /* phones: the carriers beside „Versand“ at the size of the payment logos under „Zahlungsarten“ (eight in a row of the
      same header width, the same gap), so both card heads show their brands alike */
@@ -580,7 +594,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-tabs .seg-tabs__tab { padding: 0.75rem 0.5rem; }
   .zv-l-long { display: none; }
   .zv-l-short { display: inline; }
-  .zv-panel-note { margin: 0 1.25rem 0.875rem; }
+  .zv-panel-note { margin-inline: 1.25rem; }
   .zv-freight { margin: 0 1.25rem; padding: 0.5rem; }   /* = the price table and the country list on phones */
   .zv-freight__item { padding: 0.875rem 1rem; }
   .zv-table-scroll { margin: 0 1.25rem; padding: 0 0.5rem 0.25rem; }   /* = the Sperrgut panel's inset */
@@ -601,7 +615,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-country { align-items: flex-start; }
   .zv-flag { margin-top: 0.125rem; }
   .zv-legend { margin: 0 1rem; }
-  .zv-cgroups { margin: 0 1.25rem 1rem; padding: 0.5rem; }   /* = the price table panel on phones */
+  .zv-cgroups, .zv-shopband { margin-inline: 1.25rem; padding: 0.5rem; }   /* = the price table panel on phones */
   .zv-country-btn { font-size: 0.875rem; }
   .zv-paycols { margin: 1.25rem 1.25rem 1.5rem; }
   .zv-paycountry { margin: 1.25rem 1.25rem 0; }
@@ -625,13 +639,13 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 @container zv (max-width: 22.5rem) {
   .zv-country { flex-direction: column; gap: 0.5rem; }
   .zv-flag { margin-top: 0; }
-  .zv-ship__map { margin: 1rem 1rem 0; padding: 0 0 0.75rem; }
+  .zv-ship__map { margin: 1rem 1rem 0; padding: 0.75rem 0; }
   .zv-legend { margin: 0 0.75rem; }
   .zv-tabs .seg-tabs__bar { margin: 0 1rem; }
   .zv-tabs .seg-tabs__tab { min-height: 2.75rem; padding: 0.625rem 0.375rem; font-size: 0.875rem; }
   .fza-support { padding: 1.25rem 1rem; }
   .fza-support .fza-cta { white-space: normal; }
-  .zv-panel-note { margin: 0 1rem 0.875rem; }
+  .zv-panel-note { margin-inline: 1rem; }
   .zv-freight { margin: 0 1rem; padding: 0.375rem; }   /* = the country list */
   .zv-freight__item { padding: 0.75rem 0.625rem; }
   .zv-table-scroll { margin: 0 1rem; padding: 0 0.25rem 0.25rem; }
@@ -640,7 +654,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-table .zv-num { padding-left: 0.25rem; }
   .zv-table tr > :first-child { padding-left: 0.625rem; }
   .zv-table tr > :last-child { padding-right: 0.625rem; }
-  .zv-cgroups { --gap: 0.25rem; margin: 0 1rem 1rem; padding: 0.375rem; }
+  .zv-cgroups, .zv-shopband { --gap: 0.25rem; margin-inline: 1rem; padding: 0.375rem; }
   .zv-cgroup--a .zv-ccols { grid-template-columns: minmax(0, 1fr); }   /* „Deutschland“ needs more than half the card: the two one under the other */
   .zv-country-btn { gap: 0.5rem; padding: 0.375rem; hyphens: auto; }
   .zv-block__title, .zv-country__name { hyphens: auto; }
@@ -662,11 +676,11 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-tabs .seg-tabs__bar { margin: 0 0.5rem; padding: 0.25rem; gap: 0.25rem; }
   .zv-tabs .seg-tabs__tab { padding-inline: 0.25rem; }
   .zv-table thead th { white-space: normal; }   /* „Land · Lieferzeit“ may wrap: the label no longer sets the column width */
-  .zv-panel-note { margin: 0 0.5rem 0.875rem; }
+  .zv-panel-note { margin-inline: 0.5rem; }
   .zv-freight { margin: 0 0.5rem; padding: 0.375rem; }
   .zv-table-scroll { margin: 0 0.5rem; padding: 0 0.125rem 0.25rem; }
   .zv-m-free svg { display: none; }   /* the ✓ gives way, „Gratis ab“ stays */
-  .zv-cgroups { margin: 0 0.5rem 1rem; }
+  .zv-cgroups, .zv-shopband { margin-inline: 0.5rem; }
   .zv-country-btn { gap: 0.375rem; padding-inline: 0.25rem; font-size: 0.875rem; }   /* 280 px: „Tschechien“ stays inside its half of the list */
   .zv-country-btn .zv-list-flag { width: 1.25rem; height: 0.9375rem; }
   .zv-paycols { margin: 1rem 0.5rem 1.25rem; }
@@ -677,7 +691,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 /* touch screens of every width (tablets in landscape, touch laptops): country buttons at least 44 px tall (WCAG 2.5.5) */
 @media (pointer: coarse) { .zv-country-btn { min-height: 2.75rem; } }
 /* phones in landscape: the map at most 70 % of the screen height, so the prices follow within a scroll */
-@media (orientation: landscape) and (max-height: 30rem) and (max-width: 74.9375rem) { .zv-map__svg { max-height: 70vh; } }
+@media (orientation: landscape) and (max-height: 30rem) and (max-width: 74.9375rem) { .zv-map__svg, .zv-map { max-height: 70vh; } }
 /* Keyboard focus (WCAG 2.4.7): a 2 px teal ring, only when someone moves with the keyboard (:focus-visible) — never
    on a click or a tap, so mouse and touch see the page as before. Buttons, links and tabs: the ring just outside;
    rows that fill their box (FAQ questions, payment groups, country and shop rows): just inside, clear of the
@@ -739,9 +753,9 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
 <!-- europe-map:end -->
               <div class="zv-map__pins" aria-hidden="true">
                 <span class="zv-pin" data-at="hq">Reutlingen</span>
-                <span class="zv-pin zv-pin--shop zv-pin--w" data-x="342" data-y="604"><img src="assets/flags/lu.svg" width="24" height="18" alt="">LU</span>
+                <span class="zv-pin zv-pin--shop zv-pin--w" data-x="334" data-y="606"><img src="assets/flags/lu.svg" width="24" height="18" alt="">LU</span>
                 <span class="zv-pin zv-pin--shop" data-x="285" data-y="675"><img src="assets/flags/fr.svg" width="24" height="18" alt="">FR</span>
-                <span class="zv-pin zv-pin--shop" data-x="398" data-y="686"><img src="assets/flags/ch.svg" width="24" height="18" alt="">CH</span>
+                <span class="zv-pin zv-pin--shop" data-x="432" data-y="716"><img src="assets/flags/ch.svg" width="24" height="18" alt="">CH</span>
                 <span class="zv-pin zv-pin--shop" data-x="488" data-y="772"><img src="assets/flags/it.svg" width="24" height="18" alt="">IT</span>
               </div>
               <div class="tooltip tooltip-light tooltip-top tooltip-multiline is-open zv-tip" aria-hidden="true" hidden>
@@ -875,18 +889,18 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
 </div>
 </div>
 <!-- country-list:end -->
-                  <div class="zv-cgroup zv-cgroup--shops">
-                    <h3 class="zv-cgroup__title" id="zv-shops-title">Eigene Onlineshops</h3>
-                    <ul class="zv-shops" aria-labelledby="zv-shops-title">
-                      <li><a class="zv-shop" href="https://metzler.fr/"><img class="zv-list-flag" src="assets/flags/fr.svg" width="24" height="18" alt=""><span class="zv-shop__txt"><span class="zv-shop__cc">Frankreich</span><span class="zv-shop__name">metzler.fr</span></span><svg class="zv-shop__ext" aria-hidden="true" data-icon="NAV-07-pfeil-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg><span class="sr-only"> (externe Website)</span></a></li>
-                      <li><a class="zv-shop" href="https://metzlergmbh.ch/"><img class="zv-list-flag" src="assets/flags/ch.svg" width="24" height="18" alt=""><span class="zv-shop__txt"><span class="zv-shop__cc">Schweiz</span><span class="zv-shop__name">metzlergmbh.ch</span></span><svg class="zv-shop__ext" aria-hidden="true" data-icon="NAV-07-pfeil-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg><span class="sr-only"> (externe Website)</span></a></li>
-                      <li><a class="zv-shop" href="https://metzler.it/"><img class="zv-list-flag" src="assets/flags/it.svg" width="24" height="18" alt=""><span class="zv-shop__txt"><span class="zv-shop__cc">Italien</span><span class="zv-shop__name">metzler.it</span></span><svg class="zv-shop__ext" aria-hidden="true" data-icon="NAV-07-pfeil-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg><span class="sr-only"> (externe Website)</span></a></li>
-                      <li><a class="zv-shop" href="https://metzlergmbh.lu/"><img class="zv-list-flag" src="assets/flags/lu.svg" width="24" height="18" alt=""><span class="zv-shop__txt"><span class="zv-shop__cc">Luxemburg</span><span class="zv-shop__name">metzlergmbh.lu</span></span><svg class="zv-shop__ext" aria-hidden="true" data-icon="NAV-07-pfeil-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg><span class="sr-only"> (externe Website)</span></a></li>
-                    </ul>
-                  </div>
                 </div>
               </div>
               </div>
+            </div>
+            <div class="zv-shopband">
+              <p class="zv-cgroup__title" id="zv-shops-title">Eigene Onlineshops</p>
+              <ul class="zv-shops" aria-labelledby="zv-shops-title">
+                <li><a class="zv-shop" href="https://metzler.fr/"><img class="zv-list-flag" src="assets/flags/fr.svg" width="24" height="18" alt=""><span class="zv-shop__txt"><span class="zv-shop__cc">Frankreich</span><span class="zv-shop__name">metzler.fr</span></span><svg class="zv-shop__ext" aria-hidden="true" data-icon="NAV-07-pfeil-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg><span class="sr-only"> (externe Website)</span></a></li>
+                <li><a class="zv-shop" href="https://metzlergmbh.ch/"><img class="zv-list-flag" src="assets/flags/ch.svg" width="24" height="18" alt=""><span class="zv-shop__txt"><span class="zv-shop__cc">Schweiz</span><span class="zv-shop__name">metzlergmbh.ch</span></span><svg class="zv-shop__ext" aria-hidden="true" data-icon="NAV-07-pfeil-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg><span class="sr-only"> (externe Website)</span></a></li>
+                <li><a class="zv-shop" href="https://metzler.it/"><img class="zv-list-flag" src="assets/flags/it.svg" width="24" height="18" alt=""><span class="zv-shop__txt"><span class="zv-shop__cc">Italien</span><span class="zv-shop__name">metzler.it</span></span><svg class="zv-shop__ext" aria-hidden="true" data-icon="NAV-07-pfeil-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg><span class="sr-only"> (externe Website)</span></a></li>
+                <li><a class="zv-shop" href="https://metzlergmbh.lu/"><img class="zv-list-flag" src="assets/flags/lu.svg" width="24" height="18" alt=""><span class="zv-shop__txt"><span class="zv-shop__cc">Luxemburg</span><span class="zv-shop__name">metzlergmbh.lu</span></span><svg class="zv-shop__ext" aria-hidden="true" data-icon="NAV-07-pfeil-rechts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg><span class="sr-only"> (externe Website)</span></a></li>
+              </ul>
             </div>
           </div>
         </div>
@@ -1137,10 +1151,47 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
     const shapes = [...map.querySelectorAll('.zv-map__zones [data-code], .zv-map__marks [data-code]')];
     const dots = [...map.querySelectorAll('path.zv-dots[data-for]')];   // the visible dots of each delivery country
     // Labels on the map (HTML): Firmensitz above its pin, the shop countries at their map point; kept in place whenever the map resizes
-    const pins = [...map.querySelectorAll('.zv-pin')], hqPin = svg.querySelector('.zv-hq__pin');
-    new ResizeObserver(() => {
-      const m = map.getBoundingClientRect(), ctm = svg.getScreenCTM();
+    const pins = [...map.querySelectorAll('.zv-pin')], hqPin = svg.querySelector('.zv-hq__pin'), legend = document.querySelector('.zv-legend');
+    // The view (≥ 768 px, CSS sets --zv-fit): the delivery countries as large as the map's padding box allows, as near its
+    // centre as the legend floating on the map lets them (0.75 rem clear of it); the land runs on to the edges. Phones keep the drawn frame.
+    const frame = svg.getAttribute('viewBox');
+    const area = (() => {   // the delivery dots as rows of grid cells, viewBox units: [top, bottom, left, right] per row
+      const g = dots[0].parentNode.transform.baseVal.consolidate().matrix, S = g.a, rows = new Map();
+      for (const p of dots) for (const [, i, j, n] of p.getAttribute('d').matchAll(/M(-?\d+) (-?\d+)h(\d+)/g)) {
+        const r = rows.get(+j) || [Infinity, -Infinity];
+        rows.set(+j, [Math.min(r[0], +i), Math.max(r[1], +i + +n)]);
+      }
+      return [...rows].map(([j, [i0, i1]]) => [S * j + g.f - S / 2, S * j + g.f + S / 2, S * i0 + g.e, S * i1 + g.e]);
+    })();
+    const [X0, Y0, X1, Y1] = area.reduce((b, r) => [Math.min(b[0], r[2]), Math.min(b[1], r[0]), Math.max(b[2], r[3]), Math.max(b[3], r[1])], [Infinity, Infinity, -Infinity, -Infinity]);
+    const fit = () => {
+      const cs = getComputedStyle(map), W = map.clientWidth, H = map.clientHeight;
+      if (cs.getPropertyValue('--zv-fit').trim() !== '1') { if (svg.getAttribute('viewBox') !== frame) svg.setAttribute('viewBox', frame); return; }
+      if (!W || !H) return;
+      const [pl, pr, pt, pb] = ['Left', 'Right', 'Top', 'Bottom'].map((k) => parseFloat(cs['padding' + k]));
+      const m = map.getBoundingClientRect(), lg = legend.getBoundingClientRect(), gap = 0.75 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const floats = getComputedStyle(legend).position === 'absolute', west = lg.left + lg.width / 2 < m.left + W / 2;
+      const lx = west ? lg.right - m.left + gap : lg.left - m.left - gap, ly = lg.bottom - m.top + gap;
+      let best = null;
+      // largest scale first, then a little smaller (2 % steps) until a centred-enough place clear of the legend exists
+      for (let s = Math.min((W - pl - pr) / (X1 - X0), (H - pt - pb) / (Y1 - Y0)), k = 0; !best && k < 30; s *= 0.98, k++) {
+        const xa = pl - X0 * s, xb = W - pr - X1 * s, ya = pt - Y0 * s, yb = H - pb - Y1 * s;   // offsets that keep the area in the padding box …
+        const xc = (W - (X0 + X1) * s) / 2, yc = (H - (Y0 + Y1) * s) / 2;                    // … and the one that centres it
+        for (let oy = ya; oy <= yb + 0.5; oy += Math.max(1, (yb - ya) / 200)) {
+          let lo = xa, hi = xb;   // rows that reach up beside the legend stay clear of it
+          if (floats) for (const [t, , l, r] of area) if (t * s + oy < ly) { if (west) lo = Math.max(lo, lx - l * s); else hi = Math.min(hi, lx - r * s); }
+          if (lo > hi) continue;
+          const y = Math.min(oy, yb), x = Math.min(Math.max(xc, lo), hi), d = Math.hypot(x - xc, y - yc);
+          if (!best || d < best.d) best = { d, s, x, y };
+        }
+      }
+      if (best) svg.setAttribute('viewBox', [-best.x / best.s, -best.y / best.s, W / best.s, H / best.s].map((v) => v.toFixed(2)).join(' '));
+    };
+    const ro = new ResizeObserver(() => {
+      fit();
+      const m = map.getBoundingClientRect(), ctm = svg.getScreenCTM(), hqLabel = pins.find((p) => p.dataset.at === 'hq');
       map.classList.remove('is-narrow');
+      hqLabel.classList.remove('zv-pin--w');
       for (const pin of pins) {
         let x, y;
         if (pin.dataset.at === 'hq') { const b = hqPin.getBoundingClientRect(); x = b.left + b.width / 2; y = b.top; }
@@ -1149,10 +1200,25 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
         pin.style.top = y - m.top + 'px';
       }
       // a map drawn small (narrow, or short on a phone in landscape) has no room for the shop labels: when any label would
-      // touch another or Reutlingen (0.25rem apart at least), they all go — the country list names the shops
-      const boxes = pins.map((p) => p.getBoundingClientRect()).filter((b) => b.width);
-      map.classList.toggle('is-narrow', boxes.some((a, i) => boxes.some((b, j) => j > i && a.left < b.right + 4 && b.left < a.right + 4 && a.top < b.bottom + 4 && b.top < a.bottom + 4)));
-    }).observe(map);
+      // touch another label or the Reutlingen disc (0.25rem apart at least), they all go — the country list names the shops
+      const d = hqPin.getBoundingClientRect(), hx = d.left + d.width / 2, hy = d.top + d.height / 2, hr = d.width / 2 + 1.5 * ctm.a + 4;   // + half the ring stroke
+      const boxes = pins.map((p) => p.getBoundingClientRect());
+      const near = (a, b) => a.left < b.right + 4 && b.left < a.right + 4 && a.top < b.bottom + 4 && b.top < a.bottom + 4;
+      const onDisc = (b) => Math.hypot(Math.max(b.left - hx, 0, hx - b.right), Math.max(b.top - hy, 0, hy - b.bottom)) < hr;
+      const narrow = boxes.some((a, i) => a.width && (boxes.some((b, j) => j > i && b.width && near(a, b)) || (pins[i].dataset.at !== 'hq' && onDisc(a))));
+      map.classList.toggle('is-narrow', narrow);
+      // a small map: „Reutlingen“ beside its disc to the west (Benelux), so it no longer covers the dark Deutschland/Österreich dots
+      if (narrow) {
+        const { left, top } = hqLabel.style;
+        hqLabel.classList.add('zv-pin--w');
+        hqLabel.style.left = d.left - m.left - 0.375 * parseFloat(getComputedStyle(document.documentElement).fontSize) + 'px';
+        hqLabel.style.top = hy - m.top + 'px';
+        // no room to the west (very large text on a tiny map): above the disc, as on a large map
+        if (hqLabel.getBoundingClientRect().left < m.left) { hqLabel.classList.remove('zv-pin--w'); Object.assign(hqLabel.style, { left, top }); }
+      }
+    });
+    ro.observe(map);
+    ro.observe(legend);   // the legend's size (text size, font swap) moves the free corner
     const rowFor = (code) => (['DE', 'AT'].includes(code) ? code : 'b');
     let active = null;
 
@@ -1260,7 +1326,7 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
         pick(btn.dataset.code);
       });
     });
-    // Own shops (Lieferländer tab): hover / keyboard focus shows the country on the map; a click leaves for the shop
+    // Own shops (under the tabs): hover / keyboard focus shows the country on the map; a click leaves for the shop
     document.querySelectorAll('.zv-shop').forEach((a) => {
       const shape = svg.querySelector(`[data-shop$="${a.hostname}"]`);   // „Schweizer Onlineshop: metzlergmbh.ch“
       if (!shape) return;
