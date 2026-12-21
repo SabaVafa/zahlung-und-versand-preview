@@ -460,15 +460,13 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 @container zv (max-width: calc(47.9375rem - 15px)) { .fza-phone .fza-phone-number--mail { font-size: 1.25rem; } }
 .fza-phone-number:hover { text-decoration: underline; }
 /* Answers from the live FAQ: paragraphs, lists, screenshots and the kit info alert („Hinweis“) inside the kit answer block */
-/* FAQ exactly as on the live Warum-Metzler page (.wm-faq): native disclosure, the first answer open, each item opens on
-   its own; question 18 px with the kit chevron cropped to its drawing (1.25 × 0.375 rem) on the right; the open item is
-   lightly tinted, gets a 3 px teal bar on its left edge and a teal question and chevron (the chevron keeps pointing
-   down); hover tints the whole item and turns question and chevron teal; keyboard focus = the hover look (kit v2.35) */
+/* FAQ as on the live Warum-Metzler page (.wm-faq): native disclosure, the first answer open, one answer at a time;
+   question 18 px with the kit chevron cropped to its drawing (1.25 × 0.375 rem) on the right; the open item is lightly
+   tinted with a teal question and chevron (the chevron keeps pointing down) — no bar on its edge (kit v2.97: no accent
+   stripes, no exceptions); hover tints the whole item and turns question and chevron teal; keyboard focus = the hover look */
 .zv-faq { margin-top: 1.5rem; border-top: 0.0625rem solid var(--color-graphite-300); }
 .zv-faq__item { position: relative; border-bottom: 0.0625rem solid var(--color-graphite-300); transition: background-color var(--zv-t-fast) ease; }
 .zv-faq__item[open]:not(.is-closing) { background: color-mix(in srgb, var(--color-teal) 3%, transparent); }
-.zv-faq__item::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 0.1875rem; background: var(--color-teal); scale: 1 0; transform-origin: top; transition: scale var(--zv-t) var(--zv-ease); }
-.zv-faq__item[open]:not(.is-closing)::before { scale: 1; }
 .zv-faq__q { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.375rem 1.25rem; cursor: pointer; list-style: none; }
 .zv-faq__q::-webkit-details-marker { display: none; }
 .zv-faq__q h3 { margin: 0; font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.0125rem; color: var(--color-digital-black); text-wrap: balance; transition: color var(--zv-t-fast) ease; }
