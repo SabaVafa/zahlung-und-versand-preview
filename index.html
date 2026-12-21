@@ -508,11 +508,22 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
    and shows its filled left part (the rows end at 58 % of the width; at most the empty right 37 % is cut) */
 .zv-faq__a { container-type: inline-size; }
 .zv-faq-shot--wide { width: 100%; min-height: min(calc(100cqi / 2.887), 7.09rem); object-fit: cover; object-position: left center; }
+/* Alerts „Hauch“ (kit v3.06, copied from the kit's Alerts README; this page's kit runtime is v2.96): only a hint of the
+   status colour — background 2.5 %, frame 18 %, icon box 8 % — and title, text and links in Digital Black */
+.alert {
+  --a-icon: var(--a);
+  --a-bg: color-mix(in srgb, var(--a) 2.5%, var(--color-white));
+  --a-line: color-mix(in srgb, var(--a) 18%, var(--color-white));
+  --a-chip: color-mix(in srgb, var(--a) 8%, var(--color-white));
+}
+.alert, .alert-success, .alert-danger, .alert-warning, .alert-info { --a-title: var(--color-digital-black); }
+.alert-warning { --a-icon: color-mix(in srgb, var(--status-warning) 80%, black); }   /* icon ≥ 3 : 1 */
+.alert__icon { color: var(--a-icon); }
+.alert .alert__title { color: var(--a-title); }   /* .alert in front: wins over the FAQ's own text colour (.zv-faq__a p) */
+.alert .alert__text { color: var(--color-digital-black); }
 .zv-faq-answer .alert { justify-self: stretch; align-items: flex-start; margin: 0.25rem 0 0; }   /* long notes: the icon box on the first line … */
 .zv-faq-answer .alert:not(:last-child) { margin-bottom: 0.25rem; }   /* a note inside an answer (as on the live FAQ): the same air below as above */
-.zv-faq-answer .alert__body { padding-top: 0.5625rem; }
-.zv-faq-answer .alert__link { color: var(--color-teal); }   /* the page's link colour; the kit blue reached only 4.4 : 1 on the FAQ grey (WCAG 1.4.3) */
-.zv-faq-answer .alert__link:hover, .zv-faq-answer .alert__link:focus-visible { color: var(--color-teal-600); }   /* … its centre on the centre of „Hinweis“ (2.5rem box, 1.35 line) */
+.zv-faq-answer .alert__body { padding-top: 0.5625rem; }   /* … its centre on the centre of „Hinweis“ (2.5rem box, 1.35 line) */
 /* phones: icon box and „Hinweis“ on one line, the note below across the whole box — no 3.25 rem indent on every line */
 @container zv (max-width: calc(47.9375rem - 15px)) {
   .zv-faq-answer .alert { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.625rem 0.75rem; }
@@ -1135,20 +1146,40 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
     setTimeout(() => { if (!--holds) document.body.style.overflowAnchor = ''; }, ms);
   };
 
-  // FAQ: the answers open and close smoothly — still the native <details> (keyboard, find in page, no script)
-  document.querySelectorAll('.zv-faq__item').forEach((item) => {
-    const answer = item.querySelector('.zv-faq__a');
-    item.querySelector('.zv-faq__q').addEventListener('click', (e) => {
+  // FAQ: the answers open and close smoothly — still the native <details> (keyboard, find in page, no script).
+  // One answer at a time: opening a question closes the one that was open, with the same motion; while an answer above
+  // it folds away, the tapped question stays where it is on screen
+  const faqItems = [...document.querySelectorAll('.zv-faq__item')];
+  const closeFaq = (item) => {
+    if (!item.open || item.classList.contains('is-closing')) return;
+    item.classList.add('is-closing');   // the open look (tint, bar, teal question) goes at once
+    slide(item.querySelector('.zv-faq__a'), false, () => { item.open = false; item.classList.remove('is-closing'); });
+  };
+  const keepInPlace = (el, ms = 420) => {   // the page follows a row that would move up because a block above it shrinks
+    const top = el.getBoundingClientRect().top, end = performance.now() + ms;
+    const step = () => {
+      const d = el.getBoundingClientRect().top - top;
+      if (d) scrollBy(0, d);
+      if (performance.now() < end) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  faqItems.forEach((item) => {
+    const question = item.querySelector('.zv-faq__q');
+    question.addEventListener('click', (e) => {
       e.preventDefault();
       holdScroll();
-      if (item.open && !item.classList.contains('is-closing')) {
-        item.classList.add('is-closing');   // the open look (tint, bar, teal question) goes at once
-        slide(answer, false, () => { item.open = false; item.classList.remove('is-closing'); });
-      } else {
-        item.classList.remove('is-closing');
-        item.open = true;
-        slide(answer, true);
-      }
+      if (item.open && !item.classList.contains('is-closing')) return closeFaq(item);
+      const openAbove = faqItems.some((o) => o !== item && o.open && !o.classList.contains('is-closing') && (o.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING));
+      if (openAbove) keepInPlace(question);   // before the close: with „Bewegung reduzieren“ the answer above goes at once
+      faqItems.forEach((o) => { if (o !== item) closeFaq(o); });
+      item.classList.remove('is-closing');
+      item.open = true;
+      slide(item.querySelector('.zv-faq__a'), true);
+    });
+    // opened another way (find in page): the others close too
+    item.addEventListener('toggle', () => {
+      if (item.open && !item.classList.contains('is-closing')) faqItems.forEach((o) => { if (o !== item) closeFaq(o); });
     });
   });
 
