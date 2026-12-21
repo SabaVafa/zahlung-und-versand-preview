@@ -323,6 +323,11 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-tiles .zv-tile--logo::after { content: ""; position: absolute; inset: 0; border: 0.0625rem solid var(--color-graphite-300); border-radius: inherit; pointer-events: none; }
 .zv-tile--fit img { object-fit: contain; scale: 1; padding: 0.1875rem 0.25rem; }   /* a wide logo without its own card (SEPA): whole, with air, like PayPal */
 .zv-paylist__name { font-weight: 600; line-height: 1.4; color: var(--color-digital-black); }
+/* Plate text, one fixed rule: the group title says when you pay, the name says what you pay with (as in the checkout),
+   the logo shows the brand. A subtitle only says what a customer must know before choosing: who may use it („für
+   Behörden …“), where it works („je nach Land …“), when exactly („in 30 Tagen“) or what an unfamiliar method is
+   („Online-Überweisung“). Never a feature (Express-Checkout), never the group title or the brand again: those go in
+   „Zahlungsbedingungen“ */
 .zv-paylist__sub { font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-700); }
 .zv-paylist__name, .zv-paylist__sub, .zv-paylist__off { text-wrap: balance; }   /* a short line that wraps splits evenly: „Für Bulgarien / nicht verfügbar“, never one word alone */
 /* ── Payment methods by country: one select above the groups. A method not offered in that country stays in place but
@@ -978,7 +983,7 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
           <section class="zv-paycol zv-paycol--sofort" role="group" aria-labelledby="pb-sofort">
             <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-sofort"><button class="zv-paycol__toggle" type="button" aria-controls="pl-sofort">Sofort bezahlen<span class="zv-paycol__chev" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></button></h3></div>
             <ul class="zv-paylist" id="pl-sofort">
-              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-paypal"></span></span><span class="zv-paylist__name">PayPal</span><span class="zv-paylist__sub">auch Express-Checkout</span></li>
+              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-paypal"></span></span><span class="zv-paylist__name">PayPal</span></li>
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-mastercard"></span><span class="zv-tile pay-visa"></span><span class="zv-tile pay-ae"></span></span><span class="zv-paylist__name">Kredit- und Debitkarte</span></li>
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-apple"></span></span><span class="zv-paylist__name">Apple Pay</span></li>
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-google"></span></span><span class="zv-paylist__name">Google Pay</span></li>
@@ -1003,7 +1008,7 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
           <section class="zv-paycol zv-paycol--vorab" role="group" aria-labelledby="pb-vorab">
             <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-vorab"><button class="zv-paycol__toggle" type="button" aria-controls="pl-vorab">Vorab bezahlen<span class="zv-paycol__chev" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></button></h3></div>
             <ul class="zv-paylist" id="pl-vorab">
-              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile zv-tile--logo zv-tile--fit"><img src="https://metzlergmbh.de/gfx/paymentmethods/SEPA.svg" width="1024" height="442" alt=""></span></span><span class="zv-paylist__name">Überweisung</span></li>
+              <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile zv-tile--logo zv-tile--fit"><img src="https://metzlergmbh.de/gfx/paymentmethods/SEPA.svg" width="1024" height="442" alt=""></span></span><span class="zv-paylist__name">Vorkasse Überweisung</span></li>
             </ul>
           </section>
         </div>
@@ -1018,7 +1023,7 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
               <dl class="zv-terms">
                 <div class="zv-term"><dt>Direkt bei Metzler</dt><dd>Vorkasse per Überweisung. Öffentliche Träger und staatliche Organisationen können nach Vereinbarung für den Kauf auf Rechnung mit Zahlungsziel freigeschaltet werden.</dd></div>
                 <div class="zv-term"><dt>Über Klarna</dt><dd>Welche Zahlungsoptionen Klarna Ihnen anbietet, zeigt Klarna im Bestellvorgang – je nach Land, Bestellwert und Prüfung. Die Zahlung erfolgt an Klarna.</dd></div>
-                <div class="zv-term"><dt>Über PayPal Checkout</dt><dd>PayPal (auch Express-Checkout), Kredit- und Debitkarte, Lastschrift und „Später bezahlen“: Bezahlung nach 30&nbsp;Tagen und Ratenzahlung. PayPal Bezahlung nach 30&nbsp;Tagen in Deutschland: vorbehaltlich Kreditwürdigkeitsprüfung, für Einkäufe zwischen 1&nbsp;€ und 3.000&nbsp;€ (in Österreich bis 2.000&nbsp;€). PayPal Ratenzahlung in Deutschland und Österreich: vorbehaltlich Kreditwürdigkeitsprüfung, Laufzeiten von 3, 6, 12 oder 24&nbsp;Monaten, ab 99&nbsp;€ und bis zu 10.000&nbsp;€ Bestellwert (laufzeitabhängig). Es gelten die Bedingungen für PayPal Ratenzahlung. PayPal bietet Kunden in anderen Ländern ähnliche Produkte an. Produktmerkmale und grenzüberschreitende Verfügbarkeit sind je nach Markt unterschiedlich. Achtung! Kreditaufnahme kostet Geld.</dd></div>
+                <div class="zv-term"><dt>Über PayPal Checkout</dt><dd>PayPal, Kredit- und Debitkarte, Lastschrift und „Später bezahlen“: Bezahlung nach 30&nbsp;Tagen und Ratenzahlung. PayPal und „Später bezahlen“ gibt es auch als Express-Checkout direkt aus dem Warenkorb. PayPal Bezahlung nach 30&nbsp;Tagen in Deutschland: vorbehaltlich Kreditwürdigkeitsprüfung, für Einkäufe zwischen 1&nbsp;€ und 3.000&nbsp;€ (in Österreich bis 2.000&nbsp;€). PayPal Ratenzahlung in Deutschland und Österreich: vorbehaltlich Kreditwürdigkeitsprüfung, Laufzeiten von 3, 6, 12 oder 24&nbsp;Monaten, ab 99&nbsp;€ und bis zu 10.000&nbsp;€ Bestellwert (laufzeitabhängig). Es gelten die Bedingungen für PayPal Ratenzahlung. PayPal bietet Kunden in anderen Ländern ähnliche Produkte an. Produktmerkmale und grenzüberschreitende Verfügbarkeit sind je nach Markt unterschiedlich. Achtung! Kreditaufnahme kostet Geld.</dd></div>
               </dl>
             </div>
           </div>
