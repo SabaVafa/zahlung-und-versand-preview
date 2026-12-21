@@ -289,7 +289,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 
 /* ── Payment methods: four groups by „when do I pay“ as calm Paper panels — no frame, no lines. Each method is a white
    plate lifted by the card shadow (as the map legend): name and note left, its logos right (kit v2.48 payment list).
-   Desktop: a bento of two rows — Sofort (methods in two columns) beside Später, Raten (side by side) beside Vorab —
+   Desktop: a bento of two rows — Sofort (methods in three columns) beside Später, Raten beside Vorab (half each) —
    so the panels of a row end on one line and the plates of a row share one height. Phones: the groups fold like the
    FAQ, the first one open. ── */
 .zv-paycols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin: 1.5rem 1.5rem 1.75rem; }
@@ -323,7 +323,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-paylist__name, .zv-paylist__sub, .zv-paylist__off { text-wrap: balance; }   /* a short line that wraps splits evenly: „Für Bulgarien / nicht verfügbar“, never one word alone */
 /* ── Payment methods by country: one select above the groups. A method not offered in that country stays in place but
    steps back (no plate, dashed outline, grey logos) and says where it is offered; country-only methods (eps, iDEAL) appear.
-   Rules from the live checkout (all 27 countries of the page, 17 Dec 2026) and AGB § 5 (Klarna Rechnung and Ratenkauf DE + AT) ── */
+   Rules from the live checkout (all 27 countries of the page, 17 Dec 2026). Klarna is one method there (via Mollie):
+   which Klarna options a customer gets, Klarna decides per country, amount and check, so the page names none of them ── */
 .zv-paycountry { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 1.5rem 1.5rem 0; }
 .zv-paycountry + .zv-paycols { margin-top: 1rem; }
 .zv-paycountry__label { font-weight: 600; color: var(--color-digital-black); }
@@ -366,6 +367,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-paylist li.is-off .zv-paylist__name, .zv-paylist li.is-off .zv-paylist__sub { color: var(--color-graphite-600); }   /* stepped back but readable: 5 : 1 on the paper (graphite-500 was 2.4 : 1) */
 .zv-paylist li.is-off .zv-paylist__logos { opacity: 0.35; filter: grayscale(1); }
 .zv-paylist li.is-off .zv-paylist__off { display: block; }
+.zv-paylist li.is-off .zv-paylist__sub { display: none; }   /* „nicht verfügbar“ takes the place of the method's own note (Klarna: „Optionen je nach …“) */
 .zv-paylist li[hidden] { display: none; }   /* a country-only method (eps, iDEAL) outside its country */
 /* Country change (View Transition, see the script): the rest of the page swaps at once; groups and plates glide to their
    new place and size on the block time; a plate's old and new look cross-fade, centred like its text, clipped to the
@@ -412,6 +414,19 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
   .zv-paycols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .zv-paycol--sofort, .zv-paycol--raten { grid-column: span 2; }
   .zv-paycol--spaeter .zv-paylist, .zv-paycol--vorab .zv-paylist { grid-template-columns: minmax(0, 1fr); }
+}
+/* wide desktop: four equal tracks. Sofort takes three, its 5–6 methods in three columns (two rows), beside Später with
+   its two methods in one column (two rows), so the plates of the row share one height. Raten and Vorab, one method each,
+   take half the second row. From 88.75rem only: measured, „Kreditkarte“ keeps 1rem from its three logos from there on */
+@container zv (min-width: 88.75rem) {
+  .zv-paycols { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .zv-paycol--sofort { grid-column: span 3; }
+  .zv-paycol--raten, .zv-paycol--vorab { grid-column: span 2; }
+  .zv-paycol--sofort .zv-paylist { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* three columns: a last row of two ends with a plate two columns wide, a last row of one runs the whole row */
+  .zv-paycol--sofort .zv-paylist li:nth-last-child(1 of :not([hidden])) { grid-column: auto; }
+  .zv-paycol--sofort .zv-paylist li:nth-last-child(1 of :not([hidden])):nth-child(3n+2 of :not([hidden])) { grid-column: span 2; }
+  .zv-paycol--sofort .zv-paylist li:nth-last-child(1 of :not([hidden])):nth-child(3n+1 of :not([hidden])) { grid-column: 1 / -1; }
 }
 /* Fragen & Kontakt exactly as on the live Warum-Metzler page (metzlergmbh.de/metzler-gmbh-fakten, .wm-fk):
    Paper section with the page's chapter padding, kit card, card title 18 px, intro 16 px, hotline boxes with the
@@ -962,8 +977,7 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-mastercard"></span><span class="zv-tile pay-visa"></span><span class="zv-tile pay-ae"></span></span><span class="zv-paylist__name">Kreditkarte</span></li>
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-apple"></span></span><span class="zv-paylist__name">Apple Pay</span></li>
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-google"></span></span><span class="zv-paylist__name">Google Pay</span></li>
-              <li data-only="DE AT BE DK FI FR GR IE IT NL PL PT RO SE SK ES CZ HU" data-via="klarna"><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Sofort&shy;überweisung</span><span class="zv-paylist__off"></span></li>
-              <li data-only="DE AT BE DK FI FR GR IE IT NL PL PT RO SE SK ES CZ HU" data-via="klarna"><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Lastschrift</span><span class="zv-paylist__off"></span></li>
+              <li data-only="DE AT BE DK FI FR GR IE IT NL PL PT RO SE SK ES CZ HU"><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Klarna</span><span class="zv-paylist__sub">Optionen je nach Land und Prüfung</span><span class="zv-paylist__off"></span></li>
               <li class="zv-pay-extra" data-only="AT" data-say="die eps-Überweisung" hidden><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile zv-tile--logo"><img src="https://metzlergmbh.de/plugins/ws5_mollie/paymentmethod/images/Payment_methods/eps.svg" width="32" height="24" alt=""></span></span><span class="zv-paylist__name">eps-Überweisung</span><span class="zv-paylist__sub">Online-Überweisung</span></li>
               <li class="zv-pay-extra" data-only="BE BG DK EE FI FR GR IE IT HR LV LT LU MT NL PL PT RO SE SK SI ES CZ HU CY" hidden><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile zv-tile--logo"><img src="https://metzlergmbh.de/plugins/ws5_mollie/paymentmethod/images/Payment_methods/ideal.svg" width="32" height="24" alt=""></span></span><span class="zv-paylist__name">iDEAL</span><span class="zv-paylist__sub">Online-Überweisung</span></li>
             </ul>
@@ -971,7 +985,6 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
           <section class="zv-paycol zv-paycol--spaeter" role="group" aria-labelledby="pb-spaeter">
             <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-spaeter"><button class="zv-paycol__toggle" type="button" aria-controls="pl-spaeter">Später bezahlen<span class="zv-paycol__chev" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></button></h3></div>
             <ul class="zv-paylist" id="pl-spaeter">
-              <li data-only="DE AT"><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Rechnung</span><span class="zv-paylist__sub">über Klarna</span><span class="zv-paylist__off"></span></li>
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-paypal"></span></span><span class="zv-paylist__name">„Später bezahlen“</span><span class="zv-paylist__sub">mit PayPal</span></li>
               <li><span class="zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile zv-tile--icon"><svg aria-hidden="true" data-icon="SRV-12-rechnung" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 20.5H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2h7l5 5v3.5"/><path d="M14 3.5v5h5M8.5 10h4M8.5 13.5h3"/><circle cx="17.25" cy="17.25" r="3.75"/><path d="M15.75 17.35l1.05 1.05 2.05-2.15"/></svg></span></span><span class="zv-paylist__name">Rechnung</span><span class="zv-paylist__sub">für Behörden und öffentliche Institutionen</span></li>
             </ul>
@@ -979,7 +992,6 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
           <section class="zv-paycol zv-paycol--raten" role="group" aria-labelledby="pb-raten">
             <div class="zv-paycol__head"><h3 class="zv-paycol__title" id="pb-raten"><button class="zv-paycol__toggle" type="button" aria-controls="pl-raten">In Raten bezahlen<span class="zv-paycol__chev" aria-hidden="true"><svg aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></span></button></h3></div>
             <ul class="zv-paylist" id="pl-raten">
-              <li data-only="DE AT"><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-klarna"></span></span><span class="zv-paylist__name">Ratenkauf</span><span class="zv-paylist__sub">auch in 3 Raten</span><span class="zv-paylist__off"></span></li>
               <li><span class="ft-pay ft-pay--m zv-tiles zv-paylist__logos" aria-hidden="true"><span class="zv-tile pay-paypal"></span></span><span class="zv-paylist__name">Ratenzahlung</span><span class="zv-paylist__sub">mit PayPal, ab 99,00&nbsp;€</span></li>
             </ul>
           </section>
@@ -1000,7 +1012,7 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
             <div class="zv-fold__inner">
               <dl class="zv-terms">
                 <div class="zv-term"><dt>Direkt bei Metzler</dt><dd>Vorkasse per Überweisung. Öffentliche Träger und staatliche Organisationen können nach Vereinbarung für den Kauf auf Rechnung mit Zahlungsziel freigeschaltet werden.</dd></div>
-                <div class="zv-term"><dt>Über Klarna</dt><dd>Sofortüberweisung, Rechnung, Ratenkauf, Lastschrift und Kreditkarte. Die Zahlung erfolgt jeweils an Klarna. Die Nutzung der Zahlungsarten Rechnung, Ratenkauf und Lastschrift setzt eine positive Bonitätsprüfung voraus.</dd></div>
+                <div class="zv-term"><dt>Über Klarna</dt><dd>Welche Zahlungsoptionen Klarna Ihnen anbietet, zeigt Klarna im Bestellvorgang – je nach Land, Bestellwert und Prüfung. Die Zahlung erfolgt an Klarna.</dd></div>
                 <div class="zv-term"><dt>Über PayPal Checkout</dt><dd>PayPal, PayPal Express, Kreditkarte, Lastschrift, „Später bezahlen“ und Ratenzahlung. Die Ratenzahlung ist ab 99,00&nbsp;€ bis 10.000,00&nbsp;€ Bestellwert möglich (je nach Laufzeit), vorbehaltlich Kreditwürdigkeitsprüfung.</dd></div>
               </dl>
             </div>
@@ -1346,8 +1358,8 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
   })();
 
   // Payment methods by country: the select marks what is not offered there and shows country-only methods.
-  // data-only on the plates = what the live checkout offers (read for all 28 countries on 17 Dec 2026, guest, 199 € cart;
-  // Großbritannien off the page since 18 Dec 2026): Klarna in 18 of the page's countries, eps AT, iDEAL in the EU outside DE/AT; Klarna Rechnung and Ratenkauf only DE + AT (AGB § 5).
+  // data-only on the plates = what the live checkout offers (read for all 27 countries of the page on 17 Dec 2026, guest,
+  // 199 € cart): Klarna in 18 of them, eps AT, iDEAL in the EU outside DE/AT.
   // A country picked on the map or in the country list is taken over
   (() => {
     const sel = document.getElementById('zv-paycountry');
@@ -1449,8 +1461,7 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
       flag.src = `assets/flags/${code.toLowerCase()}.svg`;
       value.textContent = name;
       opts.forEach((o) => o.setAttribute('aria-selected', String(o.dataset.value === code)));
-      const extra = [];   // [„die eps-Überweisung“, „eps-Überweisung“]
-      let off = 0, noKlarna = false;
+      const extra = [], off = [];   // extra: [„die eps-Überweisung“, „eps-Überweisung“]; off: the names of the faded plates
       for (const li of plates) {
         const here = li.dataset.only.split(' ').includes(code);
         if (li.classList.contains('zv-pay-extra')) {
@@ -1460,14 +1471,14 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
         } else {
           li.classList.toggle('is-off', !here);
           li.querySelector('.zv-paylist__off').textContent = here ? '' : `Für ${forCountry[code] || name} nicht verfügbar`;   // one formula on every faded plate
-          if (!here) { off++; if (li.dataset.via === 'klarna') noKlarna = true; }
+          if (!here) off.push(li.querySelector('.zv-paylist__name').textContent);
         }
       }
       const where = inCountry[code] || `in ${name}`, Where = where[0].toUpperCase() + where.slice(1);
-      const lead = `Für ${forCountry[code] || name} nicht verfügbar: ${noKlarna ? 'die Zahlungsarten über Klarna' : 'Rechnung und Ratenkauf über Klarna'}.`;   // the same words as on the faded plates
-      note.textContent = off
+      const lead = `Für ${forCountry[code] || name} nicht verfügbar: ${off.join(' und ')}.`;   // the same words as on the faded plates
+      note.textContent = off.length
         ? lead + (extra.length ? ` ${Where} zahlen Sie auch mit ${extra.map((e) => e[1]).join(' und ')}.` : '')
-        : `Für ${name} gelten alle Zahlungsarten unten${extra.length ? `, auch ${extra.map((e) => e[0]).join(' und ')}` : ''}.`;
+        : `Für ${forCountry[code] || name} gelten alle Zahlungsarten unten${extra.length ? `, auch ${extra.map((e) => e[0]).join(' und ')}` : ''}.`;
     };
     // A country change glides: groups and plates move and resize to the new layout, faded plates and the eps / iDEAL
     // plates cross-fade (View Transitions; a browser without them, or „Bewegung reduzieren“, switches at once)
