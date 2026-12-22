@@ -41,7 +41,9 @@ html { scroll-padding-top: 7.5rem; }   /* anchors and keyboard focus land clear 
    1rem bold there — the step to the text is the weight. Exception: the „Fragen & Kontakt“ block matches the live
    „Warum Metzler“ page (user, 22 Dec 2026) — see the rules at .fza-title */
 .breadcrumb-bar .page-title { text-wrap: balance; }
-.breadcrumb-bar .section-intro__lead { margin: 0.75rem 0 0; color: var(--color-graphite-700); }   /* kit v2.34: the line under the page title is secondary text */
+.breadcrumb-bar .section-intro__lead { margin: 0.75rem 0 0; line-height: 1.5; color: var(--color-graphite-700); }   /* kit v2.34: the line under the page title is secondary text */
+/* Body text, one rhythm on the whole page (user, 22 Dec 2026: „use live 1.5“, as on the live „Warum Metzler“ page):
+   16 and 14 px text at line height 1.5; 14 px notes and sub lines in graphite-700 */
 .section.zv-first { padding-top: 0; }
 .zv-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }   /* kit block rhythm: 2.5rem between the cards, phones 1.75rem; the cards never grow past the page (very large text) */
 /* Card header: the block title and the brands behind the block in one row at the top of the card, a hairline under it —
@@ -109,7 +111,7 @@ html { scroll-padding-top: 7.5rem; }   /* anchors and keyboard focus land clear 
 .zv-panels .zv-table-scroll { flex: 1 1 auto; }
 .zv-panels .zv-table { height: 100%; }
 .zv-l-short { display: none; }
-.zv-panel-note { max-width: 80ch; margin: 0 1.5rem 1rem; font-size: 0.875rem; line-height: 1.5; color: var(--text-body-color); }   /* a full-width card (tablets) keeps the note at a readable line length */
+.zv-panel-note { max-width: 80ch; margin: 0 1.5rem 1rem; font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }   /* a full-width card (tablets) keeps the note at a readable line length */
 .zv-panel-note--after { margin-top: 0.75rem; margin-bottom: 0; }   /* a note under a table or price list */
 
 /* ── Table (kit Table, info-table rules v2.47/v2.48) built like the payment groups and the Sperrgut cards: a Paper
@@ -138,12 +140,12 @@ html { scroll-padding-top: 7.5rem; }   /* anchors and keyboard focus land clear 
 .zv-flag { flex: none; display: block; width: 1.5rem; height: 1rem; border-radius: var(--radius-sm); outline: 0.0625rem solid var(--color-graphite-200); outline-offset: -0.0625rem; }
 .zv-country__text { min-width: 0; line-height: 1.4; }   /* name and time as on the payment plates */
 .zv-country__name { display: block; font-weight: 600; color: var(--color-digital-black); transition: color var(--zv-t-fast); }
-.zv-m-time { display: none; font-size: 0.875rem; color: var(--color-graphite-700); white-space: nowrap; }
+.zv-m-time { display: none; font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); white-space: nowrap; }
 .zv-price { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; color: var(--color-digital-black); }   /* the one strong value per row */
 /* free shipping as a benefit line under the price (only where it applies — no empty cells) */
 .zv-m-free { display: flex; justify-content: flex-end; align-items: flex-start; gap: 0.25rem; margin-top: 0.125rem; font-size: 0.875rem; font-weight: 600; line-height: 1.35; color: var(--color-teal); }   /* one line wherever it fits; with wider letter spacing (WCAG 1.4.12) „99,00 €“ wraps instead of pushing the table out */
 .zv-m-free svg { flex: none; width: 1rem; height: 1rem; margin-top: 0.0625rem; }   /* on the first text line */
-.zv-table td.zv-col-time { color: var(--color-graphite-800); }   /* values only: the head label keeps the head colour */
+.zv-table td.zv-col-time { line-height: 1.5; color: var(--color-graphite-800); }   /* values only: the head label keeps the head colour */
 .zv-table .zv-col-time { white-space: nowrap; text-align: center; }
 /* no column lines: the alignment (country left, time centred, price right) and the labels carry the columns */
 .zv-table thead th { text-align: left; }   /* each title on the edge of its values: country left, time centred (.zv-col-time), price right (.zv-num) — kit v2.48 */
@@ -159,7 +161,7 @@ html { scroll-padding-top: 7.5rem; }   /* anchors and keyboard focus land clear 
 .zv-freight { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; margin: 0 1.5rem; padding: 0.75rem; border-radius: var(--radius-lg); background: var(--color-paper); }   /* the inset of the price table and the country list: the plates stand on one line in all three tabs */
 .zv-freight__item { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.125rem; padding: 1rem 1.25rem; text-align: center; text-wrap: balance; background: var(--color-white); border-radius: var(--radius); box-shadow: var(--shadow-card); }   /* centred: even cards, no lopsided space */
 .zv-freight__item dt { font-weight: 600; line-height: 1.4; color: var(--color-digital-black); }
-.zv-freight__item dd { margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite-700); }
+.zv-freight__item dd { margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
 .zv-freight__item .zv-freight__price { margin: 0.125rem 0 0.25rem; font-size: 1rem; font-weight: 700; line-height: 1.25; color: var(--color-digital-black); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .zv-freight__item .zv-freight__price--free { color: var(--color-teal); }   /* a benefit, as „Gratis ab 99,00 €“ in the price table */
 @container zv (min-width: 30rem) {
@@ -284,7 +286,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 /* the legend is a small key, not a content box: as wide as its entries (as on desktop), left on the panel inset under
    the map on phones; never wider than the panel (260 px, very large text), where a long entry wraps with its dot on line 1 */
 .zv-legend { --zv-legend-inset: 1.25rem; position: relative; z-index: 2; align-self: flex-start; display: grid; gap: 0.5rem; max-width: calc(100% - 2 * var(--zv-legend-inset)); margin: 0 var(--zv-legend-inset); padding: 0.875rem 1rem; list-style: none; background: var(--color-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
-.zv-legend li { display: inline-flex; align-items: flex-start; gap: 0.5rem; font-size: 0.875rem; color: var(--color-graphite-700); }
+.zv-legend li { display: inline-flex; align-items: flex-start; gap: 0.5rem; font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
 .zv-legend .zv-legend__sw { margin-top: calc((1lh - 0.625rem) / 2); }
 .zv-legend .zv-legend__sw--hq { margin-top: calc((1lh - 0.75rem) / 2); }
 .zv-legend__sw { flex: none; width: 0.625rem; height: 0.625rem; border-radius: 50%; }
@@ -329,7 +331,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
    Behörden …“), where it works („je nach Land …“), when exactly („in 30 Tagen“) or what an unfamiliar method is
    („Online-Überweisung“). Never a feature (Express-Checkout), never the group title or the brand again: those go in
    „Zahlungsbedingungen“ */
-.zv-paylist__sub { font-size: 0.875rem; line-height: 1.4; color: var(--color-graphite-700); }
+.zv-paylist__sub { font-size: 0.875rem; line-height: 1.5; color: var(--color-graphite-700); }
 .zv-paylist__name, .zv-paylist__sub, .zv-paylist__off { text-wrap: balance; }   /* a short line that wraps splits evenly: „Für Bulgarien / nicht verfügbar“, never one word alone */
 /* ── Payment methods by country: one select above the groups. A method not offered in that country stays in place but
    steps back (no plate, dashed outline, grey logos) and says where it is offered; country-only methods (eps, iDEAL) appear.
@@ -551,7 +553,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-terms { margin: 0; padding: 0 1.5rem 1.5rem; }
 .zv-term { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 0.25rem 2rem; padding: 1rem 0; border-top: 0.0625rem solid var(--color-graphite-200); }
 .zv-term dt { font-weight: 700; line-height: 1.6; color: var(--color-digital-black); }
-.zv-term dd { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--color-graphite-800); }
+.zv-term dd { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--color-graphite-800); }
 
 /* ── Responsive ── */
 @container zv (min-width: 40rem) {
