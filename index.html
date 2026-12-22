@@ -35,12 +35,13 @@ html { scroll-padding-top: 7.5rem; }   /* anchors and keyboard focus land clear 
 
 /* Page head — content starts 2rem under it, phones 1.25rem (v2.36/v2.41) */
 .breadcrumb-bar { padding-bottom: 2rem; }
-/* One type scale, every title clearly above the values it heads (kit ladder v2.74):
-   page title display-5 (2.25rem, phones 1.75rem) > block titles 1.875rem (1.5rem) > group titles h3 1.25rem (1.125rem)
-   > values 1rem */
-.breadcrumb-bar .page-title { font-size: 1.75rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-digital-black); text-wrap: balance; }
-@container zv (min-width: calc(48rem - 15px)) { .breadcrumb-bar .page-title { font-size: 2.25rem; } }
-.breadcrumb-bar .section-intro__lead { margin: 0.75rem 0 0; color: var(--text-body-color); }   /* running text in the kit body colour, as every text on the page */
+/* One type scale, only kit sizes, every heading below the one above it (kit v2.34 page head, user 22 Dec 2026):
+   H1 = the kit .page-title as it is (1.7rem / 600, phones 1.15rem — no page rule) > H2 block titles h2 1.5rem
+   > H3 group titles and FAQ questions h4 1.125rem > text 1rem. Phones: the kit title is 1.15rem, so H2 and H3 are
+   1rem bold there — the step to the text is the weight. Exception: the „Fragen & Kontakt“ block matches the live
+   „Warum Metzler“ page (user, 22 Dec 2026) — see the rules at .fza-title */
+.breadcrumb-bar .page-title { text-wrap: balance; }
+.breadcrumb-bar .section-intro__lead { margin: 0.75rem 0 0; color: var(--color-graphite-700); }   /* kit v2.34: the line under the page title is secondary text */
 .section.zv-first { padding-top: 0; }
 .zv-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }   /* kit block rhythm: 2.5rem between the cards, phones 1.75rem; the cards never grow past the page (very large text) */
 /* Card header: the block title and the brands behind the block in one row at the top of the card, a hairline under it —
@@ -63,8 +64,8 @@ html { scroll-padding-top: 7.5rem; }   /* anchors and keyboard focus land clear 
   .zv-block__head .zv-block__logos--pay { display: grid; grid-template-columns: repeat(4, minmax(0, 3.5rem)); }   /* 8 × 1.625rem + gaps no longer fit: 4 + 4, never 7 + 1 */
   .zv-card > .zv-block__head .zv-block__logos--ship .zv-tile { width: min(3.5rem, (100cqi - 0.75rem) / 4); }   /* the carriers keep the size of those 4 + 4 (above the phone rule further down) */
 }
-.zv-block__title { flex: 1 1 0; margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-digital-black); }   /* takes the room left by the brands and wraps there, so the row holds */
-@container zv (min-width: calc(48rem - 15px)) { .zv-block__title { font-size: 1.875rem; } }
+.zv-block__title { flex: 1 1 0; margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; color: var(--color-digital-black); }   /* takes the room left by the brands and wraps there, so the row holds */
+@container zv (min-width: calc(48rem - 15px)) { .zv-block__title { font-size: 1.5rem; } }   /* kit h2 */
 
 /* ── Cards ── */
 .zv-card { display: flex; flex-direction: column; box-shadow: var(--shadow-card); }
@@ -138,7 +139,7 @@ html { scroll-padding-top: 7.5rem; }   /* anchors and keyboard focus land clear 
 .zv-country__text { min-width: 0; line-height: 1.4; }   /* name and time as on the payment plates */
 .zv-country__name { display: block; font-weight: 600; color: var(--color-digital-black); transition: color var(--zv-t-fast); }
 .zv-m-time { display: none; font-size: 0.875rem; color: var(--color-graphite-700); white-space: nowrap; }
-.zv-price { display: block; font-size: 1.125rem; font-weight: 700; line-height: 1.35; color: var(--color-digital-black); }   /* the one strong value per row */
+.zv-price { display: block; font-size: 1rem; font-weight: 700; line-height: 1.35; color: var(--color-digital-black); }   /* the one strong value per row */
 /* free shipping as a benefit line under the price (only where it applies — no empty cells) */
 .zv-m-free { display: flex; justify-content: flex-end; align-items: flex-start; gap: 0.25rem; margin-top: 0.125rem; font-size: 0.875rem; font-weight: 600; line-height: 1.35; color: var(--color-teal); }   /* one line wherever it fits; with wider letter spacing (WCAG 1.4.12) „99,00 €“ wraps instead of pushing the table out */
 .zv-m-free svg { flex: none; width: 1rem; height: 1rem; margin-top: 0.0625rem; }   /* on the first text line */
@@ -159,7 +160,7 @@ html { scroll-padding-top: 7.5rem; }   /* anchors and keyboard focus land clear 
 .zv-freight__item { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.125rem; padding: 1rem 1.25rem; text-align: center; text-wrap: balance; background: var(--color-white); border-radius: var(--radius); box-shadow: var(--shadow-card); }   /* centred: even cards, no lopsided space */
 .zv-freight__item dt { font-weight: 600; line-height: 1.4; color: var(--color-digital-black); }
 .zv-freight__item dd { margin: 0; font-size: 0.875rem; line-height: 1.45; color: var(--color-graphite-700); }
-.zv-freight__item .zv-freight__price { margin: 0.125rem 0 0.25rem; font-size: 1.5rem; font-weight: 700; line-height: 1.25; color: var(--color-digital-black); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.zv-freight__item .zv-freight__price { margin: 0.125rem 0 0.25rem; font-size: 1rem; font-weight: 700; line-height: 1.25; color: var(--color-digital-black); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .zv-freight__item .zv-freight__price--free { color: var(--color-teal); }   /* a benefit, as „Gratis ab 99,00 €“ in the price table */
 @container zv (min-width: 30rem) {
   /* side by side: the four lines of both cards share rows (name, price, countries, examples), so they stand level;
@@ -196,7 +197,7 @@ html { scroll-padding-top: 7.5rem; }   /* anchors and keyboard focus land clear 
 .zv-cgroup { min-width: 0; display: flex; flex-direction: column; }
 .zv-cgroup--a { grid-column: span 2; }
 .zv-cgroup--b { grid-column: 1 / -1; }
-.zv-cgroup__title { margin: 0 0 0.375rem; padding: 0; font-size: 0.75rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-graphite-700); }
+.zv-cgroup__title { margin: 0 0 0.375rem; padding: 0; font-size: 1rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.005em; color: var(--color-digital-black); }   /* an H3 like the payment groups, not a caps label */
 .zv-cgroup__title .zv-legend__sw { display: inline-block; margin-right: 0.5rem; vertical-align: 0.0625rem; }
 /* the columns of a group share the panel's column gap, so they stand exactly under / over the columns of the other row */
 .zv-ccols { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
@@ -302,8 +303,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 /* the group title is a toggle on phones only: tablet and desktop show every group, the button reads as the title */
 .zv-paycol__toggle { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; text-align: left; cursor: default; }
 .zv-paycol__chev { display: none; }
-.zv-paycol__title { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; color: var(--color-digital-black); text-wrap: balance; }   /* kit h3 item title */
-@container zv (min-width: calc(48rem - 15px)) { .zv-paycol__title { font-size: 1.25rem; } }
+.zv-paycol__title { margin: 0; font-size: 1rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.005em; color: var(--color-digital-black); text-wrap: balance; }
+@container zv (min-width: calc(48rem - 15px)) { .zv-paycol__title, .zv-cgroup__title { font-size: 1.125rem; } }   /* every H3: kit h4 (FAQ questions: after their own rule) */
 /* the plates fill their panel: rows share the panel height, so beside a taller panel they grow evenly, never a blank foot */
 .zv-paylist { flex: 1 1 auto; display: grid; grid-auto-rows: 1fr; gap: 0.5rem; margin: 0; padding: 0 1.25rem 1.25rem; list-style: none; }
 .zv-paylist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; align-items: center; column-gap: 1rem; min-width: 0; padding: 0.875rem 1rem; background: var(--color-white); border-radius: var(--radius); box-shadow: var(--shadow-card); }
@@ -441,7 +442,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
    Paper section with the page's chapter padding, kit card, card title 18 px, intro 16 px, hotline boxes with the
    numbers at 22 px in teal (the e-mail 20 px on phones); boxes follow each other at 1 rem */
 .fza-section { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
-.fza-support .fza-support-title { font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.0125rem; }
+.fza-support .fza-support-title { font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.0125rem; }   /* = live „Warum Metzler“ .wm-fk__h, every width */
 .fza-support .fza-support-text { font-size: 1rem; line-height: 1.5; color: var(--color-graphite-800); }
 .fza-phone + .fza-phone { margin-top: 1rem; }
 .fza-phone-label, .fza-phone-hours { line-height: 1.4; color: var(--color-graphite-700); }
@@ -453,11 +454,15 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .fza-eyebrow { margin-bottom: 1.25rem; }
 .fza-title { margin-bottom: 0; font-size: 2rem; line-height: 1.15; letter-spacing: -0.01em; }
 .fza-inner { gap: 2.5rem clamp(2rem, 4vw, 4rem); }
+/* The „Fragen & Kontakt“ block matches the live „Warum Metzler“ page (user, 22 Dec 2026: „match the live“), not the
+   kit type scale of the rest of the page: section title 32 / 36 / 46 px, „Kontakt“ and the questions 18 px, hotline 22 px
+   (e-mail 20 px on phones), answers in Digital Black — measured on metzlergmbh.de/metzler-gmbh-fakten at 320–1440 px */
 @container zv (min-width: calc(48rem - 15px)) { .fza-title { font-size: 2.25rem; } }
 @container zv (min-width: calc(64rem - 15px)) { .fza-title { font-size: 2.875rem; } }
 .fza-phone-hours { font-weight: 600; }
 .fza-phone .fza-phone-number { justify-self: start; max-width: 100%; font-size: 1.375rem; line-height: 1.3; font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
 @container zv (max-width: calc(47.9375rem - 15px)) { .fza-phone .fza-phone-number--mail { font-size: 1.25rem; } }
+@container zv (min-width: calc(48rem - 15px)) { .zv-freight__item .zv-freight__price, .zv-price { font-size: 1.125rem; } }   /* values: body-lg bold, phones body bold */
 .fza-phone-number:hover { text-decoration: underline; }
 /* Answers from the live FAQ: paragraphs, lists, screenshots and the kit info alert („Hinweis“) inside the kit answer block */
 /* FAQ as on the live Warum-Metzler page (.wm-faq): native disclosure, the first answer open, one answer at a time;
@@ -469,7 +474,7 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 .zv-faq__item[open]:not(.is-closing) { background: color-mix(in srgb, var(--color-teal) 3%, transparent); }
 .zv-faq__q { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.375rem 1.25rem; cursor: pointer; list-style: none; }
 .zv-faq__q::-webkit-details-marker { display: none; }
-.zv-faq__q h3 { margin: 0; font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.0125rem; color: var(--color-digital-black); text-wrap: balance; transition: color var(--zv-t-fast) ease; }
+.zv-faq__q h3 { margin: 0; font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.0125rem; color: var(--color-digital-black); text-wrap: balance; transition: color var(--zv-t-fast) ease; }   /* = live .wm-faq__item h3, every width */
 .zv-faq__item[open]:not(.is-closing) .zv-faq__q h3 { color: var(--color-teal); }
 .zv-faq__icon { flex: none; display: block; width: 1.25rem; height: 0.375rem; color: var(--color-graphite-600); transition: color var(--zv-t-fast) ease; }
 .zv-faq__icon svg { display: block; width: 100%; height: 100%; }
@@ -480,8 +485,8 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 }
 .zv-faq__q:focus-visible { outline: none; background: color-mix(in srgb, var(--color-digital-black) 2%, transparent); }   /* keyboard focus = hover look, on the focused row */
 .zv-faq__q:focus-visible h3, .zv-faq__q:focus-visible .zv-faq__icon { color: var(--color-teal); }
-.zv-faq__a { padding: 0 1.25rem 1.5rem; font-size: 1rem; line-height: 1.5; color: var(--text-body-color); }   /* kit body colour (the live FAQ uses digital-black) */
-.zv-faq__a :is(p, li) { font-size: 1rem; line-height: 1.5; color: var(--text-body-color); }
+.zv-faq__a { padding: 0 1.25rem 1.5rem; font-size: 1rem; line-height: 1.5; color: var(--color-digital-black); }   /* = live .wm-faq__a (Digital Black, not the kit body grey) */
+.zv-faq__a :is(p, li) { font-size: 1rem; line-height: 1.5; color: var(--color-digital-black); }
 .zv-faq-answer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; justify-items: start; overflow-wrap: break-word; }   /* one column as wide as the answer: images, notes and long words never push past it */
 .zv-faq-answer > p { margin: 0; }
 .zv-faq-list { margin: 0; padding-left: 1.25rem; }
@@ -733,11 +738,13 @@ path.zv-dots.is-active { stroke-width: 0.72; }   /* hover / tap: the country's d
 @media (orientation: landscape) and (max-height: 30rem) and (max-width: 74.9375rem) { .zv-map__svg, .zv-map { max-height: 70vh; } }
 /* Keyboard focus (WCAG 2.4.7): a 2 px teal ring, only when someone moves with the keyboard (:focus-visible) — never
    on a click or a tap, so mouse and touch see the page as before. Buttons, links and tabs: the ring just outside;
-   rows that fill their box (FAQ questions, payment groups, country and shop rows): just inside, clear of the
+   rows that fill their box (FAQ questions, payment groups, country and shop rows) and the Sperrgut tab panel (it has
+   no link or button, so it takes the focus itself, as in the ARIA tabs pattern): just inside, clear of the
    neighbours. The hover look stays as well; the country field keeps its teal border. User decision, 17 Dec 2026,
    over the kit's "focus = hover colour" (v2.33): that colour shift was too faint to find the focus */
-main :is(a[href], button, summary, [role="tab"]):focus-visible { outline: 0.125rem solid var(--color-teal) !important; outline-offset: 0.125rem !important; }
-main :is(.zv-faq__q, .zv-paycol__toggle, .zv-country-btn, .zv-shop):focus-visible { outline-offset: -0.125rem !important; }
+main :is(a[href], button, summary, [role="tab"], [role="tabpanel"]):focus-visible { outline: 0.125rem solid var(--color-teal) !important; outline-offset: 0.125rem !important; }
+main :is(.zv-faq .zv-faq__q, .zv-paycol .zv-paycol__toggle, .zv-countries .zv-country-btn, .zv-shops .zv-shop):focus-visible { outline-offset: -0.125rem !important; }   /* each row named inside its list: more specific than the ring rule above, so the inside offset wins */
+main .zv-panels [role="tabpanel"]:focus-visible { outline-offset: -0.125rem !important; }   /* more specific than the ring rule above, so the panel's ring sits inside and the card never clips it */
 main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item a, .fza-phone-number):focus-visible { border-radius: var(--radius-sm); }   /* text links: the ring with the kit's small corner, not a sharp box */
 /* „Bewegung reduzieren“: every move and fade on the page is off — things simply change (the scripts skip their
    animations too, and the country change does not glide) */
@@ -868,7 +875,7 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
                 </div>
               </div>
 
-              <div class="seg-tabs__panel is-off" role="tabpanel" id="panel-sperrgut" aria-labelledby="tab-sperrgut" inert>
+              <div class="seg-tabs__panel is-off" role="tabpanel" id="panel-sperrgut" aria-labelledby="tab-sperrgut" tabindex="0" inert>
                 <dl class="zv-freight" aria-label="Versandkosten für Sperrgut und Spedition, inklusive gesetzlicher Mehrwertsteuer">
                   <div class="zv-freight__item"><dt>Sperrgutversand</dt><dd class="zv-freight__price zv-freight__price--free">Gratis</dd><dd>nach Deutschland, Österreich, Belgien, Frankreich, Italien, Luxemburg und in die Niederlande</dd><dd>z.&nbsp;B. Mülltonnenboxen, Mülltonnenzäune und Gartenboxen</dd></div>
                   <div class="zv-freight__item"><dt>Speditionsversand</dt><dd class="zv-freight__price">120,00&nbsp;€</dd><dd>nach Deutschland und Österreich, auch bei Bestellungen ab 99,00&nbsp;€</dd><dd>z.&nbsp;B. Fahrradgaragen und Standbriefkästen mit Video-Türsprechanlage</dd></div>
