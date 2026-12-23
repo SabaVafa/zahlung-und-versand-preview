@@ -996,7 +996,7 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
           <div class="zv-cselect">
             <select class="zv-cselect__native" id="zv-paycountry" aria-labelledby="zv-paycountry-label" aria-describedby="zv-paycountry-note">
               <optgroup label="Deutschland, Österreich"><option value="DE" selected>Deutschland</option><option value="AT">Österreich</option></optgroup>
-              <optgroup label="Übrige EU-Länder"><option value="BE">Belgien</option><option value="BG">Bulgarien</option><option value="DK">Dänemark</option><option value="EE">Estland</option><option value="FI">Finnland</option><option value="FR">Frankreich</option><option value="GR">Griechenland</option><option value="IE">Irland</option><option value="IT">Italien</option><option value="HR">Kroatien</option><option value="LV">Lettland</option><option value="LT">Litauen</option><option value="LU">Luxemburg</option><option value="MT">Malta</option><option value="NL">Niederlande</option><option value="PL">Polen</option><option value="PT">Portugal</option><option value="RO">Rumänien</option><option value="SE">Schweden</option><option value="SK">Slowakei</option><option value="SI">Slowenien</option><option value="ES">Spanien</option><option value="CZ">Tschechien</option><option value="HU">Ungarn</option><option value="CY">Zypern</option></optgroup>
+              <optgroup label="Übrige EU-Länder"><option value="BE">Belgien</option><option value="BG">Bulgarien</option><option value="DK">Dänemark</option><option value="EE">Estland</option><option value="FI">Finnland</option><option value="FR">Frankreich</option><option value="GR">Griechenland</option><option value="IE">Irland</option><option value="IT">Italien</option><option value="HR">Kroatien</option><option value="LV">Lettland</option><option value="LT">Litauen</option><option value="MT">Malta</option><option value="NL">Niederlande</option><option value="PL">Polen</option><option value="PT">Portugal</option><option value="RO">Rumänien</option><option value="SE">Schweden</option><option value="SK">Slowakei</option><option value="SI">Slowenien</option><option value="ES">Spanien</option><option value="CZ">Tschechien</option><option value="HU">Ungarn</option><option value="CY">Zypern</option></optgroup>
             </select>
             <div class="zv-cselect__btn" id="zv-paycountry-btn" role="combobox" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-controls="zv-paycountry-list" aria-labelledby="zv-paycountry-label" aria-describedby="zv-paycountry-note" hidden><img class="zv-list-flag" id="zv-paycountry-flag" src="assets/flags/de.svg" width="24" height="18" alt=""><span class="zv-cselect__value" id="zv-paycountry-value">Deutschland</span><svg class="zv-cselect__chev" aria-hidden="true" data-icon="NAV-11-chevron-unten" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></div>
             <div class="zv-cselect__panel" id="zv-paycountry-list" role="listbox" aria-labelledby="zv-paycountry-label" tabindex="-1" hidden></div>
@@ -1415,6 +1415,7 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
   })();
 
   // Payment methods by country: the select marks what is not offered there and shows country-only methods.
+  // Luxemburg is not in the select (it has its own shop, metzlergmbh.lu; user, 23 Dec 2026), although the checkout still ships there.
   // data-only on the plates = what the live checkout offers (read for all 27 countries of the page on 17 Dec 2026, guest,
   // 199 € cart; re-read 21 Dec 2026): Klarna in 18 of them, eps AT, iDEAL in the EU outside DE/AT. PayPal Ratenzahlung is no
   // checkout entry of its own (it runs inside PayPal) and its terms differ by market (DE/AT 99–10.000 €, FR 4X and IT 3 rate
@@ -1465,7 +1466,7 @@ main :is(.zv-card__links a, .zv-more, .fza-link, .alert__link, .breadcrumb-item 
     const place = (moved) => {
       box.classList.remove('is-up');
       list.style.maxHeight = '';
-      // placed while still hidden, so it starts its drop from the side it opens on: 27 countries always fill the cap
+      // placed while still hidden, so it starts its drop from the side it opens on: 26 countries always fill the cap
       const want = parseFloat(getComputedStyle(list).maxHeight), f = btn.getBoundingClientRect(), top = headerBottom();
       const below = innerHeight - f.bottom - 14, above = f.top - top - 14;   // 0.375rem to the field + 0.5rem to the edge
       if (!moved && Math.max(below, above) < Math.min(want, 160)) {
